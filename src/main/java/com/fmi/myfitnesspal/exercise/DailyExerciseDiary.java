@@ -44,4 +44,24 @@ public final class DailyExerciseDiary implements ExerciseDiaryAPI {
     public int getBurnedDailyCalories() {
         return burnedDailyCalories;
     }
+
+    public int getDailyCardioDuration(){
+        int duration = 0;
+        for(Exercise exercise : dailyExercises.values()) {
+            if(exercise instanceof CardioExercise cardio) {
+                duration += cardio.durationInMinutes();
+            }
+        }
+        return duration;
+    }
+
+    public int getBurnedDailyCaloriesByCardio() {
+        int caloriesBurnedByCardio = 0;
+        for(Exercise exercise : dailyExercises.values()) {
+            if(exercise instanceof CardioExercise cardio) {
+                caloriesBurnedByCardio += cardio.burnedCalories();
+            }
+        }
+        return caloriesBurnedByCardio;
+    }
 }

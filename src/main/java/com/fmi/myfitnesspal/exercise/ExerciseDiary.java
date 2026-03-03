@@ -44,6 +44,22 @@ public final class ExerciseDiary {
         return diary.get(date).getBurnedDailyCalories();
     }
 
+    public int getBurnedDailyCaloriesByCardio(LocalDate date) {
+        if (isDiaryEmptyOn(date)) {
+            diary.put(date, new DailyExerciseDiary(exercisePool));
+        }
+        return diary.get(date).getBurnedDailyCaloriesByCardio();
+    }
+
+    public int getDailyCardioDuration(LocalDate date) {
+        if (isDiaryEmptyOn(date)) {
+            diary.put(date, new DailyExerciseDiary(exercisePool));
+        }
+        return diary.get(date).getDailyCardioDuration();
+    }
+
+
+
     private boolean isDiaryEmptyOn(LocalDate date) {
         return !diary.containsKey(date);
     }

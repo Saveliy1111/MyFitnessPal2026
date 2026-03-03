@@ -4,13 +4,19 @@ import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.food.EatingTime;
 import com.fmi.myfitnesspal.water.Portion;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
+
+import java.security.InvalidParameterException;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.IsoFields;
+import java.time.temporal.WeekFields;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
+
 
 public final class CommandUtilities {
     private CommandUtilities() {
@@ -110,5 +116,34 @@ public final class CommandUtilities {
         } catch (IllegalArgumentException e) {
             throw new InvalidCommandException(GlobalConstants.NOT_EXISTING_EATING_TIME_MESSAGE, e);
         }
+    }
+
+    public static LocalDate calculateMondayDateFromWeekNumber(int weekNumber) throws InvalidParameterException {
+        if (weekNumber < 0 || weekNumber > 52) {
+            throw new InvalidParameterException("Week number must be between 0 and 52");
+        }
+        int currentYear = LocalDate.now().getYear();
+        WeekFields weekFields = WeekFields.ISO;
+
+        return LocalDate.now()
+                .withYear(currentYear)
+                .with(weekFields.weekOfYear(), weekNumber)
+                .with(weekFields.dayOfWeek(), 1);
+    }
+
+    public static int calculateWeekNumberFromDate(LocalDate date) {
+        date = date.with(DayOfWeek.MONDAY);
+        int weekNumber = date.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
+
+        return weekNumber;
+    }
+
+    public static String formatTimeDuration(int totalMinutes) {
+        if(totalMinutes >= 60) {
+            int hours = totalMinutes / 60;
+            int minutes = totalMinutes % 60;
+            return String.format("%dh %dmin", hours, minutes);
+        }
+        return String.format("%d min", totalMinutes);
     }
 }

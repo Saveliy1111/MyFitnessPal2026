@@ -15,6 +15,8 @@ public final class FoodDiary {
         this.diary = new HashMap<>();
     }
 
+    public Map<LocalDate, DailyFoodDiary> getDiary() {return diary;}
+
     public void removeFood(LocalDate date, EatingTime eatingTime, FoodId foodId) {
         validateDate(date);
         this.diary.get(date).removeFood(eatingTime, foodId);
@@ -51,6 +53,11 @@ public final class FoodDiary {
     public List<Meal> getMealsByDateAndEatingTime(LocalDate date, EatingTime eatingTime) {
         validateDate(date);
         return this.diary.get(date).getMealsByEatingTime(eatingTime);
+    }
+
+    public DailyFoodDiary getDailyFoodDiaryByDate(LocalDate date) {
+        validateDate(date);
+        return this.diary.get(date);
     }
 
     private boolean isDailyDiaryEmpty(LocalDate date) {

@@ -2,11 +2,8 @@ package com.fmi.myfitnesspal.food;
 
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Collections;
+import java.util.*;
+import java.util.function.Function;
 
 public final class DailyFoodDiary {
 
@@ -22,6 +19,8 @@ public final class DailyFoodDiary {
             this.meals.put(eatingTime, new ArrayList<>());
         }
     }
+
+    public Map<EatingTime, ArrayList<Food>> getFoods() {return foods;}
 
     public void removeFood(EatingTime eatingTime, FoodId id) {
         if (foodIsMissing(eatingTime, id)) {
@@ -56,6 +55,41 @@ public final class DailyFoodDiary {
         return Collections.unmodifiableList(this.foods.get(eatingTime));
     }
 
+    public double getDailyCalories() {
+        double dailyCalories = 0;
+
+        for(EatingTime eatingTime : EatingTime.values()) {
+            List<Food> foodsThisMeal = this.foods.get(eatingTime);
+            for(Food food : foodsThisMeal) {
+                dailyCalories += food.getCalories();
+            }
+        }
+        return dailyCalories;
+    }
+
+    public double getDailyProtein() {
+        return getDailyMacroNutrient(Food::getProtein);
+    }
+
+    public double getDailyCarbs() {
+        return getDailyMacroNutrient(Food::getCarbs);
+    }
+
+    public double getDailyFats() {
+        return getDailyMacroNutrient(Food::getFats);
+    }
+
+    private double getDailyMacroNutrient(Function<Food, Optional<Double>> macroExtractor) {
+        double dailyMacroNutrient = 0;
+
+        for(EatingTime eatingTime : EatingTime.values()) {
+            List<Food> foodsThisMeal = this.foods.get(eatingTime);
+            for(Food food : foodsThisMeal) {
+                dailyMacroNutrient += macroExtractor.apply(food).orElse(0.0);
+            }
+        }
+        return dailyMacroNutrient;
+    }
     private boolean foodIsMissing(EatingTime eatingTime, FoodId id) {
         return this.foods.get(eatingTime).stream().noneMatch(food -> food.getId().equals(id));
     }

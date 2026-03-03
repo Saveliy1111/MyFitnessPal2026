@@ -3,25 +3,9 @@ package com.fmi.myfitnesspal.cli;
 import com.fmi.myfitnesspal.command.CommandExecutor;
 import com.fmi.myfitnesspal.command.CommandParser;
 import com.fmi.myfitnesspal.command.ExecutableCommandRegistry;
+import com.fmi.myfitnesspal.command.exercise.*;
+import com.fmi.myfitnesspal.command.food.*;
 import com.fmi.myfitnesspal.command.help.HelpCommand;
-import com.fmi.myfitnesspal.command.exercise.ShowExercisesCommand;
-import com.fmi.myfitnesspal.command.exercise.CreateCardioExerciseCommand;
-import com.fmi.myfitnesspal.command.exercise.CreateStrengthExerciseCommand;
-import com.fmi.myfitnesspal.command.exercise.LogExerciseCommand;
-import com.fmi.myfitnesspal.command.exercise.CreateWorkoutCommand;
-import com.fmi.myfitnesspal.command.exercise.RemoveExerciseCommand;
-import com.fmi.myfitnesspal.command.exercise.ShowCardioExercisesCommand;
-import com.fmi.myfitnesspal.command.exercise.ShowDailyExerciseCommand;
-import com.fmi.myfitnesspal.command.exercise.ShowStrengthExercisesCommand;
-import com.fmi.myfitnesspal.command.exercise.ShowWorkoutsCommand;
-import com.fmi.myfitnesspal.command.food.RemoveFoodCommand;
-import com.fmi.myfitnesspal.command.food.AddFoodCommand;
-import com.fmi.myfitnesspal.command.food.RemoveMealCommand;
-import com.fmi.myfitnesspal.command.food.AddMealCommand;
-import com.fmi.myfitnesspal.command.food.ShowMealsCommand;
-import com.fmi.myfitnesspal.command.food.ShowFoodsCommand;
-import com.fmi.myfitnesspal.command.food.CreateMealCommand;
-import com.fmi.myfitnesspal.command.food.CreateFoodCommand;
 import com.fmi.myfitnesspal.command.user.RegisterNewUserCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterPortionCommand;
@@ -94,5 +78,7 @@ public final class Main {
         registry.addCommand(new ShowDailyExerciseCommand(exerciseDiary));
         registry.addCommand(new ShowStrengthExercisesCommand(exercisePool));
         registry.addCommand(new ShowWorkoutsCommand(exercisePool));
+        registry.addCommand(new GetWeeklyCaloriesCommand(foodDiary));
+        registry.addCommand(new GetWeeklyCardioCommand(exerciseDiary));
     }
 }
