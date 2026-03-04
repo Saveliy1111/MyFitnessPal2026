@@ -5,6 +5,8 @@ import com.fmi.myfitnesspal.constants.GlobalConstants;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
+import java.util.function.Function;
 
 public final class Meal {
 
@@ -35,6 +37,34 @@ public final class Meal {
         }
 
         this.foods.removeIf(food -> food.getId().equals(targetId));
+    }
+
+    public double getCaloriesInMeal() {
+        double calories = 0;
+        for (Food food : this.foods) {
+            calories += food.getCalories();
+        }
+        return calories;
+    }
+
+    public double getProtein() {
+        return getMacroNutrient(Food::getProtein);
+    }
+
+    public double getCarbs() {
+        return getMacroNutrient(Food::getCarbs);
+    }
+
+    public double getFats() {
+        return getMacroNutrient(Food::getFats);
+    }
+
+    private double getMacroNutrient(Function<Food, Optional<Double>> macroExtractor) {
+        double totalMacro = 0.0;
+        for (Food food : this.foods) {
+            totalMacro += macroExtractor.apply(food).orElse(0.0);
+        }
+        return totalMacro;
     }
 
     private boolean isMissing(FoodId targetId) {

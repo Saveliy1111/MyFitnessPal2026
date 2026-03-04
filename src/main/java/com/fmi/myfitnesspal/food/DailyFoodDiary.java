@@ -59,33 +59,45 @@ public final class DailyFoodDiary {
         double dailyCalories = 0;
 
         for(EatingTime eatingTime : EatingTime.values()) {
-            List<Food> foodsThisMeal = this.foods.get(eatingTime);
-            for(Food food : foodsThisMeal) {
+            List<Food> foodsEaten = this.foods.get(eatingTime);
+            for(Food food : foodsEaten) {
                 dailyCalories += food.getCalories();
+            }
+
+            List<Meal> mealsEaten = this.meals.get(eatingTime);
+            for(Meal meal : mealsEaten) {
+                dailyCalories += meal.getCaloriesInMeal();
             }
         }
         return dailyCalories;
     }
 
     public double getDailyProtein() {
-        return getDailyMacroNutrient(Food::getProtein);
+        return getDailyMacroNutrient(Food::getProtein, Meal::getProtein );
     }
 
     public double getDailyCarbs() {
-        return getDailyMacroNutrient(Food::getCarbs);
+        return getDailyMacroNutrient(Food::getCarbs, Meal::getCarbs);
     }
 
     public double getDailyFats() {
-        return getDailyMacroNutrient(Food::getFats);
+        return getDailyMacroNutrient(Food::getFats, Meal::getFats);
     }
 
-    private double getDailyMacroNutrient(Function<Food, Optional<Double>> macroExtractor) {
+    private double getDailyMacroNutrient(Function<Food, Optional<Double>> foodMacroExtractor,
+                                         Function<Meal, Double> mealMacroExtractor) {
+
         double dailyMacroNutrient = 0;
 
         for(EatingTime eatingTime : EatingTime.values()) {
-            List<Food> foodsThisMeal = this.foods.get(eatingTime);
-            for(Food food : foodsThisMeal) {
-                dailyMacroNutrient += macroExtractor.apply(food).orElse(0.0);
+            List<Food> foodsEaten = this.foods.get(eatingTime);
+            for(Food food : foodsEaten) {
+                dailyMacroNutrient += foodMacroExtractor.apply(food).orElse(0.0);
+            }
+
+            List<Meal> mealsThisFood = this.meals.get(eatingTime);
+            for(Meal meal : mealsThisFood) {
+                dailyMacroNutrient += mealMacroExtractor.apply(meal);
             }
         }
         return dailyMacroNutrient;
