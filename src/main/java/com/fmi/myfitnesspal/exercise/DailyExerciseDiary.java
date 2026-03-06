@@ -17,8 +17,7 @@ public final class DailyExerciseDiary implements ExerciseDiaryAPI {
     }
 
     @Override
-    public void logExercise(String exerciseName)
-        throws UnknownExerciseException {
+    public void logExercise(String exerciseName) throws UnknownExerciseException {
         Exercise newExercise = exercisePool.getExerciseByName(exerciseName);
 
         dailyExercises.put(exerciseName, newExercise);
@@ -45,10 +44,10 @@ public final class DailyExerciseDiary implements ExerciseDiaryAPI {
         return burnedDailyCalories;
     }
 
-    public int getDailyCardioDuration(){
+    public int getDailyCardioDuration() {
         int duration = 0;
-        for(Exercise exercise : dailyExercises.values()) {
-            if(exercise instanceof CardioExercise cardio) {
+        for (Exercise exercise : dailyExercises.values()) {
+            if (exercise instanceof CardioExercise cardio) {
                 duration += cardio.durationInMinutes();
             }
         }
@@ -57,8 +56,8 @@ public final class DailyExerciseDiary implements ExerciseDiaryAPI {
 
     public int getBurnedDailyCaloriesByCardio() {
         int caloriesBurnedByCardio = 0;
-        for(Exercise exercise : dailyExercises.values()) {
-            if(exercise instanceof CardioExercise cardio) {
+        for (Exercise exercise : dailyExercises.values()) {
+            if (exercise instanceof CardioExercise cardio) {
                 caloriesBurnedByCardio += cardio.burnedCalories();
             }
         }

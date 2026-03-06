@@ -139,7 +139,7 @@ public final class CommandUtilities {
     }
 
     public static String formatTimeDuration(int totalMinutes) {
-        if(totalMinutes >= 60) {
+        if (totalMinutes >= 60) {
             int hours = totalMinutes / 60;
             int minutes = totalMinutes % 60;
             return String.format("%dh %dmin", hours, minutes);

@@ -2,7 +2,12 @@ package com.fmi.myfitnesspal.food;
 
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Collections;
+import java.util.Optional;
 import java.util.function.Function;
 
 public final class DailyFoodDiary {
@@ -20,7 +25,9 @@ public final class DailyFoodDiary {
         }
     }
 
-    public Map<EatingTime, ArrayList<Food>> getFoods() {return foods;}
+    public Map<EatingTime, ArrayList<Food>> getFoods() {
+        return foods;
+    }
 
     public void removeFood(EatingTime eatingTime, FoodId id) {
         if (foodIsMissing(eatingTime, id)) {
@@ -58,14 +65,14 @@ public final class DailyFoodDiary {
     public double getDailyCalories() {
         double dailyCalories = 0;
 
-        for(EatingTime eatingTime : EatingTime.values()) {
+        for (EatingTime eatingTime : EatingTime.values()) {
             List<Food> foodsEaten = this.foods.get(eatingTime);
-            for(Food food : foodsEaten) {
+            for (Food food : foodsEaten) {
                 dailyCalories += food.getCalories();
             }
 
             List<Meal> mealsEaten = this.meals.get(eatingTime);
-            for(Meal meal : mealsEaten) {
+            for (Meal meal : mealsEaten) {
                 dailyCalories += meal.getCaloriesInMeal();
             }
         }
@@ -73,7 +80,7 @@ public final class DailyFoodDiary {
     }
 
     public double getDailyProtein() {
-        return getDailyMacroNutrient(Food::getProtein, Meal::getProtein );
+        return getDailyMacroNutrient(Food::getProtein, Meal::getProtein);
     }
 
     public double getDailyCarbs() {
@@ -89,14 +96,14 @@ public final class DailyFoodDiary {
 
         double dailyMacroNutrient = 0;
 
-        for(EatingTime eatingTime : EatingTime.values()) {
+        for (EatingTime eatingTime : EatingTime.values()) {
             List<Food> foodsEaten = this.foods.get(eatingTime);
-            for(Food food : foodsEaten) {
+            for (Food food : foodsEaten) {
                 dailyMacroNutrient += foodMacroExtractor.apply(food).orElse(0.0);
             }
 
             List<Meal> mealsThisFood = this.meals.get(eatingTime);
-            for(Meal meal : mealsThisFood) {
+            for (Meal meal : mealsThisFood) {
                 dailyMacroNutrient += mealMacroExtractor.apply(meal);
             }
         }

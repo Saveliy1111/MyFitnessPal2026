@@ -7,14 +7,22 @@ import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 import java.time.LocalDate;
 import java.util.List;
 
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.*;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseInt;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateMondayDateFromWeekNumber;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWeekNumberFromDate;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.formatTimeDuration;
 
-public class GetWeeklyCardioCommand implements ExecutableCommand {
+
+public final class GetWeeklyCardioCommand implements ExecutableCommand {
     private static final String COMMAND_NAME = "get-weekly-cardio";
     private static final int ARGUMENTS_COUNT = 1;
     private final ExerciseDiary exerciseDiary;
 
-    public GetWeeklyCardioCommand(ExerciseDiary diary) { this.exerciseDiary = diary; }
+    public GetWeeklyCardioCommand(ExerciseDiary diary) {
+        this.exerciseDiary = diary;
+    }
 
 
     @Override
@@ -28,8 +36,7 @@ public class GetWeeklyCardioCommand implements ExecutableCommand {
         try {
             weekNumber = parseInt(input);
             currentWeekDay = calculateMondayDateFromWeekNumber(weekNumber);
-        }
-        catch (InvalidCommandException e) {
+        } catch (InvalidCommandException e) {
             currentWeekDay = parseDate(input);
             weekNumber = calculateWeekNumberFromDate(currentWeekDay);
         }
@@ -37,14 +44,12 @@ public class GetWeeklyCardioCommand implements ExecutableCommand {
 
         int weeklyCaloriesBurned = 0;
         int weeklyCardioDuration = 0;
-        for(int dayCounter = 1; dayCounter <= 7; dayCounter++) {
-            try{
+        for (int dayCounter = 1; dayCounter <= 7; dayCounter++) {
+            try {
                 weeklyCaloriesBurned += exerciseDiary.getBurnedDailyCaloriesByCardio(currentWeekDay);
                 weeklyCardioDuration += exerciseDiary.getDailyCardioDuration(currentWeekDay);
-
                 currentWeekDay = currentWeekDay.plusDays(1);
-            }
-            catch(IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
         }
@@ -56,8 +61,12 @@ public class GetWeeklyCardioCommand implements ExecutableCommand {
     }
 
     @Override
-    public String name() { return COMMAND_NAME; }
+    public String name() {
+        return COMMAND_NAME;
+    }
 
     @Override
-    public String getHelp() { return "Usage: " + COMMAND_NAME + " <weekNumber> " + "or <date>"; }
+    public String getHelp() {
+        return "Usage: " + COMMAND_NAME + " <weekNumber> " + "or <date>";
+    }
 }

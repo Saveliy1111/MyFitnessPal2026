@@ -5,10 +5,15 @@ import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.DailyFoodDiary;
 import com.fmi.myfitnesspal.food.FoodDiary;
 
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.*;
 
 import java.util.List;
 import java.time.LocalDate;
+
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseInt;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateMondayDateFromWeekNumber;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWeekNumberFromDate;
 
 
 public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
@@ -16,7 +21,9 @@ public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
     private static final int ARGUMENTS_COUNT = 1;
     private final FoodDiary foodDiary;
 
-    public GetWeeklyCaloriesCommand(FoodDiary foodDiary) { this.foodDiary = foodDiary; }
+    public GetWeeklyCaloriesCommand(FoodDiary foodDiary) {
+        this.foodDiary = foodDiary;
+    }
 
     @Override
     public String execute(List<String> arguments) throws InvalidCommandException {
@@ -29,8 +36,7 @@ public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
         try {
             weekNumber = parseInt(input);
             currentWeekDay = calculateMondayDateFromWeekNumber(weekNumber);
-        }
-        catch (InvalidCommandException e) {
+        } catch (InvalidCommandException e) {
             currentWeekDay = parseDate(input);
             weekNumber = calculateWeekNumberFromDate(currentWeekDay);
         }
@@ -42,7 +48,7 @@ public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
         double weeklyFats = 0;
         for (int dayCounter = 1; dayCounter <= 7; dayCounter++) {
 
-            try{
+            try {
                 DailyFoodDiary dailyFoodDiary = foodDiary.getDailyFoodDiaryByDate(currentWeekDay);
 
                 weeklyCalories += dailyFoodDiary.getDailyCalories();
@@ -50,10 +56,10 @@ public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
                 weeklyCarbs += dailyFoodDiary.getDailyCarbs();
                 weeklyFats += dailyFoodDiary.getDailyFats();
 
-            }
-            catch(IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                 //System.out.println(e.getMessage());
             }
+
             currentWeekDay = currentWeekDay.plusDays(1);
         }
 
@@ -69,8 +75,12 @@ public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
     }
 
     @Override
-    public String name() { return COMMAND_NAME; }
+    public String name() {
+        return COMMAND_NAME;
+    }
 
     @Override
-    public String getHelp() { return "Usage: " + COMMAND_NAME + " <weekNumber>"; }
+    public String getHelp() {
+        return "Usage: " + COMMAND_NAME + " <weekNumber>";
+    }
 }

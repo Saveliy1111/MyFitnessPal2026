@@ -15,7 +15,9 @@ public final class FoodDiary {
         this.diary = new HashMap<>();
     }
 
-    public Map<LocalDate, DailyFoodDiary> getDiary() {return diary;}
+    public Map<LocalDate, DailyFoodDiary> getDiary() {
+        return diary;
+    }
 
     public void removeFood(LocalDate date, EatingTime eatingTime, FoodId foodId) {
         validateDate(date);
