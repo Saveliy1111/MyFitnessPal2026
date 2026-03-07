@@ -109,6 +109,7 @@ public final class DailyFoodDiary {
         }
         return dailyMacroNutrient;
     }
+
     private boolean foodIsMissing(EatingTime eatingTime, FoodId id) {
         return this.foods.get(eatingTime).stream().noneMatch(food -> food.getId().equals(id));
     }

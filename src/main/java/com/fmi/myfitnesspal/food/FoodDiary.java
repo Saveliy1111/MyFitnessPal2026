@@ -47,6 +47,26 @@ public final class FoodDiary {
         this.diary.get(date).addMeal(eatingTime, meal);
     }
 
+    public double getDailyCaloriesByDate(LocalDate date) {
+        validateDate(date);
+        return this.diary.get(date).getDailyCalories();
+    }
+
+    public double getDailyProteinByDate(LocalDate date) {
+        validateDate(date);
+        return this.diary.get(date).getDailyProtein();
+    }
+
+    public double getDailyCarbsByDate(LocalDate date) {
+        validateDate(date);
+        return this.diary.get(date).getDailyCarbs();
+    }
+
+    public double getDailyFatsByDate(LocalDate date) {
+        validateDate(date);
+        return this.diary.get(date).getDailyFats();
+    }
+
     public List<Food> getFoodsByDateAndEatingTime(LocalDate date, EatingTime eatingTime) {
         validateDate(date);
         return this.diary.get(date).getFoodsByEatingTime(eatingTime);

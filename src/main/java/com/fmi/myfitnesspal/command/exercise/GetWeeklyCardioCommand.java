@@ -7,12 +7,10 @@ import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 import java.time.LocalDate;
 import java.util.List;
 
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseInt;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateMondayDateFromWeekNumber;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWeekNumberFromDate;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.formatTimeDuration;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveWeekNumberFrom;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 
 
 public final class GetWeeklyCardioCommand implements ExecutableCommand {
@@ -30,17 +28,8 @@ public final class GetWeeklyCardioCommand implements ExecutableCommand {
         validateArgumentsCount(arguments, ARGUMENTS_COUNT);
 
         String input = arguments.get(0);
-        int weekNumber;
-        LocalDate currentWeekDay;
-
-        try {
-            weekNumber = parseInt(input);
-            currentWeekDay = calculateMondayDateFromWeekNumber(weekNumber);
-        } catch (InvalidCommandException e) {
-            currentWeekDay = parseDate(input);
-            weekNumber = calculateWeekNumberFromDate(currentWeekDay);
-        }
-
+        int weekNumber = resolveWeekNumberFrom(input);
+        LocalDate currentWeekDay = calculateMondayDateFromWeekNumber(weekNumber);
 
         int weeklyCaloriesBurned = 0;
         int weeklyCardioDuration = 0;
@@ -48,11 +37,13 @@ public final class GetWeeklyCardioCommand implements ExecutableCommand {
             try {
                 weeklyCaloriesBurned += exerciseDiary.getBurnedDailyCaloriesByCardio(currentWeekDay);
                 weeklyCardioDuration += exerciseDiary.getDailyCardioDuration(currentWeekDay);
-                currentWeekDay = currentWeekDay.plusDays(1);
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                System.out.printf("No exercises found on date: %s\n", currentWeekDay);
             }
+
+            currentWeekDay = currentWeekDay.plusDays(1);
         }
+
         String cardioDurationFormatted = formatTimeDuration(weeklyCardioDuration);
         return String.format("Week %d: burned %d kcal, time spent %s",
                 weekNumber,

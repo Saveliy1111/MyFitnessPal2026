@@ -2,18 +2,14 @@ package com.fmi.myfitnesspal.command.food;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.DailyFoodDiary;
 import com.fmi.myfitnesspal.food.FoodDiary;
-
 
 import java.util.List;
 import java.time.LocalDate;
 
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseInt;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateMondayDateFromWeekNumber;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWeekNumberFromDate;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveWeekNumberFrom;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 
 
 public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
@@ -30,34 +26,21 @@ public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
         validateArgumentsCount(arguments, ARGUMENTS_COUNT);
 
         String input = arguments.get(0);
-        int weekNumber;
-        LocalDate currentWeekDay;
-
-        try {
-            weekNumber = parseInt(input);
-            currentWeekDay = calculateMondayDateFromWeekNumber(weekNumber);
-        } catch (InvalidCommandException e) {
-            currentWeekDay = parseDate(input);
-            weekNumber = calculateWeekNumberFromDate(currentWeekDay);
-        }
-
+        int weekNumber = resolveWeekNumberFrom(input);
+        LocalDate currentWeekDay = calculateMondayDateFromWeekNumber(weekNumber);
 
         double weeklyCalories = 0;
         double weeklyProteins = 0;
         double weeklyCarbs = 0;
         double weeklyFats = 0;
         for (int dayCounter = 1; dayCounter <= 7; dayCounter++) {
-
             try {
-                DailyFoodDiary dailyFoodDiary = foodDiary.getDailyFoodDiaryByDate(currentWeekDay);
-
-                weeklyCalories += dailyFoodDiary.getDailyCalories();
-                weeklyProteins += dailyFoodDiary.getDailyProtein();
-                weeklyCarbs += dailyFoodDiary.getDailyCarbs();
-                weeklyFats += dailyFoodDiary.getDailyFats();
-
+                weeklyCalories += foodDiary.getDailyCaloriesByDate(currentWeekDay);
+                weeklyProteins += foodDiary.getDailyProteinByDate(currentWeekDay);
+                weeklyCarbs += foodDiary.getDailyCarbsByDate(currentWeekDay);
+                weeklyFats += foodDiary.getDailyFatsByDate(currentWeekDay);
             } catch (IllegalArgumentException e) {
-                //System.out.println(e.getMessage());
+                System.out.printf("No calories and macronutrients logged on date: %s\n ", currentWeekDay);
             }
 
             currentWeekDay = currentWeekDay.plusDays(1);
