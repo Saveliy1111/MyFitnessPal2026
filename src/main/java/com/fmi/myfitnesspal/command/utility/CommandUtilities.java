@@ -118,17 +118,17 @@ public final class CommandUtilities {
         }
     }
 
-    public static int resolveWeekNumberFrom(String input) throws InvalidCommandException {
-        int weekNumber;
+    public static LocalDate resolveMondayDateFrom(String input) throws InvalidCommandException {
         try {
-            weekNumber = parseInt(input);
+            int weekNumber = parseInt(input);
+            int currentYear = LocalDate.now().getYear();
+
+            return calculateMondayDateFromWeekNumber(weekNumber, currentYear);
 
         } catch (InvalidCommandException e) {
             LocalDate currentWeekDay = parseDate(input);
-            weekNumber = calculateWeekNumberFromDate(currentWeekDay);
+            return currentWeekDay.with(DayOfWeek.MONDAY);
         }
-
-        return weekNumber;
     }
 
     public static int calculateWeekNumberFromDate(LocalDate date) {
@@ -138,19 +138,16 @@ public final class CommandUtilities {
         return weekNumber;
     }
 
-    public static LocalDate calculateMondayDateFromWeekNumber(int weekNumber) throws InvalidParameterException {
+    public static LocalDate calculateMondayDateFromWeekNumber(int weekNumber, int year)
+            throws InvalidParameterException {
         if (weekNumber < 0 || weekNumber > 52) {
             throw new InvalidParameterException("Week number must be between 0 and 52");
         }
-        int currentYear = LocalDate.now().getYear();
-        WeekFields weekFields = WeekFields.ISO;
 
-        return LocalDate.now()
-                .withYear(currentYear)
-                .with(weekFields.weekOfYear(), weekNumber)
-                .with(weekFields.dayOfWeek(), 1);
+        return LocalDate.of(year, 1, 1)
+                .with(WeekFields.ISO.weekOfYear(), weekNumber)
+                .with(WeekFields.ISO.dayOfWeek(), 1);
     }
-
 
     public static String formatTimeDuration(int totalMinutes) {
         if (totalMinutes >= 60) {

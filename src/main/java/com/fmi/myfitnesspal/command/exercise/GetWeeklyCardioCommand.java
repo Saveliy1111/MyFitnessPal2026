@@ -7,9 +7,9 @@ import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 import java.time.LocalDate;
 import java.util.List;
 
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateMondayDateFromWeekNumber;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWeekNumberFromDate;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.formatTimeDuration;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveWeekNumberFrom;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMondayDateFrom;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 
 
@@ -28,8 +28,8 @@ public final class GetWeeklyCardioCommand implements ExecutableCommand {
         validateArgumentsCount(arguments, ARGUMENTS_COUNT);
 
         String input = arguments.get(0);
-        int weekNumber = resolveWeekNumberFrom(input);
-        LocalDate currentWeekDay = calculateMondayDateFromWeekNumber(weekNumber);
+        LocalDate currentWeekDay = resolveMondayDateFrom(input);
+        int weekNumber = calculateWeekNumberFromDate(currentWeekDay);
 
         int weeklyCaloriesBurned = 0;
         int weeklyCardioDuration = 0;

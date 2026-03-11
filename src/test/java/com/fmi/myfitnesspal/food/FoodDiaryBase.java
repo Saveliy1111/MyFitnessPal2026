@@ -2,15 +2,17 @@ package com.fmi.myfitnesspal.food;
 
 import org.junit.jupiter.api.BeforeEach;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 public class FoodDiaryBase {
 
-    public DailyFoodDiary diary;
+    public FoodDiary foodDiary;
     public Food firstFood;
     public Food secondFood;
     public Meal firstMeal;
     public Meal secondMeal;
+    public LocalDate today;
 
     /** Represents an employee.
      * setting up the base for the test class
@@ -19,7 +21,7 @@ public class FoodDiaryBase {
 
     @BeforeEach
     public void setUp() {
-        diary = new DailyFoodDiary();
+        foodDiary = new FoodDiary();
         firstFood = Food.builder(new FoodId("apple", "green"), 20, 50)
                 .setFats(Optional.of(12.0))
                 .setCarbs(Optional.of(14.0))
@@ -34,5 +36,7 @@ public class FoodDiaryBase {
 
         firstMeal = new Meal(new MealId("bolognese", "tomato sauce and meat"));
         secondMeal = new Meal(new MealId("carbonara", "cream sauce and meat"));
+
+        today = LocalDate.now();
     }
 }
