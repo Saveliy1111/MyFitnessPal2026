@@ -1,96 +1,131 @@
 package com.fmi.myfitnesspal.food;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import java.time.LocalDate;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-public final class FoodDiaryTest {
-
-    private FoodDiary foodDiary;
-
-    @BeforeEach
-    public void setUp() {
-        foodDiary = new FoodDiary();
-    }
+public final class FoodDiaryTest extends FoodDiaryBase {
 
     @Test
     public void testAddFood() {
-        LocalDate date = LocalDate.now();
-        EatingTime eatingTime = EatingTime.BREAKFAST;
-        Food food = Food.builder(new FoodId("Apple", "green"), 50, 10).build();
+        foodDiary.addFood(today, EatingTime.BREAKFAST, firstFood, 1);
 
-        foodDiary.addFood(date, eatingTime, food, 2);
+        List<Food> foods = foodDiary.getFoodsByDateAndEatingTime(today, EatingTime.BREAKFAST);
 
-        List<Food> foods = foodDiary.getFoodsByDateAndEatingTime(date, eatingTime);
-
-        assertEquals(foods.size(), 1);
-        assertEquals(food.getId(), foods.get(0).getId());
-        assertEquals(100, foods.get(0).getServingSize());
-        assertEquals(20, foods.get(0).getCalories());
+        assertEquals(1, foods.size());
+        assertEquals(firstFood.getId(), foods.get(0).getId());
+        assertEquals(firstFood.getServingSize(), foods.get(0).getServingSize());
+        assertEquals(firstFood.getCalories(), foods.get(0).getCalories());
     }
 
     @Test
     public void testAddMeal() {
-        LocalDate date = LocalDate.now();
-        EatingTime eatingTime = EatingTime.LUNCH;
-        Meal meal = new Meal(new MealId("Salad", "greek"));
+        foodDiary.addMeal(today, EatingTime.LUNCH, firstMeal);
 
-        foodDiary.addMeal(date, eatingTime, meal);
-
-        List<Meal> meals = foodDiary.getMealsByDateAndEatingTime(date, eatingTime);
+        List<Meal> meals = foodDiary.getMealsByDateAndEatingTime(today, EatingTime.LUNCH);
 
         assertFalse(meals.isEmpty());
-        assertEquals(meal.getId(), meals.get(0).getId());
+        assertEquals(firstMeal.getId(), meals.get(0).getId());
     }
 
     @Test
     public void testRemoveFood() {
-        LocalDate date = LocalDate.now();
-        EatingTime eatingTime = EatingTime.DINNER;
-        Food food = Food.builder(new FoodId("Apple", "green"), 50, 10).build();
+        foodDiary.addFood(today, EatingTime.DINNER, secondFood, 1);
+        foodDiary.removeFood(today, EatingTime.DINNER, secondFood.getId());
 
-        foodDiary.addFood(date, eatingTime, food, 1);
-        foodDiary.removeFood(date, eatingTime, food.getId());
-
-        List<Food> foods = foodDiary.getFoodsByDateAndEatingTime(date, eatingTime);
+        List<Food> foods = foodDiary.getFoodsByDateAndEatingTime(today, EatingTime.DINNER);
 
         assertTrue(foods.isEmpty());
     }
 
     @Test
+    public void testRemoveFoodWithNonExistingDateThrowsException() {
+        assertThrows(IllegalArgumentException.class,
+                () -> foodDiary.removeFood(today, EatingTime.BREAKFAST, firstFood.getId()));
+    }
+
+    @Test
     public void testRemoveMeal() {
-        LocalDate date = LocalDate.now();
-        EatingTime eatingTime = EatingTime.BREAKFAST;
-        Meal meal = new Meal(new MealId("English breakfast", "eggs and sausages"));
+        foodDiary.addMeal(today, EatingTime.BREAKFAST, firstMeal);
+        foodDiary.removeMeal(today, EatingTime.BREAKFAST, firstMeal.getId());
 
-        foodDiary.addMeal(date, eatingTime, meal);
-        foodDiary.removeMeal(date, eatingTime, meal.getId());
-
-        List<Meal> meals = foodDiary.getMealsByDateAndEatingTime(date, eatingTime);
+        List<Meal> meals = foodDiary.getMealsByDateAndEatingTime(today, EatingTime.BREAKFAST);
 
         assertTrue(meals.isEmpty());
     }
 
     @Test
-    public void testRemoveFoodWithNonExistingDateThrowsException() {
-        LocalDate date = LocalDate.now();
-        EatingTime eatingTime = EatingTime.BREAKFAST;
-        FoodId foodId = new FoodId("Apple", "green");
-
-        assertThrows(IllegalArgumentException.class, () -> foodDiary.removeFood(date, eatingTime, foodId));
+    public void testRemoveMealWithNonExistingDateThrowsException() {
+        assertThrows(IllegalArgumentException.class,
+                () -> foodDiary.removeMeal(today, EatingTime.BREAKFAST, firstMeal.getId()));
     }
 
     @Test
-    public void testRemoveMealWithNonExistingDateThrowsException() {
-        LocalDate date = LocalDate.now();
-        EatingTime eatingTime = EatingTime.BREAKFAST;
-        MealId mealId = new MealId("Salad", "greek");
+    public void getDailyCaloriesByDateTest() {
+        foodDiary.addFood(today, EatingTime.BREAKFAST, firstFood, 1);
+        foodDiary.addFood(today, EatingTime.LUNCH, secondFood, 1);
 
-        assertThrows(IllegalArgumentException.class, () -> foodDiary.removeMeal(date, eatingTime, mealId));
+        double resultCalories = foodDiary.getDailyCaloriesByDate(today);
+        double expectedCalories = firstFood.getCalories() + secondFood.getCalories();
+
+        assertEquals(expectedCalories, resultCalories);
     }
+
+    @Test
+    public void getDailyCaloriesByDateWithNonExistingDateThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> foodDiary.getDailyCaloriesByDate(today));
+    }
+
+    @Test
+    public void getDailyProteinByDateTest() {
+        foodDiary.addFood(today, EatingTime.LUNCH, firstFood, 1);
+        foodDiary.addMeal(today, EatingTime.DINNER, secondMeal);
+
+        double resultProtein = foodDiary.getDailyProteinByDate(today);
+        double expectedProtein = firstFood.getProtein().orElse(0.0) + secondMeal.getProtein();
+
+        assertEquals(expectedProtein, resultProtein);
+    }
+
+    @Test
+    public void getDailyProteinByDateWithNonExistingDateThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> foodDiary.getDailyProteinByDate(today));
+    }
+
+    @Test
+    public void getDailyCarbsByDateTest() {
+        foodDiary.addFood(today, EatingTime.LUNCH, firstFood, 1);
+        foodDiary.addMeal(today, EatingTime.DINNER, secondMeal);
+
+        double resultCarbs = foodDiary.getDailyCarbsByDate(today);
+        double expectedCarbs = firstFood.getCarbs().orElse(0.0) + secondMeal.getCarbs();
+
+        assertEquals(expectedCarbs, resultCarbs);
+    }
+
+    @Test
+    public void getDailyCarbsByDateWithNonExistingDateThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> foodDiary.getDailyCarbsByDate(today));
+    }
+
+    @Test
+    public void getDailyFatsByDateTest() {
+        foodDiary.addFood(today, EatingTime.LUNCH, firstFood, 1);
+        foodDiary.addMeal(today, EatingTime.DINNER, secondMeal);
+
+        double resultFats = foodDiary.getDailyFatsByDate(today);
+        double expectedFats = firstFood.getFats().orElse(0.0) + secondMeal.getFats();
+
+        assertEquals(expectedFats, resultFats);
+    }
+
+    @Test
+    public void getDailyFatsByDateWithNonExistingDateThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> foodDiary.getDailyFatsByDate(today));
+    }
+
+
 }
