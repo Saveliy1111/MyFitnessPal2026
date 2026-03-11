@@ -8,6 +8,7 @@ variables:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
 before_script:
+  - chmod +x gradlew
   - export GRADLE_USER_HOME=`pwd`/.gradle
 
 .push_gradle_cache:
@@ -40,3 +41,16 @@ checkstyle:
   stage: verify
   extends: .pull_gradle_cache
   script: ./gradlew checkstyleMain checkstyleTest
+
+jacoco:
+  stage: verify
+  extends: .pull_gradle_cache
+  script: ./gradlew jacocoTestReport jacocoTestCoverageVerification
+  artifacts:
+    paths:
+      - build/reports/jacoco/test/html/
+    expose_as: JaCoCo report
+    reports:
+      coverage_report:
+        coverage_format: jacoco
+        path: build/reports/jacoco/test/jacocoTestReport.xml
