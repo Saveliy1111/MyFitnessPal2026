@@ -1,8 +1,10 @@
 package com.fmi.myfitnesspal.food;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -11,7 +13,32 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
-public final class DailyFoodDiaryTest extends DailyFoodDiaryBase {
+public final class DailyFoodDiaryTest {
+
+    private DailyFoodDiary dailyFoodDiary;
+    private Food firstFood;
+    private Food secondFood;
+    private Meal firstMeal;
+    private Meal secondMeal;
+
+    @BeforeEach
+    public void setUp() {
+        dailyFoodDiary = new DailyFoodDiary();
+        firstFood = Food.builder(new FoodId("apple", "green"), 20, 50)
+                .setFats(Optional.of(12.0))
+                .setCarbs(Optional.of(14.0))
+                .setProtein(Optional.of(13.0))
+                .build();
+
+        secondFood = Food.builder(new FoodId("banana", "medium and yellow"), 10, 40)
+                .setFats(Optional.of(15.0))
+                .setCarbs(Optional.of(15.0))
+                .setProtein(Optional.of(11.0))
+                .build();
+
+        firstMeal = new Meal(new MealId("bolognese", "tomato sauce and meat"));
+        secondMeal = new Meal(new MealId("carbonara", "cream sauce and meat"));
+    }
 
     @Test
     public void testIfConstructorInitializesCorrectly() {

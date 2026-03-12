@@ -3,9 +3,7 @@ package com.fmi.myfitnesspal.command.exercise;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -16,7 +14,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
 public class GetWeeklyCardioCommandTest {
     private final ExerciseDiary diaryMock = Mockito.mock(ExerciseDiary.class);
     private final GetWeeklyCardioCommand command = new GetWeeklyCardioCommand(diaryMock);

@@ -3,9 +3,7 @@ package com.fmi.myfitnesspal.command.food;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -15,7 +13,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
 public class GetWeeklyCaloriesCommandTest {
     private final FoodDiary diaryMock = Mockito.mock(FoodDiary.class);
     private final GetWeeklyCaloriesCommand command = new GetWeeklyCaloriesCommand(diaryMock);
@@ -45,8 +42,6 @@ public class GetWeeklyCaloriesCommandTest {
         assertEquals(expectedMessage, result,
                 "The command should correctly sum all macros for 7 days");
     }
-
-
 
     @Test
     void testExecuteThrowsExceptionWhenLessArguments() {

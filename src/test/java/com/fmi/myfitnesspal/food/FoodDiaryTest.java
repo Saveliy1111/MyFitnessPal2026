@@ -1,13 +1,45 @@
 package com.fmi.myfitnesspal.food;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-public final class FoodDiaryTest extends FoodDiaryBase {
+public final class FoodDiaryTest {
+    private FoodDiary foodDiary;
+    private Food firstFood;
+    private Food secondFood;
+    private Meal firstMeal;
+    private Meal secondMeal;
+    private LocalDate today;
+
+    @BeforeEach
+    public void setUp() {
+        foodDiary = new FoodDiary();
+        firstFood = Food.builder(new FoodId("apple", "green"), 20, 50)
+                .setFats(Optional.of(12.0))
+                .setCarbs(Optional.of(14.0))
+                .setProtein(Optional.of(13.0))
+                .build();
+
+        secondFood = Food.builder(new FoodId("banana", "medium and yellow"), 10, 40)
+                .setFats(Optional.of(15.0))
+                .setCarbs(Optional.of(15.0))
+                .setProtein(Optional.of(11.0))
+                .build();
+
+        firstMeal = new Meal(new MealId("bolognese", "tomato sauce and meat"));
+        secondMeal = new Meal(new MealId("carbonara", "cream sauce and meat"));
+
+        today = LocalDate.now();
+    }
 
     @Test
     public void testAddFood() {

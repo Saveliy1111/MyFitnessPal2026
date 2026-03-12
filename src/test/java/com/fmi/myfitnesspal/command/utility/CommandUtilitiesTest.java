@@ -38,9 +38,10 @@ public class CommandUtilitiesTest {
 
     @Test
     void testResolveMondayDateFromValidWeekNumber() throws InvalidCommandException {
-        // If user inputs week number then the result is always form the CURRENT YEAR
         LocalDate mondayDate = CommandUtilities.resolveMondayDateFrom("15");
 
+        // We use .now() here, because if the input of the resolveMondayDateFrom method is week number,
+        // then the result is always from the CURRENT YEAR
         int currentYear = LocalDate.now().getYear();
         LocalDate expectedDate = calculateMondayDateFromWeekNumber(15, currentYear);
 
@@ -55,7 +56,7 @@ public class CommandUtilitiesTest {
     }
 
     @Test
-    void testCalculateWeekNumberFromDate() throws InvalidCommandException {
+    void testCalculateWeekNumberFromDate() {
         LocalDate date = LocalDate.of(2023, 4, 10);
 
         int weekNumberOfDate = calculateWeekNumberFromDate(date);
