@@ -10,7 +10,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_CREATED_MACRONUTRIENT_CHART_MESSAGE;
 
 public final class ShowDailyMacronutrientsChartCommand extends AbstractPieChartCommand {
     private static final String COMMAND_NAME = "show-daily-macronutrients-chart-prototype";
@@ -38,11 +37,6 @@ public final class ShowDailyMacronutrientsChartCommand extends AbstractPieChartC
     @Override
     protected String getChartTitle(String input, LocalDate baseDate) {
         return "Daily Macronutrient Intake (" + input + ")";
-    }
-
-    @Override
-    protected String getSuccessMessage(String input) {
-        return SUCCESSFULLY_CREATED_MACRONUTRIENT_CHART_MESSAGE + input;
     }
 
     @Override

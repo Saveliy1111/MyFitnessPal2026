@@ -16,7 +16,7 @@ import java.util.Map;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_CREATED_MACRONUTRIENT_CHART_MESSAGE;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_CREATED_CHART_MESSAGE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -55,7 +55,7 @@ public class ShowDailyMacronutrientsChartCommandTest {
         String expectedTitle = "Daily Macronutrient Intake (25.05.2026)";
         String result = command.execute(List.of(dateString));
 
-        assertEquals(SUCCESSFULLY_CREATED_MACRONUTRIENT_CHART_MESSAGE + dateString, result);
+        assertEquals(SUCCESSFULLY_CREATED_CHART_MESSAGE + dateString, result);
         verify(chartVisualizerMock).drawPieChart(expectedTitle, expectedChartData);
     }
 
@@ -93,7 +93,7 @@ public class ShowDailyMacronutrientsChartCommandTest {
     }
 
     @Test
-    public void testExecuteThrowsExceptionWithInvalidDate() throws InvalidCommandException {
+    public void testExecuteThrowsExceptionWithInvalidDate() {
         assertThrows(InvalidCommandException.class, () -> command.execute(List.of("Invalid date")));
         verifyNoInteractions(diaryMock);
         verifyNoInteractions(chartVisualizerMock);

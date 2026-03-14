@@ -10,9 +10,8 @@ import java.time.LocalDate;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWeekNumberFromDate;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMondayDateFrom;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.NO_ENTRY_THIS_WEEK_IN_FOOD_DIARY_MESSAGE;
-
 
 public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
     private static final String COMMAND_NAME = "get-weekly-calories-consumed";
@@ -49,7 +48,7 @@ public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
         }
 
         if (weeklyCalories == 0 && weeklyProteins == 0 && weeklyCarbs == 0 && weeklyFats == 0) {
-            throw new IllegalArgumentException(NO_ENTRY_THIS_WEEK_IN_FOOD_DIARY_MESSAGE);
+            throw new IllegalArgumentException(EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE);
         }
 
         String formattedResult = String.format(

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_CREATED_CHART_MESSAGE;
 
 public abstract class AbstractPieChartCommand implements ExecutableCommand {
     private static final int ARGUMENTS_COUNT = 1;
@@ -36,7 +37,7 @@ public abstract class AbstractPieChartCommand implements ExecutableCommand {
             Map<String, Double> chartData = getChartData(baseDate);
 
             chartVisualizer.drawPieChart(getChartTitle(input, baseDate), chartData);
-            return getSuccessMessage(input);
+            return SUCCESSFULLY_CREATED_CHART_MESSAGE + input;
 
         } catch (IllegalArgumentException e) {
             return GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE;
@@ -47,5 +48,4 @@ public abstract class AbstractPieChartCommand implements ExecutableCommand {
     protected abstract LocalDate parseInputToDate(String input) throws InvalidCommandException;
     protected abstract Map<String, Double> getChartData(LocalDate baseDate);
     protected abstract String getChartTitle(String input, LocalDate baseDate);
-    protected abstract String getSuccessMessage(String input);
 }

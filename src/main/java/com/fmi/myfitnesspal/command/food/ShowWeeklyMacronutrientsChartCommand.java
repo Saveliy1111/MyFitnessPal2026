@@ -11,8 +11,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMondayDateFrom;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_CREATED_MACRONUTRIENT_CHART_MESSAGE;
 
 public final class ShowWeeklyMacronutrientsChartCommand extends AbstractPieChartCommand {
     private static final String COMMAND_NAME = "show-weekly-macronutrients-chart";
@@ -49,7 +49,7 @@ public final class ShowWeeklyMacronutrientsChartCommand extends AbstractPieChart
         }
 
         if (weeklyProtein == 0 && weeklyCarbs == 0 && weeklyFats == 0) {
-            throw new IllegalArgumentException(NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE);
+            throw new IllegalArgumentException(EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE);
         }
 
         chartData.put("protein", weeklyProtein);
@@ -65,11 +65,6 @@ public final class ShowWeeklyMacronutrientsChartCommand extends AbstractPieChart
         String weekEndString = sundayDate.format(CommandUtilities.DATE_FORMATTER);
 
         return "Weekly Macronutrient Intake (" + weekStartString + " - " + weekEndString + ")";
-    }
-
-    @Override
-    protected String getSuccessMessage(String input) {
-        return SUCCESSFULLY_CREATED_MACRONUTRIENT_CHART_MESSAGE + input;
     }
 
     @Override

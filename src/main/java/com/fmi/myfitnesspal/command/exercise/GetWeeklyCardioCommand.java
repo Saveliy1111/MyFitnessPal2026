@@ -11,8 +11,8 @@ import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWee
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.formatTimeDuration;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMondayDateFrom;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_DATE_IN_EXERCISE_DIARY_MESSAGE;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.NO_ENTRY_THIS_WEEK_IN_EXERCISE_DIARY_MESSAGE;
 
 
 public final class GetWeeklyCardioCommand implements ExecutableCommand {
@@ -47,7 +47,7 @@ public final class GetWeeklyCardioCommand implements ExecutableCommand {
         }
 
         if (weeklyCaloriesBurned == 0 && weeklyCardioDuration == 0) {
-            throw new IllegalArgumentException(NO_ENTRY_THIS_WEEK_IN_EXERCISE_DIARY_MESSAGE);
+            throw new IllegalArgumentException(EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE);
         }
 
         String cardioDurationFormatted = formatTimeDuration(weeklyCardioDuration);
