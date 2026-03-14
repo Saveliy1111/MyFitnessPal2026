@@ -2,6 +2,8 @@ package com.fmi.myfitnesspal.food;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -37,6 +39,9 @@ public final class FoodDiaryTest {
 
         firstMeal = new Meal(new MealId("bolognese", "tomato sauce and meat"));
         secondMeal = new Meal(new MealId("carbonara", "cream sauce and meat"));
+
+        firstMeal.addFood(secondFood, 1.0);
+        secondMeal.addFood(firstFood, 1.0);
 
         today = LocalDate.now();
     }
@@ -159,5 +164,30 @@ public final class FoodDiaryTest {
         assertThrows(IllegalArgumentException.class, () -> foodDiary.getDailyFatsByDate(today));
     }
 
+    @ParameterizedTest
+    @EnumSource(EatingTime.class)
+    public void getDailyCaloriesByDateAndEatingTimeValidEatingTime(EatingTime eatingTime) {
+        LocalDate testDate = LocalDate.of(2026, 5, 25);
+        foodDiary.addFood(testDate, eatingTime, firstFood, 1);
+        foodDiary.addMeal(testDate, eatingTime, firstMeal);
+
+        double resultCalories = foodDiary.getDailyCaloriesByDateAndEatingTime(testDate, eatingTime);
+
+        double expectedCalories = firstFood.getCalories() + firstMeal.getCaloriesInMeal();
+        assertEquals(expectedCalories, resultCalories);
+    }
+
+    @Test
+    public void getDailyCaloriesByDateAndEatingTimeInvalidDateThrowsException() {
+        assertThrows(IllegalArgumentException.class,
+                () -> foodDiary.getDailyCaloriesByDateAndEatingTime(today, EatingTime.BREAKFAST));
+    }
+
+    @Test
+    public void getDailyCaloriesByDateAndEatingTimeNullEatingTimeThrowsException() {
+        foodDiary.addFood(today, EatingTime.LUNCH, firstFood, 1);
+        assertThrows(IllegalArgumentException.class,
+                () -> foodDiary.getDailyCaloriesByDateAndEatingTime(today, null));
+    }
 
 }

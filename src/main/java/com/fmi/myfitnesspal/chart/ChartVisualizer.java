@@ -1,0 +1,41 @@
+package com.fmi.myfitnesspal.chart;
+
+import org.knowm.xchart.PieChart;
+import org.knowm.xchart.PieChartBuilder;
+import org.knowm.xchart.SwingWrapper;
+import org.knowm.xchart.style.PieStyler;
+
+import javax.swing.JFrame;
+import java.util.Map;
+
+public final class ChartVisualizer {
+
+    public void drawPieChart(String windowTitle, Map<String, Double> chartData) {
+
+        PieChart chart = new PieChartBuilder()
+                .width(1000)
+                .height(800)
+                .title(windowTitle)
+                .build();
+
+        PieStyler styler = chart.getStyler();
+
+        styler.setLegendVisible(false);
+        styler.setLabelType(PieStyler.LabelType.NameAndPercentage);
+        styler.setLabelsDistance(0.6);
+
+        for (Map.Entry<String, Double> entry : chartData.entrySet()) {
+            if (entry.getValue() > 0) {
+                chart.addSeries(entry.getKey(), entry.getValue());
+            }
+        }
+
+        // 4. Показваме графиката в нов прозорец
+        JFrame frame = new SwingWrapper<>(chart).displayChart();
+
+        // 5. КРИТИЧНО ВАЖНО: Казваме на прозореца да НЕ затваря цялата конзолна програма
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+    }
+
+
+}

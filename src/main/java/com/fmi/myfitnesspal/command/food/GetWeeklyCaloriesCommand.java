@@ -10,6 +10,8 @@ import java.time.LocalDate;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWeekNumberFromDate;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMondayDateFrom;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.NO_ENTRY_THIS_WEEK_IN_FOOD_DIARY_MESSAGE;
 
 
 public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
@@ -40,10 +42,14 @@ public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
                 weeklyCarbs += foodDiary.getDailyCarbsByDate(currentWeekDay);
                 weeklyFats += foodDiary.getDailyFatsByDate(currentWeekDay);
             } catch (IllegalArgumentException e) {
-                System.out.printf("No calories and macronutrients logged on date: %s\n ", currentWeekDay);
+                System.out.println(NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE);
             }
 
             currentWeekDay = currentWeekDay.plusDays(1);
+        }
+
+        if (weeklyCalories == 0 && weeklyProteins == 0 && weeklyCarbs == 0 && weeklyFats == 0) {
+            throw new IllegalArgumentException(NO_ENTRY_THIS_WEEK_IN_FOOD_DIARY_MESSAGE);
         }
 
         String formattedResult = String.format(

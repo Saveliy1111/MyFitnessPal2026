@@ -1,5 +1,6 @@
 package com.fmi.myfitnesspal.cli;
 
+import com.fmi.myfitnesspal.chart.ChartVisualizer;
 import com.fmi.myfitnesspal.command.CommandExecutor;
 import com.fmi.myfitnesspal.command.CommandParser;
 import com.fmi.myfitnesspal.command.ExecutableCommandRegistry;
@@ -21,8 +22,11 @@ import com.fmi.myfitnesspal.command.food.CreateMealCommand;
 import com.fmi.myfitnesspal.command.food.GetWeeklyCaloriesCommand;
 import com.fmi.myfitnesspal.command.food.RemoveFoodCommand;
 import com.fmi.myfitnesspal.command.food.RemoveMealCommand;
+import com.fmi.myfitnesspal.command.food.ShowDailyCaloriesByEatingTimeChartCommand;
+import com.fmi.myfitnesspal.command.food.ShowDailyMacronutrientsChartCommand;
 import com.fmi.myfitnesspal.command.food.ShowFoodsCommand;
 import com.fmi.myfitnesspal.command.food.ShowMealsCommand;
+import com.fmi.myfitnesspal.command.food.ShowWeeklyMacronutrientsChartCommand;
 import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.user.RegisterNewUserCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterCommand;
@@ -58,9 +62,10 @@ public final class Main {
         CommandExecutor executor = new CommandExecutor(registry);
         Scanner scanner = new Scanner(System.in);
         UserRegistration userRegistration = new UserRegistration(scanner);
+        ChartVisualizer chartVisualizer = new ChartVisualizer();
 
         fillRegistry(registry, waterDiary, foodPool, foodDiary, mealPool, exercisePool, exerciseDiary, userHolder,
-            scanner, userRegistration);
+            scanner, userRegistration, chartVisualizer);
 
         Menu menu = new Menu(registry, scanner);
         menu.start();
@@ -70,7 +75,8 @@ public final class Main {
                                      FoodPool foodPool, FoodDiary foodDiary, MealPool mealPool,
                                      ExercisePool exercisePool, ExerciseDiary exerciseDiary,
                                      UserHolder userHolder,
-                                     Scanner scanner, UserRegistration userRegistration) {
+                                     Scanner scanner, UserRegistration userRegistration,
+                                     ChartVisualizer chartVisualizer) {
         registry.addCommand(new AddWaterCommand(waterDiary));
         registry.addCommand(new AddWaterPortionCommand(waterDiary));
         registry.addCommand(new GetWaterCommand(waterDiary));
@@ -98,5 +104,8 @@ public final class Main {
         registry.addCommand(new ShowWorkoutsCommand(exercisePool));
         registry.addCommand(new GetWeeklyCaloriesCommand(foodDiary));
         registry.addCommand(new GetWeeklyCardioCommand(exerciseDiary));
+        registry.addCommand(new ShowDailyCaloriesByEatingTimeChartCommand(foodDiary, chartVisualizer));
+        registry.addCommand(new ShowDailyMacronutrientsChartCommand(foodDiary, chartVisualizer));
+        registry.addCommand(new ShowWeeklyMacronutrientsChartCommand(foodDiary, chartVisualizer));
     }
 }

@@ -12,7 +12,13 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+
+@ExtendWith(MockitoExtension.class)
 public final class DailyFoodDiaryTest {
 
     private DailyFoodDiary dailyFoodDiary;
@@ -38,6 +44,9 @@ public final class DailyFoodDiaryTest {
 
         firstMeal = new Meal(new MealId("bolognese", "tomato sauce and meat"));
         secondMeal = new Meal(new MealId("carbonara", "cream sauce and meat"));
+
+        firstMeal.addFood(secondFood, 1.0);
+        secondMeal.addFood(firstFood, 1.0);
     }
 
     @Test
@@ -118,7 +127,6 @@ public final class DailyFoodDiaryTest {
     @Test
     public void testGetDailyCaloriesAndMacronutrients() {
         dailyFoodDiary.addFood(EatingTime.BREAKFAST, firstFood, 1.0);
-        firstMeal.addFood(secondFood, 1.0);
         dailyFoodDiary.addMeal(EatingTime.LUNCH, firstMeal);
 
         double calories = dailyFoodDiary.getDailyCalories();
@@ -135,6 +143,25 @@ public final class DailyFoodDiaryTest {
         assertEquals(expectedProtein, protein);
         assertEquals(expectedCarbs, carbs);
         assertEquals(expectedFats, fats);
+    }
+
+    @ParameterizedTest
+    @EnumSource(EatingTime.class)
+    public void testDailyCaloriesByEatingTimeValidEatingTime(EatingTime eatingTime) {
+        dailyFoodDiary.addFood(eatingTime, firstFood, 1.0);
+        dailyFoodDiary.addMeal(eatingTime, firstMeal);
+
+        double resultCalories = dailyFoodDiary.getDailyCaloriesByEatingTime(eatingTime);
+
+        double expectedCalories = firstFood.getCalories() + firstMeal.getCaloriesInMeal();
+        assertEquals(expectedCalories, resultCalories);
+    }
+
+    @Test
+    public void testDailyCaloriesByEatingTimeNullEatingTime() {
+        dailyFoodDiary.addFood(EatingTime.LUNCH, firstFood, 1.0);
+
+        assertThrows(IllegalArgumentException.class, () -> dailyFoodDiary.getDailyCaloriesByEatingTime(null));
     }
 }
 

@@ -25,6 +25,16 @@ public final class GlobalConstants {
     public static final String SUCCESSFULLY_REMOVED_MEAL_MESSAGE = "Meal removed successfully!";
     public static final String NOT_VALID_ARGUMENTS_COUNT_MESSAGE = "Arguments count not right!";
     public static final String NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE = "There is no such date in your food diary!";
+    public static final String NOT_EXISTING_DATE_IN_EXERCISE_DIARY_MESSAGE
+            = "There is no such date in your exercise diary!";
+    public static final String NO_ENTRY_THIS_WEEK_IN_FOOD_DIARY_MESSAGE =
+            "There is no data for this week in your food diary!";
+    public static final String NO_ENTRY_THIS_WEEK_IN_EXERCISE_DIARY_MESSAGE =
+            "There is no data for this week in your exercise diary!";
+    public static final String SUCCESSFULLY_CREATED_CALORIE_CHART_MESSAGE
+            = "Successfully created calorie chart for ";
+    public static final String SUCCESSFULLY_CREATED_MACRONUTRIENT_CHART_MESSAGE
+            = "Successfully created macronutrient chart for ";
 
     public static final String EMPTY_OPTIONAL_VALUE = "no";
     public static final String EXIT_COMMAND = "exit";

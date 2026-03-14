@@ -77,6 +77,11 @@ public final class FoodDiary {
         return this.diary.get(date).getMealsByEatingTime(eatingTime);
     }
 
+    public double getDailyCaloriesByDateAndEatingTime(LocalDate date, EatingTime eatingTime) {
+        validateDate(date);
+        return this.diary.get(date).getDailyCaloriesByEatingTime(eatingTime);
+    }
+
     private boolean isDailyDiaryEmpty(LocalDate date) {
         return !this.diary.containsKey(date);
     }
