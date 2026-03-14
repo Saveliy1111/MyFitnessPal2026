@@ -30,10 +30,8 @@ public final class ChartVisualizer {
             }
         }
 
-        // 4. Показваме графиката в нов прозорец
         JFrame frame = new SwingWrapper<>(chart).displayChart();
 
-        // 5. КРИТИЧНО ВАЖНО: Казваме на прозореца да НЕ затваря цялата конзолна програма
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }
 
