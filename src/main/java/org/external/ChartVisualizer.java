@@ -1,4 +1,4 @@
-package com.fmi.myfitnesspal.chart;
+package org.external;
 
 import org.knowm.xchart.PieChart;
 import org.knowm.xchart.PieChartBuilder;
@@ -18,11 +18,7 @@ public final class ChartVisualizer {
                 .title(windowTitle)
                 .build();
 
-        PieStyler styler = chart.getStyler();
-
-        styler.setLegendVisible(false);
-        styler.setLabelType(PieStyler.LabelType.NameAndPercentage);
-        styler.setLabelsDistance(0.6);
+        stylePieChart(chart);
 
         for (Map.Entry<String, Double> entry : chartData.entrySet()) {
             if (entry.getValue() > 0) {
@@ -33,6 +29,16 @@ public final class ChartVisualizer {
         JFrame frame = new SwingWrapper<>(chart).displayChart();
 
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+    }
+
+    public void stylePieChart(PieChart chart) {
+        PieStyler styler = chart.getStyler();
+
+        styler.setLegendVisible(false);
+        styler.setLabelType(PieStyler.LabelType.NameAndPercentage);
+        styler.setLabelsDistance(1.3);
+        styler.setPlotContentSize(0.65);
+        chart.getStyler().setLabelsFontColorAutomaticEnabled(false);
     }
 
 

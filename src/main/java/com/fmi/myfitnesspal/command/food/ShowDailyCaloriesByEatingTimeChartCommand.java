@@ -1,6 +1,6 @@
 package com.fmi.myfitnesspal.command.food;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
+import org.external.ChartVisualizer;
 import com.fmi.myfitnesspal.command.AbstractPieChartCommand;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.EatingTime;
@@ -13,7 +13,7 @@ import java.util.Map;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
 
 public final class ShowDailyCaloriesByEatingTimeChartCommand extends AbstractPieChartCommand {
-    private static final String COMMAND_NAME = "show-daily-calories-chart-prototype";
+    private static final String COMMAND_NAME = "show-daily-calories-chart";
     private final FoodDiary foodDiary;
 
     public ShowDailyCaloriesByEatingTimeChartCommand(FoodDiary foodDiary, ChartVisualizer chartVisualizer) {

@@ -1,6 +1,6 @@
 package com.fmi.myfitnesspal.cli;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
+import org.external.ChartVisualizer;
 import com.fmi.myfitnesspal.command.CommandExecutor;
 import com.fmi.myfitnesspal.command.CommandParser;
 import com.fmi.myfitnesspal.command.ExecutableCommandRegistry;

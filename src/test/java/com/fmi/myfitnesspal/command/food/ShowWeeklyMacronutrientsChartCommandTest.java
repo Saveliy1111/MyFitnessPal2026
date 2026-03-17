@@ -1,6 +1,6 @@
 package com.fmi.myfitnesspal.command.food;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
+import org.external.ChartVisualizer;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import org.junit.jupiter.api.Test;

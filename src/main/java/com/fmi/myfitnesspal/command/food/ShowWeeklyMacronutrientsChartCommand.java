@@ -1,6 +1,6 @@
 package com.fmi.myfitnesspal.command.food;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
+import org.external.ChartVisualizer;
 import com.fmi.myfitnesspal.command.AbstractPieChartCommand;
 import com.fmi.myfitnesspal.command.utility.CommandUtilities;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;

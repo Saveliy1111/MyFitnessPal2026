@@ -1,6 +1,6 @@
 package com.fmi.myfitnesspal.command;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
+import org.external.ChartVisualizer;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 
