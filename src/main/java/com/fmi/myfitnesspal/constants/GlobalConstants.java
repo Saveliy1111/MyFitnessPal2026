@@ -28,7 +28,7 @@ public final class GlobalConstants {
     public static final String NOT_EXISTING_DATE_IN_EXERCISE_DIARY_MESSAGE
             = "There is no such date in your exercise diary!";
     public static final String EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE = "There is no data for this week in your diary!";
-    public static final String SUCCESSFULLY_CREATED_CHART_MESSAGE = "Successfully created chart for ";
+    public static final String SUCCESSFULLY_CREATED_PIE_CHART_MESSAGE = "Successfully created pie chart!";
 
     public static final String EMPTY_OPTIONAL_VALUE = "no";
     public static final String EXIT_COMMAND = "exit";

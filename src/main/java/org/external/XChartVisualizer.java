@@ -1,5 +1,7 @@
 package org.external;
 
+import com.fmi.myfitnesspal.chart.ChartVisualizer;
+
 import org.knowm.xchart.PieChart;
 import org.knowm.xchart.PieChartBuilder;
 import org.knowm.xchart.SwingWrapper;
@@ -8,7 +10,7 @@ import org.knowm.xchart.style.PieStyler;
 import javax.swing.JFrame;
 import java.util.Map;
 
-public final class ChartVisualizer {
+public final class XChartVisualizer implements  ChartVisualizer {
 
     public void drawPieChart(String windowTitle, Map<String, Double> chartData) {
 
