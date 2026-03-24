@@ -4,8 +4,6 @@ import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.exercise.Exercise;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -16,7 +14,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
 public class ShowDailyExerciseCommandTest {
     private final ExerciseDiary diaryMock = mock(ExerciseDiary.class);
     private final ShowDailyExerciseCommand command =  new ShowDailyExerciseCommand(diaryMock);

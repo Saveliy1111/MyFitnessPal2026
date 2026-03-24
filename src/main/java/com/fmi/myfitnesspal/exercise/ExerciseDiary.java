@@ -58,8 +58,6 @@ public final class ExerciseDiary {
         return diary.get(date).getDailyCardioDuration();
     }
 
-
-
     private boolean isDiaryEmptyOn(LocalDate date) {
         return !diary.containsKey(date);
     }

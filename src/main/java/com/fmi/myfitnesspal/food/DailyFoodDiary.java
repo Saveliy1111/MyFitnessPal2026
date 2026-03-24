@@ -66,15 +66,26 @@ public final class DailyFoodDiary {
         double dailyCalories = 0;
 
         for (EatingTime eatingTime : EatingTime.values()) {
-            List<Food> foodsEaten = this.foods.get(eatingTime);
-            for (Food food : foodsEaten) {
-                dailyCalories += food.getCalories();
-            }
+            dailyCalories += getDailyCaloriesByEatingTime(eatingTime);
+        }
+        return dailyCalories;
+    }
 
-            List<Meal> mealsEaten = this.meals.get(eatingTime);
-            for (Meal meal : mealsEaten) {
-                dailyCalories += meal.getCaloriesInMeal();
-            }
+    public double getDailyCaloriesByEatingTime(EatingTime eatingTime) {
+        if (eatingTime == null) {
+            throw new IllegalArgumentException("Eating time cannot be null");
+        }
+
+        double dailyCalories = 0;
+
+        List<Food> foodsEaten = this.foods.get(eatingTime);
+        for (Food food : foodsEaten) {
+            dailyCalories += food.getCalories();
+        }
+
+        List<Meal> mealsEaten = this.meals.get(eatingTime);
+        for (Meal meal : mealsEaten) {
+            dailyCalories += meal.getCaloriesInMeal();
         }
         return dailyCalories;
     }
