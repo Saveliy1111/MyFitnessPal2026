@@ -38,6 +38,9 @@ import com.fmi.myfitnesspal.water.WaterDiary;
 import com.fmi.myfitnesspal.command.water.AddWaterCommand;
 import com.fmi.myfitnesspal.command.water.AddWaterPortionCommand;
 import com.fmi.myfitnesspal.command.water.GetWaterCommand;
+import com.fmi.myfitnesspal.chart.ChartVisualizer;
+import org.external.XChartVisualizer;
+import com.fmi.myfitnesspal.command.factory.PieChartCommandFactory;
 
 import java.util.Scanner;
 
@@ -58,9 +61,10 @@ public final class Main {
         CommandExecutor executor = new CommandExecutor(registry);
         Scanner scanner = new Scanner(System.in);
         UserRegistration userRegistration = new UserRegistration(scanner);
+        ChartVisualizer chartVisualizer = new XChartVisualizer();
 
         fillRegistry(registry, waterDiary, foodPool, foodDiary, mealPool, exercisePool, exerciseDiary, userHolder,
-            scanner, userRegistration);
+            scanner, userRegistration, chartVisualizer);
 
         Menu menu = new Menu(registry, scanner);
         menu.start();
@@ -70,7 +74,8 @@ public final class Main {
                                      FoodPool foodPool, FoodDiary foodDiary, MealPool mealPool,
                                      ExercisePool exercisePool, ExerciseDiary exerciseDiary,
                                      UserHolder userHolder,
-                                     Scanner scanner, UserRegistration userRegistration) {
+                                     Scanner scanner, UserRegistration userRegistration,
+                                     ChartVisualizer chartVisualizer) {
         registry.addCommand(new AddWaterCommand(waterDiary));
         registry.addCommand(new AddWaterPortionCommand(waterDiary));
         registry.addCommand(new GetWaterCommand(waterDiary));
@@ -98,5 +103,8 @@ public final class Main {
         registry.addCommand(new ShowWorkoutsCommand(exercisePool));
         registry.addCommand(new GetWeeklyCaloriesCommand(foodDiary));
         registry.addCommand(new GetWeeklyCardioCommand(exerciseDiary));
+        registry.addCommand(PieChartCommandFactory.createDailyCaloriesCommand(foodDiary, chartVisualizer));
+        registry.addCommand(PieChartCommandFactory.createDailyMacronutrientsCommand(foodDiary, chartVisualizer));
+        registry.addCommand(PieChartCommandFactory.createWeeklyMacronutrientsCommand(foodDiary, chartVisualizer));
     }
 }
