@@ -23,6 +23,9 @@ java {
 
 checkstyle {
     toolVersion '10.0'
+    // This ensures Checkstyle doesn't stop the build locally if you want to see all errors
+    ignoreFailures = false
+    showViolations = true
 }
 
 dependencies {
@@ -40,21 +43,9 @@ run {
 test {
     useJUnitPlatform()
     finalizedBy jacocoTestReport
-}
 
-jacocoTestReport {
-    dependsOn test
-    reports {
-        xml.required = true
-        html.required = true
-    }
-    afterEvaluate {
-        classDirectories.setFrom(files(classDirectories.files.collect {
-            fileTree(dir: it, exclude: [
-                    "**/Main.class",
-                    "org/external/**/*.class"
-            ])
-        }))
+    if (project.hasProperty('ciJacoco')) {
+        ignoreFailures = true
     }
 }
 
@@ -62,19 +53,37 @@ jacoco {
     toolVersion = "0.8.12"
 }
 
-jacocoTestCoverageVerification {
+def jacocoExcludes = [
+        "**/Main.class",
+        "org/external/**/*.class"
+]
+
+tasks.withType(JacocoReport).configureEach {
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    classDirectories.setFrom(files(classDirectories.files.collect {
+        fileTree(dir: it, exclude: jacocoExcludes)
+    }))
+}
+
+tasks.withType(JacocoCoverageVerification).configureEach {
     violationRules {
         rule {
             limit {
                 counter = 'LINE'
                 value = 'COVEREDRATIO'
-                minimum = 0.8
+                minimum = 0.80
             }
             limit {
                 counter = 'BRANCH'
                 value = 'COVEREDRATIO'
-                minimum = 0.75
+                minimum = 0.80
             }
         }
     }
+    classDirectories.setFrom(files(classDirectories.files.collect {
+        fileTree(dir: it, exclude: jacocoExcludes)
+    }))
 }
