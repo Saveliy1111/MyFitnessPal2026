@@ -41,7 +41,7 @@ public final class PieChartCommand implements ExecutableCommand {
         String input = arguments.get(0);
 
         try {
-            Map<String, Double> pieChartData = pieChartStrategy.extractPieChartData(input, foodDiary);
+            Map<String, Double> pieChartData = pieChartStrategy.extractPieChartData(input);
             String pieChartTitle = pieChartStrategy.generatePieChartTitle(input);
 
             chartVisualizer.drawPieChart(pieChartTitle, pieChartData);

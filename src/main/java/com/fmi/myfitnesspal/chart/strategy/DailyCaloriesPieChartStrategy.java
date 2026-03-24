@@ -11,9 +11,14 @@ import java.util.Map;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
 
 public final class DailyCaloriesPieChartStrategy implements PieChartStrategy {
+    private final FoodDiary foodDiary;
+
+    public DailyCaloriesPieChartStrategy(FoodDiary foodDiary) {
+        this.foodDiary = foodDiary;
+    }
 
     @Override
-    public Map<String, Double> extractPieChartData(String input, FoodDiary foodDiary) throws InvalidCommandException {
+    public Map<String, Double> extractPieChartData(String input) throws InvalidCommandException {
         LocalDate dateInput = parseDate(input);
 
         Map<String, Double> chartData = new LinkedHashMap<>();

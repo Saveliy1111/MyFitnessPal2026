@@ -41,7 +41,7 @@ public class DailyMacronutrientsPieChartStrategyTest {
         when(diaryMock.getDailyCarbsByDate(parsedDate)).thenReturn(carbs);
         when(diaryMock.getDailyFatsByDate(parsedDate)).thenReturn(fats);
 
-        Map<String, Double> chartDataResult = dailyMacronutrientsStrategy.extractPieChartData(inputDate, diaryMock);
+        Map<String, Double> chartDataResult = dailyMacronutrientsStrategy.extractPieChartData(inputDate);
 
         assertEquals(3, chartDataResult.size(), "Map should contain exactly 3 entries.");
         assertEquals(protein, chartDataResult.get("protein"));
@@ -56,7 +56,7 @@ public class DailyMacronutrientsPieChartStrategyTest {
     @Test
     void testExtractPieChartDataWithInvalidDate() {
         assertThrows(InvalidCommandException.class,
-                () -> dailyMacronutrientsStrategy.extractPieChartData("invalid date", diaryMock));
+                () -> dailyMacronutrientsStrategy.extractPieChartData("invalid date"));
         verifyNoInteractions(diaryMock);
     }
 
@@ -68,7 +68,7 @@ public class DailyMacronutrientsPieChartStrategyTest {
         when(diaryMock.getDailyProteinByDate(parsedDate)).thenThrow(IllegalArgumentException.class);
 
         assertThrows(IllegalArgumentException.class,
-                () -> dailyMacronutrientsStrategy.extractPieChartData(inputDate, diaryMock));
+                () -> dailyMacronutrientsStrategy.extractPieChartData(inputDate));
     }
 
     @Test

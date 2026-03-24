@@ -48,7 +48,7 @@ public class DailyCaloriesPieChartStrategyTest {
         when(diaryMock.getDailyCaloriesByDateAndEatingTime(parsedDate, EatingTime.SNACKS))
                 .thenReturn(snackCalories);
 
-        Map<String, Double> chartDataResult = dailyCaloriesStrategy.extractPieChartData(inputDate, diaryMock);
+        Map<String, Double> chartDataResult = dailyCaloriesStrategy.extractPieChartData(inputDate);
 
         assertEquals(4, chartDataResult.size(), "Map should contain exactly 4 entries.");
         assertEquals(breakfastCalories, chartDataResult.get(EatingTime.BREAKFAST.name()));
@@ -69,7 +69,7 @@ public class DailyCaloriesPieChartStrategyTest {
     @Test
     void testExtractPieChartDataWithInvalidDate() {
         assertThrows(InvalidCommandException.class,
-                () -> dailyCaloriesStrategy.extractPieChartData("invalid date", diaryMock));
+                () -> dailyCaloriesStrategy.extractPieChartData("invalid date"));
         verifyNoInteractions(diaryMock);
     }
 
@@ -82,7 +82,7 @@ public class DailyCaloriesPieChartStrategyTest {
                 .thenThrow(IllegalArgumentException.class);
 
         assertThrows(IllegalArgumentException.class,
-                () -> dailyCaloriesStrategy.extractPieChartData(inputDate, diaryMock));
+                () -> dailyCaloriesStrategy.extractPieChartData(inputDate));
     }
 
     @Test

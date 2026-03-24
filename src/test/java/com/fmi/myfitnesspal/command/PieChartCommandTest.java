@@ -57,14 +57,14 @@ public final class PieChartCommandTest {
         Map<String, Double> dummyChartData = Map.of("protein", 150.0);
         String dummyTitle = "Test Chart Title";
 
-        when(pieChartStrategyMock.extractPieChartData(inputDate, foodDiaryMock)).thenReturn(dummyChartData);
+        when(pieChartStrategyMock.extractPieChartData(inputDate)).thenReturn(dummyChartData);
         when(pieChartStrategyMock.generatePieChartTitle(inputDate)).thenReturn(dummyTitle);
 
         String resultMessage = pieChartCommand.execute(List.of(inputDate));
 
         assertEquals(SUCCESSFULLY_CREATED_PIE_CHART_MESSAGE, resultMessage);
 
-        verify(pieChartStrategyMock, times(1)).extractPieChartData(inputDate, foodDiaryMock);
+        verify(pieChartStrategyMock, times(1)).extractPieChartData(inputDate);
         verify(pieChartStrategyMock, times(1)).generatePieChartTitle(inputDate);
         verify(chartVisualizerMock, times(1)).drawPieChart(dummyTitle, dummyChartData);
     }
@@ -90,7 +90,7 @@ public final class PieChartCommandTest {
         String inputDate = "20.03.2026";
         String expectedErrorMessage = "Error parsing date";
 
-        when(pieChartStrategyMock.extractPieChartData(inputDate, foodDiaryMock))
+        when(pieChartStrategyMock.extractPieChartData(inputDate))
                 .thenThrow(new InvalidCommandException(expectedErrorMessage));
 
         String result = pieChartCommand.execute(List.of(inputDate));

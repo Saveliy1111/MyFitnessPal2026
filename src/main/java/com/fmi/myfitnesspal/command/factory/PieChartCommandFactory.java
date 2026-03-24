@@ -23,7 +23,7 @@ public final class PieChartCommandFactory {
                 DAILY_CALORIES_PIE_CHART_COMMAND_NAME,
                 chartVisualizer,
                 foodDiary,
-                new DailyCaloriesPieChartStrategy()
+                new DailyCaloriesPieChartStrategy(foodDiary)
         );
     }
 
@@ -33,7 +33,7 @@ public final class PieChartCommandFactory {
                 DAILY_MACROS_PIE_CHART_COMMAND_NAME,
                 chartVisualizer,
                 foodDiary,
-                new DailyMacronutrientsPieChartStrategy()
+                new DailyMacronutrientsPieChartStrategy(foodDiary)
         );
     }
 
@@ -43,7 +43,7 @@ public final class PieChartCommandFactory {
                 WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME,
                 chartVisualizer,
                 foodDiary,
-                new WeeklyMacronutrientsPieChartStrategy()
+                new WeeklyMacronutrientsPieChartStrategy(foodDiary)
         );
     }
 }

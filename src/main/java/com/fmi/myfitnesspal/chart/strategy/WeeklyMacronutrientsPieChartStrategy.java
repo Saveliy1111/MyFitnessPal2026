@@ -12,9 +12,14 @@ import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMonda
 import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 
 public final class WeeklyMacronutrientsPieChartStrategy implements PieChartStrategy {
+    private final FoodDiary foodDiary;
+
+    public WeeklyMacronutrientsPieChartStrategy(FoodDiary foodDiary) {
+        this.foodDiary = foodDiary;
+    }
 
     @Override
-    public Map<String, Double> extractPieChartData(String input, FoodDiary foodDiary) throws InvalidCommandException {
+    public Map<String, Double> extractPieChartData(String input) throws InvalidCommandException {
         LocalDate currentWeekDay = resolveMondayDateFrom(input);
 
         Map<String, Double> pieChartData = new LinkedHashMap<>();
