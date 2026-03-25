@@ -1,0 +1,113 @@
+package com.fmi.myfitnesspal.command.user;
+
+import com.fmi.myfitnesspal.chart.ChartVisualizer;
+import com.fmi.myfitnesspal.exception.InvalidCommandException;
+import com.fmi.myfitnesspal.food.FoodDiary;
+import com.fmi.myfitnesspal.user.User;
+import com.fmi.myfitnesspal.user.UserBuilder;
+import com.fmi.myfitnesspal.user.UserHolder;
+import com.fmi.myfitnesspal.user.sex.Sex;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+public class CheckCalorieGoalCommandTest {
+
+    @Mock
+    private FoodDiary foodDiaryMock;
+
+    @Mock
+    private UserHolder userHolderMock;
+
+    @Mock
+    private ChartVisualizer chartVisualizerMock;
+
+    @InjectMocks
+    private CheckCalorieGoalCommand checkCalorieGoalCommand;
+
+    @Test
+    void testExecuteWithValidDataShouldDrawChartAndReturnReport() throws InvalidCommandException {
+        User validUser = new UserBuilder((User) null)
+                .setSex(Sex.MALE)
+                .setDailyCalorieGoal(2000)
+                .build();
+        when(userHolderMock.getUser()).thenReturn(validUser);
+
+        LocalDate monday = LocalDate.of(2026, 3, 16);
+        Map<LocalDate, Double> mockBreakdown = new LinkedHashMap<>();
+        mockBreakdown.put(monday, 2500.0);
+
+        when(foodDiaryMock.getWeeklyCaloriesBreakdownByDate(monday)).thenReturn(mockBreakdown);
+
+        String result = checkCalorieGoalCommand.execute(List.of("16.03.2026"));
+
+        Map<LocalDate, Double> expectedTargetData = new LinkedHashMap<>();
+        expectedTargetData.put(monday, 2000.0);
+
+        verify(chartVisualizerMock, times(1)).drawBarChart(
+                eq("Weekly Calorie Intake"),
+                eq(expectedTargetData),
+                eq(mockBreakdown)
+        );
+
+        assertTrue(result.contains("This week you had on average"));
+    }
+
+    @Test
+    void testExecuteWithNoCalorieGoalShouldThrowException() {
+        User userWithoutGoal = new UserBuilder((User) null)
+                .setSex(Sex.MALE)
+                .build();
+
+        when(userHolderMock.getUser()).thenReturn(userWithoutGoal);
+
+        List<String> arguments = List.of("16.03.2026");
+
+        InvalidCommandException exception = assertThrows(InvalidCommandException.class,
+                () -> checkCalorieGoalCommand.execute(arguments));
+
+        assertEquals("Please set a calorie goal first using 'set-calorie-goal'.", exception.getMessage());
+
+        verifyNoInteractions(chartVisualizerMock);
+        verifyNoInteractions(foodDiaryMock);
+    }
+
+    @Test
+    void testExecuteWithNullUserShouldThrowException() {
+        when(userHolderMock.getUser()).thenReturn(null);
+
+        List<String> arguments = List.of("16.03.2026");
+
+        InvalidCommandException exception = assertThrows(InvalidCommandException.class,
+                () -> checkCalorieGoalCommand.execute(arguments));
+
+        assertEquals("Please set a calorie goal first using 'set-calorie-goal'.", exception.getMessage());
+    }
+
+    @Test
+    void testExecuteWithInvalidArgumentsCountShouldThrowException() {
+        assertThrows(InvalidCommandException.class, () -> checkCalorieGoalCommand.execute(Collections.emptyList()));
+
+        verifyNoInteractions(userHolderMock);
+        verifyNoInteractions(foodDiaryMock);
+        verifyNoInteractions(chartVisualizerMock);
+    }
+}
