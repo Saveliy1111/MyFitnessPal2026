@@ -5,6 +5,7 @@ import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserBuilder;
 import com.fmi.myfitnesspal.user.UserHolder;
+import com.fmi.myfitnesspal.user.goal.GoalType;
 import com.fmi.myfitnesspal.user.sex.Sex;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -39,7 +40,7 @@ public class SetCalorieGoalCommandTest {
     void testExecuteWithValidArguments() throws InvalidCommandException {
         List<String> arguments = List.of("MALE", "LOSE_WEIGHT");
 
-        when(calorieCalculatorMock.getBaseCaloriesBy(Sex.MALE)).thenReturn(2400);
+        when(calorieCalculatorMock.getTargetCaloriesBy(Sex.MALE, GoalType.LOSE_WEIGHT)).thenReturn(2000);
         when(userHolderMock.getUser()).thenReturn(null);
 
         String result = setCalorieGoalCommand.execute(arguments);
