@@ -1,5 +1,7 @@
-package com.fmi.myfitnesspal.command.utility;
+package com.fmi.myfitnesspal.user.calorie_intake_calculator;
 
+import com.fmi.myfitnesspal.user.goal.Goal;
+import com.fmi.myfitnesspal.user.goal.GoalType;
 import com.fmi.myfitnesspal.user.sex.Sex;
 
 public final class BaseCalorieCalculator {
@@ -13,5 +15,12 @@ public final class BaseCalorieCalculator {
         }
 
         return sex == Sex.MALE ? MALE_BASE_CALORIES : FEMALE_BASE_CALORIES;
+    }
+
+    public int getTargetCaloriesBy(Sex sex, GoalType goalType) {
+        int baseCalories = getBaseCaloriesBy(sex);
+        int targetCalories = baseCalories + goalType.getCalories();
+
+        return targetCalories - baseCalories;
     }
 }

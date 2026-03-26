@@ -31,7 +31,7 @@ import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.user.CheckCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.RegisterNewUserCommand;
 import com.fmi.myfitnesspal.command.user.SetCalorieGoalCommand;
-import com.fmi.myfitnesspal.command.utility.BaseCalorieCalculator;
+import com.fmi.myfitnesspal.user.calorie_intake_calculator.BaseCalorieCalculator;
 import com.fmi.myfitnesspal.command.water.RemoveWaterCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterPortionCommand;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;

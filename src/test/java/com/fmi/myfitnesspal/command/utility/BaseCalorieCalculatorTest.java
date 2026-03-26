@@ -1,5 +1,6 @@
 package com.fmi.myfitnesspal.command.utility;
 
+import com.fmi.myfitnesspal.user.calorie_intake_calculator.BaseCalorieCalculator;
 import com.fmi.myfitnesspal.user.sex.Sex;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
