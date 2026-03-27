@@ -1,6 +1,7 @@
 package com.fmi.myfitnesspal.command.user;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
+import com.fmi.myfitnesspal.charts.BarChartVisualizer;
+import com.fmi.myfitnesspal.charts.chart_data_holders.BarChartConfiguration;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import com.fmi.myfitnesspal.user.User;
@@ -22,7 +23,6 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -38,7 +38,7 @@ public class CheckCalorieGoalCommandTest {
     private UserHolder userHolderMock;
 
     @Mock
-    private ChartVisualizer chartVisualizerMock;
+    private BarChartVisualizer chartVisualizerMock;
 
     @InjectMocks
     private CheckCalorieGoalCommand checkCalorieGoalCommand;
@@ -58,16 +58,18 @@ public class CheckCalorieGoalCommandTest {
         when(foodDiaryMock.getWeeklyCaloriesBreakdownByDate(monday)).thenReturn(mockBreakdown);
 
         String result = checkCalorieGoalCommand.execute(List.of("16.03.2026"));
-
-        Map<LocalDate, Double> expectedTargetData = new LinkedHashMap<>();
-        expectedTargetData.put(monday, 2000.0);
-
-        verify(chartVisualizerMock, times(1)).drawBarChart(
-                eq("Weekly Calorie Intake"),
-                eq(expectedTargetData),
-                eq(mockBreakdown)
+        BarChartConfiguration expectedConfig = new BarChartConfiguration(
+                "Weekly Calorie Intake",
+                "Days of the Week",
+                "Calories",
+                List.of("Mon"),
+                "Target Calorie Intake",
+                List.of(2000.0),
+                "Actual Calorie Intake",
+                List.of(2500.0)
         );
 
+        verify(chartVisualizerMock, times(1)).drawBarChart(expectedConfig);
         assertTrue(result.contains("This week you had on average"));
     }
 

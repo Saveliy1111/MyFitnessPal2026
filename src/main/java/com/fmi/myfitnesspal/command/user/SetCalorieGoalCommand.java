@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.command.user;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
-import com.fmi.myfitnesspal.user.calorie_intake_calculator.BaseCalorieCalculator;
+import com.fmi.myfitnesspal.user.calorie_intake_calculator.CalorieIntakeCalculator;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserBuilder;
@@ -18,9 +18,9 @@ public final class SetCalorieGoalCommand implements ExecutableCommand {
     private static final String COMMAND_NAME = "set-calorie-goal";
 
     private final UserHolder userHolder;
-    private final BaseCalorieCalculator calorieCalculator;
+    private final CalorieIntakeCalculator calorieCalculator;
 
-    public SetCalorieGoalCommand(UserHolder userHolder, BaseCalorieCalculator calorieCalculator) {
+    public SetCalorieGoalCommand(UserHolder userHolder, CalorieIntakeCalculator calorieCalculator) {
         this.userHolder = userHolder;
         this.calorieCalculator = calorieCalculator;
     }

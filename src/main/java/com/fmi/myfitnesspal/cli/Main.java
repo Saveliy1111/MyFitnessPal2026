@@ -1,8 +1,9 @@
 package com.fmi.myfitnesspal.cli;
 
-import com.fmi.myfitnesspal.chart.strategy.DailyCaloriesPieChartStrategy;
-import com.fmi.myfitnesspal.chart.strategy.DailyMacronutrientsPieChartStrategy;
-import com.fmi.myfitnesspal.chart.strategy.WeeklyMacronutrientsPieChartStrategy;
+import com.fmi.myfitnesspal.charts.BarChartVisualizer;
+import com.fmi.myfitnesspal.charts.chart_strategies.DailyCaloriesPieChartStrategy;
+import com.fmi.myfitnesspal.charts.chart_strategies.DailyMacronutrientsPieChartStrategy;
+import com.fmi.myfitnesspal.charts.chart_strategies.WeeklyMacronutrientsPieChartStrategy;
 import com.fmi.myfitnesspal.command.CommandExecutor;
 import com.fmi.myfitnesspal.command.CommandParser;
 import com.fmi.myfitnesspal.command.ExecutableCommandRegistry;
@@ -31,7 +32,7 @@ import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.user.CheckCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.RegisterNewUserCommand;
 import com.fmi.myfitnesspal.command.user.SetCalorieGoalCommand;
-import com.fmi.myfitnesspal.user.calorie_intake_calculator.BaseCalorieCalculator;
+import com.fmi.myfitnesspal.user.calorie_intake_calculator.CalorieIntakeCalculator;
 import com.fmi.myfitnesspal.command.water.RemoveWaterCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterPortionCommand;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;
@@ -45,8 +46,9 @@ import com.fmi.myfitnesspal.water.WaterDiary;
 import com.fmi.myfitnesspal.command.water.AddWaterCommand;
 import com.fmi.myfitnesspal.command.water.AddWaterPortionCommand;
 import com.fmi.myfitnesspal.command.water.GetWaterCommand;
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
-import org.external.XChartVisualizer;
+import com.fmi.myfitnesspal.charts.PieChartVisualizer;
+import org.external.XBarChartVisualizer;
+import org.external.XPieChartVisualizer;
 
 import java.util.Scanner;
 
@@ -71,11 +73,12 @@ public final class Main {
         CommandExecutor executor = new CommandExecutor(registry);
         Scanner scanner = new Scanner(System.in);
         UserRegistration userRegistration = new UserRegistration(scanner);
-        ChartVisualizer chartVisualizer = new XChartVisualizer();
-        BaseCalorieCalculator baseCalorieCalculator = new BaseCalorieCalculator();
+        PieChartVisualizer pieChartVisualizer = new XPieChartVisualizer();
+        BarChartVisualizer barChartVisualizer = new XBarChartVisualizer();
+        CalorieIntakeCalculator baseCalorieCalculator = new CalorieIntakeCalculator();
 
         fillRegistry(registry, waterDiary, foodPool, foodDiary, mealPool, exercisePool, exerciseDiary, userHolder,
-            scanner, userRegistration, chartVisualizer, baseCalorieCalculator);
+            scanner, userRegistration, pieChartVisualizer, barChartVisualizer, baseCalorieCalculator);
 
         Menu menu = new Menu(registry, scanner);
         menu.start();
@@ -86,7 +89,8 @@ public final class Main {
                                      ExercisePool exercisePool, ExerciseDiary exerciseDiary,
                                      UserHolder userHolder,
                                      Scanner scanner, UserRegistration userRegistration,
-                                     ChartVisualizer chartVisualizer, BaseCalorieCalculator calorieCalculator) {
+                                     PieChartVisualizer pieChartVisualizer, BarChartVisualizer barChartVisualizer,
+                                     CalorieIntakeCalculator calorieCalculator) {
         registry.addCommand(new AddWaterCommand(waterDiary));
         registry.addCommand(new AddWaterPortionCommand(waterDiary));
         registry.addCommand(new GetWaterCommand(waterDiary));
@@ -116,20 +120,20 @@ public final class Main {
         registry.addCommand(new GetWeeklyCardioCommand(exerciseDiary));
         registry.addCommand(new PieChartCommand(
                 DAILY_CALORIES_PIE_CHART_COMMAND_NAME,
-                chartVisualizer,
+                pieChartVisualizer,
                 foodDiary,
                 new DailyCaloriesPieChartStrategy(foodDiary)));
         registry.addCommand(new PieChartCommand(
                 DAILY_MACROS_PIE_CHART_COMMAND_NAME,
-                chartVisualizer,
+                pieChartVisualizer,
                 foodDiary,
                 new DailyMacronutrientsPieChartStrategy(foodDiary)));
         registry.addCommand(new PieChartCommand(
                 WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME,
-                chartVisualizer,
+                pieChartVisualizer,
                 foodDiary,
                 new WeeklyMacronutrientsPieChartStrategy(foodDiary)));
         registry.addCommand(new SetCalorieGoalCommand(userHolder, calorieCalculator));
-        registry.addCommand(new CheckCalorieGoalCommand(foodDiary, userHolder, chartVisualizer));
+        registry.addCommand(new CheckCalorieGoalCommand(foodDiary, userHolder, barChartVisualizer));
     }
 }

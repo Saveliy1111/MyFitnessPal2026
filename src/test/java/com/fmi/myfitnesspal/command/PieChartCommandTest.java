@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.command;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
-import com.fmi.myfitnesspal.chart.strategy.PieChartStrategy;
+import com.fmi.myfitnesspal.charts.PieChartVisualizer;
+import com.fmi.myfitnesspal.charts.chart_strategies.PieChartStrategy;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,7 +30,7 @@ public final class PieChartCommandTest {
     private static final String COMMAND_NAME = "test-pie-chart-command";
 
     @Mock
-    private ChartVisualizer chartVisualizerMock;
+    private PieChartVisualizer chartVisualizerMock;
 
     @Mock
     private FoodDiary foodDiaryMock;

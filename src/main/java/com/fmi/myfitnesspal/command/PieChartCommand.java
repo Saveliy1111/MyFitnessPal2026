@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.command;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
-import com.fmi.myfitnesspal.chart.strategy.PieChartStrategy;
+import com.fmi.myfitnesspal.charts.PieChartVisualizer;
+import com.fmi.myfitnesspal.charts.chart_strategies.PieChartStrategy;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 
@@ -16,7 +16,7 @@ public final class PieChartCommand implements ExecutableCommand {
     private static final int ARGUMENTS_COUNT = 1;
 
     private final String commandName;
-    private final ChartVisualizer chartVisualizer;
+    private final PieChartVisualizer chartVisualizer;
     private final FoodDiary foodDiary;
 
     private final PieChartStrategy pieChartStrategy;
@@ -24,7 +24,7 @@ public final class PieChartCommand implements ExecutableCommand {
 
     public PieChartCommand(
             String commandName,
-            ChartVisualizer chartVisualizer,
+            PieChartVisualizer chartVisualizer,
             FoodDiary foodDiary,
             PieChartStrategy pieChartStrategy) {
 

@@ -1,6 +1,7 @@
 package com.fmi.myfitnesspal.command.user;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
+import com.fmi.myfitnesspal.charts.BarChartVisualizer;
+import com.fmi.myfitnesspal.charts.chart_data_holders.BarChartConfiguration;
 import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.command.utility.CalorieReportFormatter;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
@@ -9,27 +10,24 @@ import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserHolder;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.LinkedHashMap;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.getShortNameOfDayOfWeek;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMondayDateFrom;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 
 public final class CheckCalorieGoalCommand implements ExecutableCommand {
-
     private static final int ARGUMENTS_COUNT = 1;
     private static final String COMMAND_NAME = "check-calorie-goal";
     private static final String CHART_TITLE = "Weekly Calorie Intake";
-    private static final DateTimeFormatter DAY_FORMATTER = DateTimeFormatter.ofPattern("EEE", Locale.ENGLISH);
 
     private final FoodDiary foodDiary;
     private final UserHolder userHolder;
-    private final ChartVisualizer chartVisualizer;
+    private final BarChartVisualizer chartVisualizer;
 
-    public CheckCalorieGoalCommand(FoodDiary foodDiary, UserHolder userHolder, ChartVisualizer chartVisualizer) {
+    public CheckCalorieGoalCommand(FoodDiary foodDiary, UserHolder userHolder, BarChartVisualizer chartVisualizer) {
         this.foodDiary = foodDiary;
         this.userHolder = userHolder;
         this.chartVisualizer = chartVisualizer;
@@ -43,10 +41,10 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
         int dailyCaloriesGoal = user.dailyCalorieGoal();
 
         LocalDate mondayDate = resolveMondayDateFrom(arguments.get(0));
-        Map<LocalDate, Double> weeklyBreakdown = foodDiary.getWeeklyCaloriesBreakdownByDate(mondayDate);
+        Map<LocalDate, Double> weeklyCaloriesBreakdown = foodDiary.getWeeklyCaloriesBreakdownByDate(mondayDate);
 
-        displayBarChart(weeklyBreakdown, dailyCaloriesGoal);
-        return CalorieReportFormatter.generateReport(weeklyBreakdown, dailyCaloriesGoal);
+        displayBarChart(weeklyCaloriesBreakdown, dailyCaloriesGoal);
+        return CalorieReportFormatter.generateReport(weeklyCaloriesBreakdown, dailyCaloriesGoal);
     }
 
     private User getValidUserOrThrow() throws InvalidCommandException {
@@ -57,14 +55,32 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
         return user;
     }
 
-    private void displayBarChart(Map<LocalDate, Double> weeklyBreakdown, int dailyGoal) {
-        Map<LocalDate, Double> targetData = new LinkedHashMap<>();
+    private void displayBarChart(Map<LocalDate, Double> weeklyCaloriesBreakdown, int dailyCaloriesGoal) {
+        List<String> daysOfWeek = new ArrayList<>();
+        List<Double> targetCalorieIntakeData = new ArrayList<>();
+        List<Double> actualCalorieIntakeData = new ArrayList<>();
 
-        for (LocalDate date : weeklyBreakdown.keySet()) {
-            targetData.put(date, (double) dailyGoal);
+        for (Map.Entry<LocalDate, Double> dailyCalorieEntry : weeklyCaloriesBreakdown.entrySet()) {
+           LocalDate dayEntry = dailyCalorieEntry.getKey();
+            String dayName = getShortNameOfDayOfWeek(dayEntry);
+
+            daysOfWeek.add(dayName);
+            targetCalorieIntakeData.add((double) dailyCaloriesGoal);
+            actualCalorieIntakeData.add(dailyCalorieEntry.getValue());
         }
 
-        chartVisualizer.drawBarChart(CHART_TITLE, targetData, weeklyBreakdown);
+        BarChartConfiguration barChartConfiguration = new BarChartConfiguration(
+                CHART_TITLE,
+                "Days of the Week",
+                "Calories",
+                daysOfWeek,
+                "Target Calorie Intake",
+                targetCalorieIntakeData,
+                "Actual Calorie Intake",
+                actualCalorieIntakeData
+        );
+
+        chartVisualizer.drawBarChart(barChartConfiguration);
     }
 
     @Override
