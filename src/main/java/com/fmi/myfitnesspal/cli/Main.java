@@ -1,9 +1,9 @@
 package com.fmi.myfitnesspal.cli;
 
 import com.fmi.myfitnesspal.charts.BarChartVisualizer;
-import com.fmi.myfitnesspal.charts.chart_strategies.DailyCaloriesPieChartStrategy;
-import com.fmi.myfitnesspal.charts.chart_strategies.DailyMacronutrientsPieChartStrategy;
-import com.fmi.myfitnesspal.charts.chart_strategies.WeeklyMacronutrientsPieChartStrategy;
+import com.fmi.myfitnesspal.charts.chartstrategies.DailyCaloriesPieChartStrategy;
+import com.fmi.myfitnesspal.charts.chartstrategies.DailyMacronutrientsPieChartStrategy;
+import com.fmi.myfitnesspal.charts.chartstrategies.WeeklyMacronutrientsPieChartStrategy;
 import com.fmi.myfitnesspal.command.CommandExecutor;
 import com.fmi.myfitnesspal.command.CommandParser;
 import com.fmi.myfitnesspal.command.ExecutableCommandRegistry;
@@ -32,8 +32,8 @@ import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.user.CheckCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.RegisterNewUserCommand;
 import com.fmi.myfitnesspal.command.user.SetCalorieGoalCommand;
-import com.fmi.myfitnesspal.command.utility.calorie_reports.CalorieReportFormatter;
-import com.fmi.myfitnesspal.user.calorie_intake_calculator.CalorieIntakeCalculator;
+import com.fmi.myfitnesspal.command.utility.caloriereports.CalorieReportFormatter;
+import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;
 import com.fmi.myfitnesspal.command.water.RemoveWaterCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterPortionCommand;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;

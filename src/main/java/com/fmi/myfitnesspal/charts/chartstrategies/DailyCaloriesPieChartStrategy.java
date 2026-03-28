@@ -1,6 +1,7 @@
-package com.fmi.myfitnesspal.charts.chart_strategies;
+package com.fmi.myfitnesspal.charts.chartstrategies;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
+import com.fmi.myfitnesspal.food.EatingTime;
 import com.fmi.myfitnesspal.food.FoodDiary;
 
 import java.time.LocalDate;
@@ -9,10 +10,10 @@ import java.util.Map;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
 
-public final class DailyMacronutrientsPieChartStrategy implements PieChartStrategy {
+public final class DailyCaloriesPieChartStrategy implements PieChartStrategy {
     private final FoodDiary foodDiary;
 
-    public DailyMacronutrientsPieChartStrategy(FoodDiary foodDiary) {
+    public DailyCaloriesPieChartStrategy(FoodDiary foodDiary) {
         this.foodDiary = foodDiary;
     }
 
@@ -21,15 +22,17 @@ public final class DailyMacronutrientsPieChartStrategy implements PieChartStrate
         LocalDate dateInput = parseDate(input);
 
         Map<String, Double> chartData = new LinkedHashMap<>();
-        chartData.put("protein", foodDiary.getDailyProteinByDate(dateInput));
-        chartData.put("carbs", foodDiary.getDailyCarbsByDate(dateInput));
-        chartData.put("fats", foodDiary.getDailyFatsByDate(dateInput));
+
+        for (EatingTime eatingTime : EatingTime.values()) {
+            double calories = foodDiary.getDailyCaloriesByDateAndEatingTime(dateInput, eatingTime);
+            chartData.put(eatingTime.name(), calories);
+        }
 
         return chartData;
     }
 
     @Override
     public String generatePieChartTitle(String input) {
-        return "Daily macronutrients chart for (" + input + ")";
+        return "Daily calories chart for (" + input + ")";
     }
 }

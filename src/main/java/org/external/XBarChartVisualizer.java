@@ -1,7 +1,7 @@
 package org.external;
 
 import com.fmi.myfitnesspal.charts.BarChartVisualizer;
-import com.fmi.myfitnesspal.charts.chart_data_holders.BarChartConfiguration;
+import com.fmi.myfitnesspal.charts.chartdataholders.BarChartConfiguration;
 import org.knowm.xchart.CategoryChart;
 import org.knowm.xchart.CategoryChartBuilder;
 import org.knowm.xchart.SwingWrapper;
@@ -13,7 +13,7 @@ import javax.swing.JFrame;
 public final class XBarChartVisualizer implements BarChartVisualizer {
 
     @Override
-    public void drawBarChart(BarChartConfiguration barChartConfiguration) {
+    public void draw(BarChartConfiguration barChartConfiguration) {
         CategoryChart barChart = new CategoryChartBuilder()
                 .width(1000)
                 .height(800)

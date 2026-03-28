@@ -1,4 +1,4 @@
-package com.fmi.myfitnesspal.charts.chart_strategies;
+package com.fmi.myfitnesspal.charts.chartstrategies;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 

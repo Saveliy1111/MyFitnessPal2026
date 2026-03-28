@@ -1,4 +1,4 @@
-package com.fmi.myfitnesspal.user.calorie_intake_calculator;
+package com.fmi.myfitnesspal.user.calorieintakecalculator;
 
 import com.fmi.myfitnesspal.user.goal.GoalType;
 import com.fmi.myfitnesspal.user.sex.Sex;

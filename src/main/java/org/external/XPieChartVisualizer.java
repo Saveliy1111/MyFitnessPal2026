@@ -13,7 +13,7 @@ import java.util.Map;
 
 public final class XPieChartVisualizer implements PieChartVisualizer {
 
-    public void drawPieChart(String windowTitle, Map<String, Double> chartData) {
+    public void draw(String windowTitle, Map<String, Double> chartData) {
 
         PieChart chart = new PieChartBuilder()
                 .width(1000)

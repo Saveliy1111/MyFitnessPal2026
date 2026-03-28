@@ -1,6 +1,6 @@
 package com.fmi.myfitnesspal.command.user;
 
-import com.fmi.myfitnesspal.user.calorie_intake_calculator.CalorieIntakeCalculator;
+import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserBuilder;

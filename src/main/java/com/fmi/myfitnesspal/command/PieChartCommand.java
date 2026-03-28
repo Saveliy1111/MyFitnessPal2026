@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.command;
 
 import com.fmi.myfitnesspal.charts.PieChartVisualizer;
-import com.fmi.myfitnesspal.charts.chart_strategies.PieChartStrategy;
+import com.fmi.myfitnesspal.charts.chartstrategies.PieChartStrategy;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 
@@ -44,7 +44,7 @@ public final class PieChartCommand implements ExecutableCommand {
             Map<String, Double> pieChartData = pieChartStrategy.extractPieChartData(input);
             String pieChartTitle = pieChartStrategy.generatePieChartTitle(input);
 
-            chartVisualizer.drawPieChart(pieChartTitle, pieChartData);
+            chartVisualizer.draw(pieChartTitle, pieChartData);
 
             return SUCCESSFULLY_CREATED_PIE_CHART_MESSAGE;
         } catch (InvalidCommandException exception) {

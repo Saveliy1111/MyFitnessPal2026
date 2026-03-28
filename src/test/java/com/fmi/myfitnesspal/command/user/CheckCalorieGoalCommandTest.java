@@ -1,9 +1,9 @@
 package com.fmi.myfitnesspal.command.user;
 
 import com.fmi.myfitnesspal.charts.BarChartVisualizer;
-import com.fmi.myfitnesspal.charts.chart_data_holders.BarChartConfiguration;
-import com.fmi.myfitnesspal.command.utility.calorie_reports.CalorieReportFormatter;
-import com.fmi.myfitnesspal.command.utility.calorie_reports.WeeklyCalorieReportData;
+import com.fmi.myfitnesspal.charts.chartdataholders.BarChartConfiguration;
+import com.fmi.myfitnesspal.command.utility.caloriereports.CalorieReportFormatter;
+import com.fmi.myfitnesspal.command.utility.caloriereports.WeeklyCalorieReportData;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import com.fmi.myfitnesspal.user.User;
@@ -79,7 +79,7 @@ public class CheckCalorieGoalCommandTest {
                 List.of(2500.0)
         );
 
-        verify(chartVisualizerMock, times(1)).drawBarChart(expectedConfig);
+        verify(chartVisualizerMock, times(1)).draw(expectedConfig);
         assertTrue(result.contains("This week you had on average"));
     }
 

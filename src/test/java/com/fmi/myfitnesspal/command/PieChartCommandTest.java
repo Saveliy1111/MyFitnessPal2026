@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.command;
 
 import com.fmi.myfitnesspal.charts.PieChartVisualizer;
-import com.fmi.myfitnesspal.charts.chart_strategies.PieChartStrategy;
+import com.fmi.myfitnesspal.charts.chartstrategies.PieChartStrategy;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import org.junit.jupiter.api.BeforeEach;
@@ -66,7 +66,7 @@ public final class PieChartCommandTest {
 
         verify(pieChartStrategyMock, times(1)).extractPieChartData(inputDate);
         verify(pieChartStrategyMock, times(1)).generatePieChartTitle(inputDate);
-        verify(chartVisualizerMock, times(1)).drawPieChart(dummyTitle, dummyChartData);
+        verify(chartVisualizerMock, times(1)).draw(dummyTitle, dummyChartData);
     }
 
     @Test
@@ -97,6 +97,6 @@ public final class PieChartCommandTest {
 
         assertEquals(expectedErrorMessage, result);
 
-        verify(chartVisualizerMock, never()).drawPieChart(anyString(), anyMap());
+        verify(chartVisualizerMock, never()).draw(anyString(), anyMap());
     }
 }
