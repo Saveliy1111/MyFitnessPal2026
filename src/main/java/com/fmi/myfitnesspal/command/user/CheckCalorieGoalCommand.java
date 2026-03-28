@@ -3,7 +3,8 @@ package com.fmi.myfitnesspal.command.user;
 import com.fmi.myfitnesspal.charts.BarChartVisualizer;
 import com.fmi.myfitnesspal.charts.chart_data_holders.BarChartConfiguration;
 import com.fmi.myfitnesspal.command.ExecutableCommand;
-import com.fmi.myfitnesspal.command.utility.CalorieReportFormatter;
+import com.fmi.myfitnesspal.command.utility.calorie_reports.CalorieReportFormatter;
+import com.fmi.myfitnesspal.command.utility.calorie_reports.WeeklyCalorieReportData;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import com.fmi.myfitnesspal.user.User;
@@ -26,11 +27,14 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
     private final FoodDiary foodDiary;
     private final UserHolder userHolder;
     private final BarChartVisualizer chartVisualizer;
+    private final CalorieReportFormatter calorieReportFormatter;
 
-    public CheckCalorieGoalCommand(FoodDiary foodDiary, UserHolder userHolder, BarChartVisualizer chartVisualizer) {
+    public CheckCalorieGoalCommand(FoodDiary foodDiary, UserHolder userHolder,
+                                   BarChartVisualizer chartVisualizer, CalorieReportFormatter calorieReportFormatter) {
         this.foodDiary = foodDiary;
         this.userHolder = userHolder;
         this.chartVisualizer = chartVisualizer;
+        this.calorieReportFormatter = calorieReportFormatter;
     }
 
     @Override
@@ -44,7 +48,9 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
         Map<LocalDate, Double> weeklyCaloriesBreakdown = foodDiary.getWeeklyCaloriesBreakdownByDate(mondayDate);
 
         displayBarChart(weeklyCaloriesBreakdown, dailyCaloriesGoal);
-        return CalorieReportFormatter.generateReport(weeklyCaloriesBreakdown, dailyCaloriesGoal);
+
+        WeeklyCalorieReportData reportData = new WeeklyCalorieReportData(weeklyCaloriesBreakdown, dailyCaloriesGoal);
+        return calorieReportFormatter.generateReport(reportData);
     }
 
     private User getValidUserOrThrow() throws InvalidCommandException {

@@ -1,5 +1,7 @@
 package com.fmi.myfitnesspal.command.utility;
 
+import com.fmi.myfitnesspal.command.utility.calorie_reports.CalorieReportFormatter;
+import com.fmi.myfitnesspal.command.utility.calorie_reports.WeeklyCalorieReportData;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -26,8 +28,11 @@ public class CalorieReportFormatterTest {
         weeklyCalorieBreakdown.put(monday.plusDays(6), 2000.0);
 
 
-        String resultReport = CalorieReportFormatter.generateReport(weeklyCalorieBreakdown, dailyCaloriesGoal);
 
+        CalorieReportFormatter formatter = new CalorieReportFormatter();
+        WeeklyCalorieReportData reportData = new WeeklyCalorieReportData(weeklyCalorieBreakdown, dailyCaloriesGoal);
+
+        String resultReport = formatter.generateReport(reportData);
         String expectedReport =
                 "This week you had on average 100 kcal more than your 2000 kcal goal.\n\n"
                         + "Mon            Tue            Wed            Thu            "

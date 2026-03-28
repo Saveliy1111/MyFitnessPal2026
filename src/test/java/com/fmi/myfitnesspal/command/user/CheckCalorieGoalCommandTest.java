@@ -2,6 +2,8 @@ package com.fmi.myfitnesspal.command.user;
 
 import com.fmi.myfitnesspal.charts.BarChartVisualizer;
 import com.fmi.myfitnesspal.charts.chart_data_holders.BarChartConfiguration;
+import com.fmi.myfitnesspal.command.utility.calorie_reports.CalorieReportFormatter;
+import com.fmi.myfitnesspal.command.utility.calorie_reports.WeeklyCalorieReportData;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import com.fmi.myfitnesspal.user.User;
@@ -40,6 +42,9 @@ public class CheckCalorieGoalCommandTest {
     @Mock
     private BarChartVisualizer chartVisualizerMock;
 
+    @Mock
+    private CalorieReportFormatter reportFormatterMock;
+
     @InjectMocks
     private CheckCalorieGoalCommand checkCalorieGoalCommand;
 
@@ -56,6 +61,11 @@ public class CheckCalorieGoalCommandTest {
         mockBreakdown.put(monday, 2500.0);
 
         when(foodDiaryMock.getWeeklyCaloriesBreakdownByDate(monday)).thenReturn(mockBreakdown);
+
+
+        WeeklyCalorieReportData expectedReportData = new WeeklyCalorieReportData(mockBreakdown, 2000);
+        when(reportFormatterMock.generateReport(expectedReportData))
+                .thenReturn("This week you had on average 500 kcal more...");
 
         String result = checkCalorieGoalCommand.execute(List.of("16.03.2026"));
         BarChartConfiguration expectedConfig = new BarChartConfiguration(
@@ -90,6 +100,7 @@ public class CheckCalorieGoalCommandTest {
 
         verifyNoInteractions(chartVisualizerMock);
         verifyNoInteractions(foodDiaryMock);
+        verifyNoInteractions(reportFormatterMock);
     }
 
     @Test

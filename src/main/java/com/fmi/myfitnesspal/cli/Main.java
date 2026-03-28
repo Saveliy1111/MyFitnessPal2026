@@ -32,6 +32,7 @@ import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.user.CheckCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.RegisterNewUserCommand;
 import com.fmi.myfitnesspal.command.user.SetCalorieGoalCommand;
+import com.fmi.myfitnesspal.command.utility.calorie_reports.CalorieReportFormatter;
 import com.fmi.myfitnesspal.user.calorie_intake_calculator.CalorieIntakeCalculator;
 import com.fmi.myfitnesspal.command.water.RemoveWaterCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterPortionCommand;
@@ -76,9 +77,11 @@ public final class Main {
         PieChartVisualizer pieChartVisualizer = new XPieChartVisualizer();
         BarChartVisualizer barChartVisualizer = new XBarChartVisualizer();
         CalorieIntakeCalculator baseCalorieCalculator = new CalorieIntakeCalculator();
+        CalorieReportFormatter calorieReportFormatter = new CalorieReportFormatter();
 
         fillRegistry(registry, waterDiary, foodPool, foodDiary, mealPool, exercisePool, exerciseDiary, userHolder,
-            scanner, userRegistration, pieChartVisualizer, barChartVisualizer, baseCalorieCalculator);
+            scanner, userRegistration, pieChartVisualizer, barChartVisualizer, baseCalorieCalculator,
+                calorieReportFormatter);
 
         Menu menu = new Menu(registry, scanner);
         menu.start();
@@ -90,7 +93,8 @@ public final class Main {
                                      UserHolder userHolder,
                                      Scanner scanner, UserRegistration userRegistration,
                                      PieChartVisualizer pieChartVisualizer, BarChartVisualizer barChartVisualizer,
-                                     CalorieIntakeCalculator calorieCalculator) {
+                                     CalorieIntakeCalculator calorieCalculator,
+                                     CalorieReportFormatter calorieReportFormatter) {
         registry.addCommand(new AddWaterCommand(waterDiary));
         registry.addCommand(new AddWaterPortionCommand(waterDiary));
         registry.addCommand(new GetWaterCommand(waterDiary));
@@ -134,6 +138,7 @@ public final class Main {
                 foodDiary,
                 new WeeklyMacronutrientsPieChartStrategy(foodDiary)));
         registry.addCommand(new SetCalorieGoalCommand(userHolder, calorieCalculator));
-        registry.addCommand(new CheckCalorieGoalCommand(foodDiary, userHolder, barChartVisualizer));
+        registry.addCommand(new CheckCalorieGoalCommand(foodDiary, userHolder,
+                barChartVisualizer, calorieReportFormatter));
     }
 }
