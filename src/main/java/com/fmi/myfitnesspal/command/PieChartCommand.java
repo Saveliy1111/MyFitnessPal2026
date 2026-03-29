@@ -1,9 +1,9 @@
 package com.fmi.myfitnesspal.command;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
-import com.fmi.myfitnesspal.chart.strategy.PieChartStrategy;
+import com.fmi.myfitnesspal.chart.PieChartVisualizer;
+import com.fmi.myfitnesspal.chart.chartdataholder.PieChartConfiguration;
+import com.fmi.myfitnesspal.chart.chartstrategy.PieChartStrategy;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.FoodDiary;
 
 import java.util.List;
 import java.util.Map;
@@ -16,21 +16,18 @@ public final class PieChartCommand implements ExecutableCommand {
     private static final int ARGUMENTS_COUNT = 1;
 
     private final String commandName;
-    private final ChartVisualizer chartVisualizer;
-    private final FoodDiary foodDiary;
+    private final PieChartVisualizer chartVisualizer;
 
     private final PieChartStrategy pieChartStrategy;
 
 
     public PieChartCommand(
             String commandName,
-            ChartVisualizer chartVisualizer,
-            FoodDiary foodDiary,
+            PieChartVisualizer chartVisualizer,
             PieChartStrategy pieChartStrategy) {
 
         this.commandName = commandName;
         this.chartVisualizer = chartVisualizer;
-        this.foodDiary = foodDiary;
         this.pieChartStrategy = pieChartStrategy;
     }
 
@@ -44,7 +41,8 @@ public final class PieChartCommand implements ExecutableCommand {
             Map<String, Double> pieChartData = pieChartStrategy.extractPieChartData(input);
             String pieChartTitle = pieChartStrategy.generatePieChartTitle(input);
 
-            chartVisualizer.drawPieChart(pieChartTitle, pieChartData);
+            PieChartConfiguration pieChartConfiguration = new PieChartConfiguration(pieChartTitle, pieChartData);
+            chartVisualizer.draw(pieChartConfiguration);
 
             return SUCCESSFULLY_CREATED_PIE_CHART_MESSAGE;
         } catch (InvalidCommandException exception) {

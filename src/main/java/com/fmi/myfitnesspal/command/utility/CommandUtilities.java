@@ -11,9 +11,11 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.TextStyle;
 import java.time.temporal.IsoFields;
 import java.time.temporal.WeekFields;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -156,5 +158,9 @@ public final class CommandUtilities {
             return String.format("%dh %dmin", hours, minutes);
         }
         return String.format("%d min", totalMinutes);
+    }
+
+    public static String getShortNameOfDayOfWeek(LocalDate inputDate) {
+        return inputDate.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
     }
 }

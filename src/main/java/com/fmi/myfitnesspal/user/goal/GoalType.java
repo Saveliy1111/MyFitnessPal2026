@@ -2,10 +2,10 @@ package com.fmi.myfitnesspal.user.goal;
 
 import java.util.Set;
 
-public enum GoalType {
-    LOSE_WEIGHT(-100, CompatibilityType.SINGLE),
+public enum     GoalType {
+    LOSE_WEIGHT(-400, CompatibilityType.SINGLE),
     MAINTAIN_WEIGHT(0, CompatibilityType.SINGLE),
-    GAIN_WEIGHT(+100, CompatibilityType.SINGLE),
+    GAIN_WEIGHT(+400, CompatibilityType.SINGLE),
     GAIN_MUSCLE(0, CompatibilityType.MULTIPLE),
     MODIFY_MY_DIET(0, CompatibilityType.MULTIPLE),
     MANAGE_STRESS(0, CompatibilityType.MULTIPLE);
