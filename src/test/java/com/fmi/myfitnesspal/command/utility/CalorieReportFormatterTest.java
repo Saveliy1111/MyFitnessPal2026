@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.command.utility;
 
-import com.fmi.myfitnesspal.command.utility.caloriereports.CalorieReportFormatter;
-import com.fmi.myfitnesspal.command.utility.caloriereports.WeeklyCalorieReportData;
+import com.fmi.myfitnesspal.command.utility.caloriereport.CalorieReportFormatter;
+import com.fmi.myfitnesspal.command.utility.caloriereport.WeeklyCalorieReportData;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;

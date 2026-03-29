@@ -1,10 +1,10 @@
 package com.fmi.myfitnesspal.command.user;
 
-import com.fmi.myfitnesspal.charts.BarChartVisualizer;
-import com.fmi.myfitnesspal.charts.chartdataholders.BarChartConfiguration;
+import com.fmi.myfitnesspal.chart.BarChartVisualizer;
+import com.fmi.myfitnesspal.chart.chartdataholder.BarChartConfiguration;
 import com.fmi.myfitnesspal.command.ExecutableCommand;
-import com.fmi.myfitnesspal.command.utility.caloriereports.CalorieReportFormatter;
-import com.fmi.myfitnesspal.command.utility.caloriereports.WeeklyCalorieReportData;
+import com.fmi.myfitnesspal.command.utility.caloriereport.CalorieReportFormatter;
+import com.fmi.myfitnesspal.command.utility.caloriereport.WeeklyCalorieReportData;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import com.fmi.myfitnesspal.user.User;

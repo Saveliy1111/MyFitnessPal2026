@@ -1,4 +1,4 @@
-package com.fmi.myfitnesspal.command.utility.caloriereports;
+package com.fmi.myfitnesspal.command.utility.caloriereport;
 
 import java.time.LocalDate;
 import java.util.Map;
