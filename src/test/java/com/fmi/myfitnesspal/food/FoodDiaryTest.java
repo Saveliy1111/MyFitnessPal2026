@@ -7,6 +7,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -162,6 +163,38 @@ public final class FoodDiaryTest {
     @Test
     public void getDailyFatsByDateWithNonExistingDateThrowsException() {
         assertThrows(IllegalArgumentException.class, () -> foodDiary.getDailyFatsByDate(today));
+    }
+
+    @Test
+    public void  getWeeklyCaloriesBreakdownByDateTest() {
+        LocalDate monday = LocalDate.of(2026, 5, 25);
+        LocalDate wednesday = monday.plusDays(2);
+        LocalDate sunday = monday.plusDays(6);
+
+        foodDiary.addFood(monday, EatingTime.BREAKFAST, firstFood, 1);
+        foodDiary.addFood(wednesday, EatingTime.LUNCH, secondFood, 1);
+        foodDiary.addMeal(sunday, EatingTime.DINNER, firstMeal);
+
+        Map<LocalDate, Double> weeklyCalorieBreakdown = foodDiary.getWeeklyCaloriesBreakdownByDate(monday);
+
+        assertEquals(7, weeklyCalorieBreakdown.size(), "Breakdown should contain exactly 7 days.");
+
+        assertEquals(firstFood.getCalories(), weeklyCalorieBreakdown.get(monday));
+        assertEquals(secondFood.getCalories(), weeklyCalorieBreakdown.get(wednesday));
+        assertEquals(firstMeal.getCaloriesInMeal(), weeklyCalorieBreakdown.get(sunday));
+
+        assertEquals(0.0, weeklyCalorieBreakdown.get(monday.plusDays(1)));
+        assertEquals(0.0, weeklyCalorieBreakdown.get(monday.plusDays(3)));
+        assertEquals(0.0, weeklyCalorieBreakdown.get(monday.plusDays(4)));
+        assertEquals(0.0, weeklyCalorieBreakdown.get(monday.plusDays(5)));
+    }
+
+    @Test
+    public void getWeeklyCaloriesBreakdownByDateWithEmptyWeekThrowsException() {
+        LocalDate monday = LocalDate.of(2026, 5, 25);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> foodDiary.getWeeklyCaloriesBreakdownByDate(monday));
     }
 
     @ParameterizedTest

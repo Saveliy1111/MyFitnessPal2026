@@ -76,4 +76,32 @@ public class DailyExerciseDiaryTest {
         testDiary.removeExercise(CARDIO1.name());
         assertEquals(STRENGTH1.burnedCalories(), testDiary.getBurnedDailyCalories());
     }
+
+    @Test
+    void testGetDailyCardioDuration() throws UnknownExerciseException {
+        testDiary.logExercise(CARDIO_NAME);
+        testDiary.logExercise(STRENGTH_NAME);
+
+        int expectedDuration = CARDIO1.durationInMinutes();
+
+        assertEquals(expectedDuration, testDiary.getDailyCardioDuration(),
+                "The duration should only include cardio exercises.");
+
+        testDiary.removeExercise(CARDIO_NAME);
+        testDiary.removeExercise(STRENGTH_NAME);
+    }
+
+    @Test
+    void testGetBurnedDailyCaloriesByCardio() throws UnknownExerciseException {
+        testDiary.logExercise(CARDIO_NAME);
+        testDiary.logExercise(STRENGTH_NAME);
+
+        int expectedCardioCalories = CARDIO1.burnedCalories();
+
+        assertEquals(expectedCardioCalories, testDiary.getBurnedDailyCaloriesByCardio(),
+                "Burned calories should only include cardio exercises.");
+
+        testDiary.removeExercise(CARDIO_NAME);
+        testDiary.removeExercise(STRENGTH_NAME);
+    }
 }
