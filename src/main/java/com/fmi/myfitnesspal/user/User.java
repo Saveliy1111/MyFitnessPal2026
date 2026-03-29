@@ -18,6 +18,7 @@ public record User(
         ActivityLevel activityLevel,
         Weight weightGoal,
         Weight weeklyWeightGoal,
-        List<Goal> goals
+        List<Goal> goals,
+        Integer dailyCalorieGoal
 ) {
 }

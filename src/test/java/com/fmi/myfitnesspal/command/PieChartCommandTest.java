@@ -1,9 +1,9 @@
 package com.fmi.myfitnesspal.command;
 
-import com.fmi.myfitnesspal.chart.ChartVisualizer;
-import com.fmi.myfitnesspal.chart.strategy.PieChartStrategy;
+import com.fmi.myfitnesspal.chart.PieChartVisualizer;
+import com.fmi.myfitnesspal.chart.chartdataholder.PieChartConfiguration;
+import com.fmi.myfitnesspal.chart.chartstrategy.PieChartStrategy;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.FoodDiary;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -16,8 +16,7 @@ import java.util.Map;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_CREATED_PIE_CHART_MESSAGE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.anyMap;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -30,10 +29,7 @@ public final class PieChartCommandTest {
     private static final String COMMAND_NAME = "test-pie-chart-command";
 
     @Mock
-    private ChartVisualizer chartVisualizerMock;
-
-    @Mock
-    private FoodDiary foodDiaryMock;
+    private PieChartVisualizer chartVisualizerMock;
 
     @Mock
     private PieChartStrategy pieChartStrategyMock;
@@ -45,7 +41,6 @@ public final class PieChartCommandTest {
         pieChartCommand = new PieChartCommand(
                 COMMAND_NAME,
                 chartVisualizerMock,
-                foodDiaryMock,
                 pieChartStrategyMock
         );
     }
@@ -64,9 +59,11 @@ public final class PieChartCommandTest {
 
         assertEquals(SUCCESSFULLY_CREATED_PIE_CHART_MESSAGE, resultMessage);
 
+
         verify(pieChartStrategyMock, times(1)).extractPieChartData(inputDate);
         verify(pieChartStrategyMock, times(1)).generatePieChartTitle(inputDate);
-        verify(chartVisualizerMock, times(1)).drawPieChart(dummyTitle, dummyChartData);
+        PieChartConfiguration expectedConfig = new PieChartConfiguration(dummyTitle, dummyChartData);
+        verify(chartVisualizerMock, times(1)).draw(expectedConfig);
     }
 
     @Test
@@ -97,6 +94,6 @@ public final class PieChartCommandTest {
 
         assertEquals(expectedErrorMessage, result);
 
-        verify(chartVisualizerMock, never()).drawPieChart(anyString(), anyMap());
+        verify(chartVisualizerMock, never()).draw(any(PieChartConfiguration.class));
     }
 }

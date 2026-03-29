@@ -32,4 +32,8 @@ public final class GlobalConstants {
 
     public static final String EMPTY_OPTIONAL_VALUE = "no";
     public static final String EXIT_COMMAND = "exit";
+
+    public static final String DAILY_CALORIES_PIE_CHART_COMMAND_NAME = "show-daily-calories-chart";
+    public static final String DAILY_MACROS_PIE_CHART_COMMAND_NAME = "show-daily-macronutrients-chart";
+    public static final String WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME = "show-weekly-macronutrients-chart";
 }

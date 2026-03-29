@@ -20,8 +20,24 @@ public final class UserBuilder {
     private Weight weightGoal;
     private Weight weeklyWeightGoal;
     private List<Goal> goals;
+    private Integer dailyCalorieGoal;
 
     public UserBuilder() {
+    }
+
+    public UserBuilder(User user) {
+        if (user != null) {
+            this.height = user.height();
+            this.weight = user.weight();
+            this.age = user.age();
+            this.sex = user.sex();
+            this.country = user.country();
+            this.activityLevel = user.activityLevel();
+            this.weightGoal = user.weightGoal();
+            this.weeklyWeightGoal = user.weeklyWeightGoal();
+            this.goals = user.goals();
+            this.dailyCalorieGoal = user.dailyCalorieGoal();
+        }
     }
 
     public UserBuilder setHeight(Height height) {
@@ -69,7 +85,13 @@ public final class UserBuilder {
         return this;
     }
 
+    public UserBuilder setDailyCalorieGoal(Integer dailyCalorieGoal) {
+        this.dailyCalorieGoal = dailyCalorieGoal;
+        return this;
+    }
+
     public User build() {
-        return new User(height, weight, age, sex, country, activityLevel, weightGoal, weeklyWeightGoal, goals);
+        return new User(height, weight, age, sex, country,
+                activityLevel, weightGoal, weeklyWeightGoal, goals, dailyCalorieGoal);
     }
 }

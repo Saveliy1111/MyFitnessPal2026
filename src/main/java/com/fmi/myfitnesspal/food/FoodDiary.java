@@ -4,8 +4,12 @@ import com.fmi.myfitnesspal.constants.GlobalConstants;
 
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
+
+import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 
 public final class FoodDiary {
 
@@ -65,6 +69,30 @@ public final class FoodDiary {
     public double getDailyFatsByDate(LocalDate date) {
         validateDate(date);
         return this.diary.get(date).getDailyFats();
+    }
+
+    public Map<LocalDate, Double> getWeeklyCaloriesBreakdownByDate(LocalDate mondayDate) {
+        Map<LocalDate, Double> weeklyCaloriesBreakdown = new LinkedHashMap<>();
+
+        double totalWeeklyCalories = 0;
+
+        for (int dayCounter = 0; dayCounter < 7; dayCounter++) {
+            LocalDate currentDay = mondayDate.plusDays(dayCounter);
+            double dailyCalories = 0;
+
+            if (diary.containsKey(currentDay)) {
+                dailyCalories = diary.get(currentDay).getDailyCalories();
+            }
+
+            weeklyCaloriesBreakdown.put(currentDay, dailyCalories);
+            totalWeeklyCalories += dailyCalories;
+        }
+
+        if (totalWeeklyCalories == 0) {
+            throw new IllegalArgumentException(EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE);
+        }
+
+        return weeklyCaloriesBreakdown;
     }
 
     public List<Food> getFoodsByDateAndEatingTime(LocalDate date, EatingTime eatingTime) {
