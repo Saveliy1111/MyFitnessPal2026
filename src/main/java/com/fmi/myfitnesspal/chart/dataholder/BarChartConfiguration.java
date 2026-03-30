@@ -1,4 +1,4 @@
-package com.fmi.myfitnesspal.chart.chartdataholder;
+package com.fmi.myfitnesspal.chart.dataholder;
 
 import java.util.List;
 

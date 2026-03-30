@@ -81,4 +81,13 @@ public class WaterDiary {
         }
         return diary.get(date).getQuantity();
     }
+
+    /**
+     * Retrieves all water intake records.
+     *
+     * @return an unmodifiable view of the water diary entries
+     */
+    public Map<LocalDate, Water> getAllRecords() {
+        return java.util.Collections.unmodifiableMap(this.diary);
+    }
 }

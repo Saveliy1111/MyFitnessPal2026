@@ -1,6 +1,5 @@
-package com.fmi.myfitnesspal.chart;
+package com.fmi.myfitnesspal.chart.strategy;
 
-import com.fmi.myfitnesspal.chart.chartstrategy.DailyMacronutrientsPieChartStrategy;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import org.junit.jupiter.api.Test;

@@ -1,6 +1,5 @@
-package com.fmi.myfitnesspal.chart;
+package com.fmi.myfitnesspal.chart.strategy;
 
-import com.fmi.myfitnesspal.chart.chartstrategy.DailyCaloriesPieChartStrategy;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.EatingTime;
 import com.fmi.myfitnesspal.food.FoodDiary;

@@ -1,9 +1,9 @@
-package org.external;
+package org.external.chart;
 
 import com.fmi.myfitnesspal.chart.BarChartVisualizer;
 import com.fmi.myfitnesspal.chart.PieChartVisualizer;
-import com.fmi.myfitnesspal.chart.chartdataholder.BarChartConfiguration;
-import com.fmi.myfitnesspal.chart.chartdataholder.PieChartConfiguration;
+import com.fmi.myfitnesspal.chart.dataholder.BarChartConfiguration;
+import com.fmi.myfitnesspal.chart.dataholder.PieChartConfiguration;
 
 import org.knowm.xchart.CategoryChart;
 import org.knowm.xchart.CategoryChartBuilder;

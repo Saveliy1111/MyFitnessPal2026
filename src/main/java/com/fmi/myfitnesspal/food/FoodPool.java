@@ -2,6 +2,7 @@ package com.fmi.myfitnesspal.food;
 
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,6 +28,10 @@ public final class FoodPool {
         }
 
         return this.foods.get(targetId);
+    }
+
+    public Collection<Food> getAllFoods() {
+        return this.foods.values();
     }
 
     private boolean contains(FoodId foodId) {
