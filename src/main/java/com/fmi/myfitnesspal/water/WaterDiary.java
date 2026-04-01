@@ -3,7 +3,9 @@ package com.fmi.myfitnesspal.water;
 import com.fmi.myfitnesspal.exception.WaterNotLoggedException;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -85,9 +87,16 @@ public class WaterDiary {
     /**
      * Retrieves all water intake records.
      *
-     * @return an unmodifiable view of the water diary entries
+     * @return a list containing all current water diary entries
      */
-    public Map<LocalDate, Water> getAllRecords() {
-        return java.util.Collections.unmodifiableMap(this.diary);
+    public List<WaterIntakeEntry> getAllRecords() {
+        List<WaterIntakeEntry> waterIntakeRecords = new ArrayList<>();
+        for (Map.Entry<LocalDate, Water> entry : diary.entrySet()) {
+            LocalDate dateOfEntry = entry.getKey();
+            int waterQuantity = entry.getValue().getQuantity();
+            waterIntakeRecords.add(new WaterIntakeEntry(dateOfEntry, waterQuantity));
+        }
+
+        return waterIntakeRecords;
     }
 }

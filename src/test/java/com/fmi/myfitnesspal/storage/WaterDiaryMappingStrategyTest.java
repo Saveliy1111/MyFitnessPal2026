@@ -2,17 +2,15 @@ package com.fmi.myfitnesspal.storage;
 
 import com.fmi.myfitnesspal.storage.dataholders.WaterJsonFormat;
 import com.fmi.myfitnesspal.storage.strategy.WaterDiaryMappingStrategy;
-import com.fmi.myfitnesspal.water.Water;
 import com.fmi.myfitnesspal.water.WaterDiary;
+import com.fmi.myfitnesspal.water.WaterIntakeEntry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 class WaterDiaryMappingStrategyTest {
@@ -47,11 +45,12 @@ class WaterDiaryMappingStrategyTest {
 
         strategy.fillDomain(emptyDiary, jsonList);
 
-        Map<LocalDate, Water> records = emptyDiary.getAllRecords();
+        List<WaterIntakeEntry> records = emptyDiary.getAllRecords();
         assertEquals(1, records.size());
 
+        WaterIntakeEntry entry = records.get(0);
         LocalDate expectedDate = LocalDate.of(2023, 10, 26);
-        assertTrue(records.containsKey(expectedDate));
-        assertEquals(2000, records.get(expectedDate).getQuantity());
+        assertEquals(expectedDate, entry.date());
+        assertEquals(2000, entry.quantityInMl());
     }
 }

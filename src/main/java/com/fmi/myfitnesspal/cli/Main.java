@@ -53,7 +53,6 @@ import com.fmi.myfitnesspal.water.WaterDiary;
 import org.external.chart.XChartVisualizer;
 import org.external.storage.JacksonFileStorage;
 
-import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Scanner;
 
@@ -80,7 +79,7 @@ public final class Main {
         MealPool mealPool = new MealPool();
         ExercisePool exercisePool = new ExercisePool();
         ExerciseDiary exerciseDiary = new ExerciseDiary(exercisePool);
-
+        StorageManager storageManager = new StorageManager();
 
         DataStorage<FoodPool> foodStorage = new JacksonFileStorage<>(
                 FoodJsonFormat.class,
@@ -94,7 +93,7 @@ public final class Main {
         BarChartVisualizer barChartVisualizer = new XChartVisualizer();
 
 
-        loadData(shouldStoreFoodInFile, shouldStoreWaterInFile,
+        storageManager.loadApplicationData(shouldStoreFoodInFile, shouldStoreWaterInFile,
                 foodStorage, foodPool, foodFilePath,
                 waterStorage, waterDiary, waterFilePath);
 
@@ -114,40 +113,11 @@ public final class Main {
         menu.start();
 
 
-        saveData(shouldStoreFoodInFile, shouldStoreWaterInFile,
+        storageManager.saveApplicationData(shouldStoreFoodInFile, shouldStoreWaterInFile,
                 foodStorage, foodPool, foodFilePath,
                 waterStorage, waterDiary, waterFilePath);
     }
 
-    private static void loadData(boolean loadFood, boolean loadWater,
-                                 DataStorage<FoodPool> foodStorage, FoodPool foodPool, Path foodPath,
-                                 DataStorage<WaterDiary> waterStorage, WaterDiary waterDiary, Path waterPath) {
-        try {
-            if (loadFood) {
-                foodStorage.load(foodPool, foodPath);
-            }
-            if (loadWater) {
-                waterStorage.load(waterDiary, waterPath);
-            }
-        } catch (IOException e) {
-            System.err.println("Възникна грешка при зареждането на файловете: " + e.getMessage());
-        }
-    }
-
-    private static void saveData(boolean saveFood, boolean saveWater,
-                                 DataStorage<FoodPool> foodStorage, FoodPool foodPool, Path foodPath,
-                                 DataStorage<WaterDiary> waterStorage, WaterDiary waterDiary, Path waterPath) {
-        try {
-            if (saveFood) {
-                foodStorage.save(foodPool, foodPath);
-            }
-            if (saveWater) {
-                waterStorage.save(waterDiary, waterPath);
-            }
-        } catch (IOException e) {
-            System.err.println("Възникна грешка при запазването на файловете: " + e.getMessage());
-        }
-    }
     private static void fillRegistry(ExecutableCommandRegistry registry, WaterDiary waterDiary,
                                      FoodPool foodPool, FoodDiary foodDiary, MealPool mealPool,
                                      ExercisePool exercisePool, ExerciseDiary exerciseDiary,
