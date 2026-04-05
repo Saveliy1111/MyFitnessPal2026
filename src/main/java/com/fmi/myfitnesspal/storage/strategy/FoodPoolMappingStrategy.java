@@ -1,13 +1,11 @@
 package com.fmi.myfitnesspal.storage.strategy;
 
 import com.fmi.myfitnesspal.food.Food;
-import com.fmi.myfitnesspal.food.FoodId;
-import com.fmi.myfitnesspal.food.FoodPool;
-import com.fmi.myfitnesspal.storage.dataholders.FoodJsonFormat;
+import com.fmi.myfitnesspal.food.foodpool.FoodPool;
+import org.external.storage.dataholder.FoodJsonFormat;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public final class FoodPoolMappingStrategy implements StorageMappingStrategy<FoodPool, FoodJsonFormat> {
 
@@ -16,7 +14,7 @@ public final class FoodPoolMappingStrategy implements StorageMappingStrategy<Foo
         List<FoodJsonFormat> jsonFoodData = new ArrayList<>();
 
         for (Food food : foodPool.getAllFoods()) {
-            jsonFoodData.add(transformIntoJsonFormat(food));
+            jsonFoodData.add(FoodJsonFormat.toJson(food));
         }
 
         return jsonFoodData;
@@ -24,37 +22,12 @@ public final class FoodPoolMappingStrategy implements StorageMappingStrategy<Foo
 
     @Override
     public void fillDomain(FoodPool foodPool, List<FoodJsonFormat> jsonFoodData) {
+        if (jsonFoodData == null) {
+            return;
+        }
+
         for (FoodJsonFormat foodInJsonFormat : jsonFoodData) {
-            foodPool.addFood(transformIntoDomainFormat(foodInJsonFormat));
+            foodPool.addFood(foodInJsonFormat.toDomain());
         }
-    }
-
-    private FoodJsonFormat transformIntoJsonFormat(Food food) {
-        return new FoodJsonFormat(
-                food.getId().brand(),
-                food.getId().description(),
-                food.getServingSize(),
-                food.getCalories(),
-                food.getCarbs().orElse(null),
-                food.getFats().orElse(null),
-                food.getProtein().orElse(null)
-        );
-    }
-
-    private Food transformIntoDomainFormat(FoodJsonFormat foodInJsonFormat) {
-        FoodId id = new FoodId(foodInJsonFormat.brand(), foodInJsonFormat.description());
-        Food.FoodBuilder builder = Food.builder(id, foodInJsonFormat.servingSize(), foodInJsonFormat.calories());
-
-        if (foodInJsonFormat.carbs() != null) {
-            builder.setCarbs(Optional.of(foodInJsonFormat.carbs()));
-        }
-        if (foodInJsonFormat.fats() != null) {
-            builder.setFats(Optional.of(foodInJsonFormat.fats()));
-        }
-        if (foodInJsonFormat.protein() != null) {
-            builder.setProtein(Optional.of(foodInJsonFormat.protein()));
-        }
-
-        return builder.build();
     }
 }

@@ -1,16 +1,18 @@
-package com.fmi.myfitnesspal.food;
+package com.fmi.myfitnesspal.food.foodpool;
 
 import com.fmi.myfitnesspal.constants.GlobalConstants;
+import com.fmi.myfitnesspal.food.Food;
+import com.fmi.myfitnesspal.food.FoodId;
 
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-public final class FoodPool {
+public final class InMemoryFoodPool implements FoodPool {
 
     private final Map<FoodId, Food> foods;
 
-    public FoodPool() {
+    public InMemoryFoodPool() {
         this.foods = new HashMap<>();
     }
 

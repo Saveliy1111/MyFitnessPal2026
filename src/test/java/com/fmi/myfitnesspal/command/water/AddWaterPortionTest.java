@@ -2,7 +2,7 @@ package com.fmi.myfitnesspal.command.water;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.water.WaterDiary;
+import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

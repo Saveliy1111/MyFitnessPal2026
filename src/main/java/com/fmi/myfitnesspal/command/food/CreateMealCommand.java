@@ -3,12 +3,12 @@ package com.fmi.myfitnesspal.command.food;
 import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.FoodPool;
+import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.food.Food;
 import com.fmi.myfitnesspal.food.FoodId;
-import com.fmi.myfitnesspal.food.MealPool;
 import com.fmi.myfitnesspal.food.MealId;
 import com.fmi.myfitnesspal.food.Meal;
+import com.fmi.myfitnesspal.food.mealpool.MealPool;
 
 
 import java.util.List;

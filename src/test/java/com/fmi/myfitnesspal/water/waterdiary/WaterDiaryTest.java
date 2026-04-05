@@ -1,6 +1,7 @@
-package com.fmi.myfitnesspal.water;
+package com.fmi.myfitnesspal.water.waterdiary;
 
 import com.fmi.myfitnesspal.exception.WaterNotLoggedException;
+import com.fmi.myfitnesspal.water.Portion;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,12 +17,12 @@ public final class WaterDiaryTest {
 
     @BeforeEach
     void initializeDiary() {
-        this.diary = new WaterDiary();
+        this.diary = new InMemoryWaterDiary();
     }
 
     @Test
     void testGetDailyWaterNoWaterAdded() {
-        assertEquals(diary.getDailyWater(DATE), 0,
+        assertEquals(0, diary.getDailyWater(DATE),
                 "The daily water should be 0 when no water is added");
     }
 
@@ -30,7 +31,7 @@ public final class WaterDiaryTest {
         Portion portion = Portion.P_250;
 
         diary.addWater(DATE, portion);
-        assertEquals(diary.getDailyWater(DATE), portion.getQuantity(),
+        assertEquals(portion.getQuantity(), diary.getDailyWater(DATE),
                 "The water portion is not added to the diary");
     }
 
@@ -39,7 +40,7 @@ public final class WaterDiaryTest {
         int quantity = 245;
 
         diary.addWater(DATE, quantity);
-        assertEquals(diary.getDailyWater(DATE), quantity,
+        assertEquals(quantity, diary.getDailyWater(DATE),
                 "The water was not added to the diary");
     }
 
@@ -51,7 +52,7 @@ public final class WaterDiaryTest {
         Portion portion = Portion.P_250;
         diary.addWater(DATE, portion);
 
-        assertEquals(diary.getDailyWater(DATE), initialWater + portion.getQuantity(),
+        assertEquals(initialWater + portion.getQuantity(), diary.getDailyWater(DATE),
                 "Portion is not added when there is already logged water for the current day");
     }
 
@@ -63,7 +64,7 @@ public final class WaterDiaryTest {
         int quantity = 200;
         diary.addWater(DATE, quantity);
 
-        assertEquals(diary.getDailyWater(DATE), initialWater + quantity,
+        assertEquals(initialWater + quantity, diary.getDailyWater(DATE),
                 "Water is not added when there is already logged water for the current day");
     }
 
@@ -99,7 +100,7 @@ public final class WaterDiaryTest {
         Portion portion = Portion.P_250;
         diary.removeWater(DATE, portion);
 
-        assertEquals(diary.getDailyWater(DATE), initialWater - portion.getQuantity(),
+        assertEquals(initialWater - portion.getQuantity(), diary.getDailyWater(DATE),
                 "Portion is not removed when there is logged water for the current day");
     }
 
@@ -111,7 +112,7 @@ public final class WaterDiaryTest {
         int quantity = 200;
         diary.removeWater(DATE, quantity);
 
-        assertEquals(diary.getDailyWater(DATE), initialWater - quantity,
+        assertEquals(initialWater - quantity, diary.getDailyWater(DATE),
                 "Water is not removed when there is logged water for the current day");
     }
 

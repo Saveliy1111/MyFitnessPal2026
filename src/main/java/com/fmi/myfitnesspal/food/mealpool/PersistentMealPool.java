@@ -1,0 +1,46 @@
+package com.fmi.myfitnesspal.food.mealpool;
+
+import com.fmi.myfitnesspal.food.Meal;
+import com.fmi.myfitnesspal.food.MealId;
+import com.fmi.myfitnesspal.storage.DataStorage;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.Collection;
+
+public final class PersistentMealPool implements MealPool {
+    private final MealPool memoryMealPool;
+    private final DataStorage<MealPool> mealStorage;
+    private final Path filePath;
+
+    public PersistentMealPool(MealPool memoryMealPool, DataStorage<MealPool> mealStorage, Path filePath) {
+        this.memoryMealPool = memoryMealPool;
+        this.mealStorage = mealStorage;
+        this.filePath = filePath;
+    }
+
+    @Override
+    public void addMeal(Meal toAdd) {
+        memoryMealPool.addMeal(toAdd);
+
+        saveToFile();
+    }
+
+    @Override
+    public Meal getMeal(MealId targetId) {
+        return memoryMealPool.getMeal(targetId);
+    }
+
+    private void saveToFile() {
+        try {
+            mealStorage.save(this.memoryMealPool, filePath);
+        } catch (IOException e) {
+            System.err.println("Error during automatic save of meals: " + e.getMessage());
+        }
+    }
+
+    @Override
+    public Collection<Meal> getAllMeals() {
+        return memoryMealPool.getAllMeals();
+    }
+}

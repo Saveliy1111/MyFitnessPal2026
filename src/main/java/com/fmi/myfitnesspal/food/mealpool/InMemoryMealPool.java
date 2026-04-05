@@ -1,15 +1,18 @@
-package com.fmi.myfitnesspal.food;
+package com.fmi.myfitnesspal.food.mealpool;
 
 import com.fmi.myfitnesspal.constants.GlobalConstants;
+import com.fmi.myfitnesspal.food.Meal;
+import com.fmi.myfitnesspal.food.MealId;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-public final class MealPool {
+public final class InMemoryMealPool implements MealPool {
 
     private final Map<MealId, Meal> meals;
 
-    public MealPool() {
+    public InMemoryMealPool() {
         this.meals = new HashMap<>();
     }
 
@@ -23,5 +26,10 @@ public final class MealPool {
         }
 
         return this.meals.get(targetId);
+    }
+
+    @Override
+    public Collection<Meal> getAllMeals() {
+        return this.meals.values();
     }
 }

@@ -7,7 +7,7 @@ import java.util.List;
  * and their corresponding JSON data models.
  * This strategy isolates the data translation logic from the file I/O operations.
  *
- * @param <T>         the type of the domain container (e.g., FoodPool, WaterDiary)
+ * @param <T>         the type of the domain container (e.g., InMemoryFoodPool, InMemoryWaterDiary)
  * @param <JsonModel> the type of the JSON data model (e.g., FoodJsonFormat, WaterJsonFormat)
  */
 public interface StorageMappingStrategy<T, JsonModel> {

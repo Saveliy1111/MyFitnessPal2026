@@ -1,5 +1,7 @@
-package com.fmi.myfitnesspal.food;
+package com.fmi.myfitnesspal.food.foodpool;
 
+import com.fmi.myfitnesspal.food.Food;
+import com.fmi.myfitnesspal.food.FoodId;
 import org.junit.jupiter.api.BeforeEach;
 
 import java.util.Optional;
@@ -16,7 +18,7 @@ public class FoodBase {
      */
     @BeforeEach
     public void setUp() {
-        foodPool = new FoodPool();
+        foodPool = new InMemoryFoodPool();
         firstFood = Food.builder(new FoodId("apple", "green"), 20, 50)
                 .setFats(Optional.of(12.0))
                 .setCarbs(Optional.of(14.0))

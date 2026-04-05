@@ -6,8 +6,9 @@ import com.fmi.myfitnesspal.food.FoodDiary;
 import com.fmi.myfitnesspal.food.EatingTime;
 import com.fmi.myfitnesspal.food.Food;
 import com.fmi.myfitnesspal.food.FoodId;
-import com.fmi.myfitnesspal.food.FoodPool;
+import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
+import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -28,7 +29,7 @@ public final class AddFoodCommandTest {
     @BeforeEach
     public void setUp() {
         foodDiary = new FoodDiary();
-        foodPool = new FoodPool();
+        foodPool = new InMemoryFoodPool();
         addFoodCommand = new AddFoodCommand(foodDiary, foodPool);
         date = LocalDate.parse("12.03.2024", CommandUtilities.DATE_FORMATTER);
 

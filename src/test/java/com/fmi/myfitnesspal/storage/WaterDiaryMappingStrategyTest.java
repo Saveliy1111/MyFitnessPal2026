@@ -1,8 +1,9 @@
 package com.fmi.myfitnesspal.storage;
 
-import com.fmi.myfitnesspal.storage.dataholders.WaterJsonFormat;
+import com.fmi.myfitnesspal.water.waterdiary.InMemoryWaterDiary;
+import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
+import org.external.storage.dataholder.WaterJsonFormat;
 import com.fmi.myfitnesspal.storage.strategy.WaterDiaryMappingStrategy;
-import com.fmi.myfitnesspal.water.WaterDiary;
 import com.fmi.myfitnesspal.water.WaterIntakeEntry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,7 +25,7 @@ class WaterDiaryMappingStrategyTest {
 
     @Test
     void testExtractJsonData() {
-        WaterDiary diary = new WaterDiary();
+        WaterDiary diary = new InMemoryWaterDiary();
         LocalDate testDate = LocalDate.of(2023, 10, 25);
         diary.addWater(testDate, 1500);
 
@@ -39,7 +40,7 @@ class WaterDiaryMappingStrategyTest {
 
     @Test
     void testFillDomain() {
-        WaterDiary emptyDiary = new WaterDiary();
+        WaterDiary emptyDiary = new InMemoryWaterDiary();
         WaterJsonFormat jsonWater = new WaterJsonFormat("2023-10-26", 2000);
         List<WaterJsonFormat> jsonList = List.of(jsonWater);
 

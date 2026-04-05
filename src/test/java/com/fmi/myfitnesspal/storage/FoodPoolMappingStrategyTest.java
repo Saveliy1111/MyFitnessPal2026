@@ -2,8 +2,9 @@ package com.fmi.myfitnesspal.storage;
 
 import com.fmi.myfitnesspal.food.Food;
 import com.fmi.myfitnesspal.food.FoodId;
-import com.fmi.myfitnesspal.food.FoodPool;
-import com.fmi.myfitnesspal.storage.dataholders.FoodJsonFormat;
+import com.fmi.myfitnesspal.food.foodpool.FoodPool;
+import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
+import org.external.storage.dataholder.FoodJsonFormat;
 import com.fmi.myfitnesspal.storage.strategy.FoodPoolMappingStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,7 @@ public final class FoodPoolMappingStrategyTest {
 
     @Test
     void testExtractJsonData() {
-        FoodPool foodPool = new FoodPool();
+        FoodPool foodPool = new InMemoryFoodPool();
         Food apple = Food.builder(new FoodId("Fruit", "Apple"), 100.0, 52.0)
                 .setCarbs(Optional.of(14.0))
                 .build();
@@ -50,7 +51,7 @@ public final class FoodPoolMappingStrategyTest {
 
     @Test
     void testFillDomain() {
-        FoodPool emptyPool = new FoodPool();
+        FoodPool emptyPool = new InMemoryFoodPool();
         FoodJsonFormat jsonChicken = new FoodJsonFormat(
                 "Meat", "Chicken", 150.0, 165.0, null, 3.6, 31.0
         );

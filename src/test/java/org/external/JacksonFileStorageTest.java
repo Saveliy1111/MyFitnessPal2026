@@ -1,7 +1,8 @@
 package org.external;
 
-import com.fmi.myfitnesspal.food.FoodPool;
-import com.fmi.myfitnesspal.storage.dataholders.FoodJsonFormat;
+import com.fmi.myfitnesspal.food.foodpool.FoodPool;
+import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
+import org.external.storage.dataholder.FoodJsonFormat;
 import com.fmi.myfitnesspal.storage.strategy.StorageMappingStrategy;
 import org.external.storage.JacksonFileStorage;
 import org.junit.jupiter.api.BeforeEach;
@@ -40,7 +41,7 @@ class JacksonFileStorageTest {
 
     @Test
     void testSaveDelegatesToStrategyAndWritesToFile() throws IOException {
-        FoodPool dummyPool = new FoodPool();
+        FoodPool dummyPool = new InMemoryFoodPool();
         FoodJsonFormat dummyJson = new FoodJsonFormat("TestBrand", "TestDesc", 100, 100, null, null, null);
 
         when(mockStrategy.extractJsonData(dummyPool)).thenReturn(List.of(dummyJson));

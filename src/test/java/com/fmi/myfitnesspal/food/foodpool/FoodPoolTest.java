@@ -1,5 +1,6 @@
-package com.fmi.myfitnesspal.food;
+package com.fmi.myfitnesspal.food.foodpool;
 
+import com.fmi.myfitnesspal.food.FoodId;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

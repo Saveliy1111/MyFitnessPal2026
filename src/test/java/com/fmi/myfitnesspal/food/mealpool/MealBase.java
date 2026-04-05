@@ -1,5 +1,7 @@
-package com.fmi.myfitnesspal.food;
+package com.fmi.myfitnesspal.food.mealpool;
 
+import com.fmi.myfitnesspal.food.Meal;
+import com.fmi.myfitnesspal.food.MealId;
 import org.junit.jupiter.api.BeforeEach;
 
 public class MealBase {
@@ -14,7 +16,7 @@ public class MealBase {
 
     @BeforeEach
     public void setUp() {
-        mealPool = new MealPool();
+        mealPool = new InMemoryMealPool();
         firstMeal = new Meal(new MealId("bolognese", "tomato sauce and meat"));
         secondMeal = new Meal(new MealId("carbonara", "cream sauce and meat"));
     }
