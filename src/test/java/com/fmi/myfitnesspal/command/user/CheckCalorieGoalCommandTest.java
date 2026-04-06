@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.command.user;
 
 import com.fmi.myfitnesspal.chart.BarChartVisualizer;
-import com.fmi.myfitnesspal.chart.chartdataholder.BarChartConfiguration;
+import com.fmi.myfitnesspal.chart.dataholder.BarChartConfiguration;
 import com.fmi.myfitnesspal.command.utility.caloriereport.CalorieReportFormatter;
 import com.fmi.myfitnesspal.command.utility.caloriereport.WeeklyCalorieReportData;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;

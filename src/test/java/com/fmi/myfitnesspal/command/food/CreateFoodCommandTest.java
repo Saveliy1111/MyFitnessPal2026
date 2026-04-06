@@ -1,7 +1,8 @@
 package com.fmi.myfitnesspal.command.food;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.FoodPool;
+import com.fmi.myfitnesspal.food.foodpool.FoodPool;
+import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
 import com.fmi.myfitnesspal.food.FoodId;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,7 +20,7 @@ public final class CreateFoodCommandTest {
 
     @BeforeEach
     public void setUp() {
-        foodPool = new FoodPool();
+        foodPool = new InMemoryFoodPool();
         createFoodCommand = new CreateFoodCommand(foodPool);
     }
 
