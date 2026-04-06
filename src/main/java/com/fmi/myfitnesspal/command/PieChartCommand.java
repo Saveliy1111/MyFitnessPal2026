@@ -1,8 +1,8 @@
 package com.fmi.myfitnesspal.command;
 
 import com.fmi.myfitnesspal.chart.PieChartVisualizer;
-import com.fmi.myfitnesspal.chart.chartdataholder.PieChartConfiguration;
-import com.fmi.myfitnesspal.chart.chartstrategy.PieChartStrategy;
+import com.fmi.myfitnesspal.chart.dataholder.PieChartConfiguration;
+import com.fmi.myfitnesspal.chart.strategy.PieChartStrategy;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 
 import java.util.List;

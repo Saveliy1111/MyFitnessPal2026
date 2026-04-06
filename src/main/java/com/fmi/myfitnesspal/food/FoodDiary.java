@@ -3,6 +3,8 @@ package com.fmi.myfitnesspal.food;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -20,7 +22,7 @@ public final class FoodDiary {
     }
 
     public Map<LocalDate, DailyFoodDiary> getDiary() {
-        return diary;
+        return Collections.unmodifiableMap(this.diary);
     }
 
     public void removeFood(LocalDate date, EatingTime eatingTime, FoodId foodId) {
@@ -108,6 +110,42 @@ public final class FoodDiary {
     public double getDailyCaloriesByDateAndEatingTime(LocalDate date, EatingTime eatingTime) {
         validateDate(date);
         return this.diary.get(date).getDailyCaloriesByEatingTime(eatingTime);
+    }
+
+    public List<FoodEntry> getAllConsumedFoods() {
+        List<FoodEntry> allFoodEntries = new ArrayList<>();
+
+        for (Map.Entry<LocalDate, DailyFoodDiary> foodDiaryEntry : diary.entrySet()) {
+            LocalDate entryDate = foodDiaryEntry.getKey();
+            DailyFoodDiary dailyFoodDiary = foodDiaryEntry.getValue();
+
+            for (EatingTime eatingTime : EatingTime.values()) {
+                for (Food food : dailyFoodDiary.getFoodsByEatingTime(eatingTime)) {
+                    FoodEntry foodEntry = new FoodEntry(entryDate, eatingTime, food);
+
+                    allFoodEntries.add(foodEntry);
+                }
+            }
+        }
+        return allFoodEntries;
+    }
+
+    public List<MealEntry> getAllConsumedMeals() {
+        List<MealEntry> allMealEntries = new ArrayList<>();
+
+        for (Map.Entry<LocalDate, DailyFoodDiary> foodDiaryEntry : diary.entrySet()) {
+            LocalDate entryDate = foodDiaryEntry.getKey();
+            DailyFoodDiary dailyFoodDiary = foodDiaryEntry.getValue();
+
+            for (EatingTime eatingTime : EatingTime.values()) {
+                for (Meal meal : dailyFoodDiary.getMealsByEatingTime(eatingTime)) {
+                    MealEntry mealEntry = new MealEntry(entryDate, eatingTime, meal);
+
+                    allMealEntries.add(mealEntry);
+                }
+            }
+        }
+        return allMealEntries;
     }
 
     private boolean isDailyDiaryEmpty(LocalDate date) {

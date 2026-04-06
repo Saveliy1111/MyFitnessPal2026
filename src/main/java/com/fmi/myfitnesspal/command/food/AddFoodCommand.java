@@ -6,7 +6,7 @@ import com.fmi.myfitnesspal.food.FoodDiary;
 import com.fmi.myfitnesspal.food.EatingTime;
 import com.fmi.myfitnesspal.food.FoodId;
 import com.fmi.myfitnesspal.food.Food;
-import com.fmi.myfitnesspal.food.FoodPool;
+import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 
 
 import com.fmi.myfitnesspal.constants.GlobalConstants;
