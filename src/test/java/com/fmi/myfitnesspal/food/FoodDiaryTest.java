@@ -223,4 +223,63 @@ public final class FoodDiaryTest {
                 () -> foodDiary.getDailyCaloriesByDateAndEatingTime(today, null));
     }
 
+    @Test
+    public void testGetAllConsumedFoods() {
+        LocalDate testDate1 = LocalDate.of(2026, 5, 25);
+        LocalDate testDate2 = LocalDate.of(2026, 5, 26);
+
+        foodDiary.addFood(testDate1, EatingTime.BREAKFAST, firstFood, 1.0);
+        foodDiary.addFood(testDate2, EatingTime.LUNCH, secondFood, 1.0);
+
+        List<FoodEntry> allFoods = foodDiary.getAllConsumedFoods();
+
+        assertEquals(2, allFoods.size(), "Should return exactly 2 food entries.");
+
+        assertTrue(allFoods.stream().anyMatch(entry ->
+                entry.loggedDate().equals(testDate1)
+                        && entry.eatingTime() == EatingTime.BREAKFAST
+                        && entry.food().getId().equals(firstFood.getId())
+        ), "Should contain firstFood for testDate1 at breakfast");
+
+        assertTrue(allFoods.stream().anyMatch(entry ->
+                entry.loggedDate().equals(testDate2)
+                        && entry.eatingTime() == EatingTime.LUNCH
+                        && entry.food().getId().equals(secondFood.getId())
+        ), "Should contain secondFood for testDate2 at lunch");
+    }
+
+    @Test
+    public void testGetAllConsumedMeals() {
+        LocalDate testDate1 = LocalDate.of(2026, 5, 25);
+        LocalDate testDate2 = LocalDate.of(2026, 5, 24);
+
+        foodDiary.addMeal(testDate1, EatingTime.DINNER, firstMeal);
+        foodDiary.addMeal(testDate2, EatingTime.SNACKS, secondMeal);
+
+        List<MealEntry> allMeals = foodDiary.getAllConsumedMeals();
+
+        assertEquals(2, allMeals.size(), "Should return exactly 2 meal entries.");
+
+        assertTrue(allMeals.stream().anyMatch(entry ->
+                entry.loggedDate().equals(testDate1)
+                        && entry.eatingTime() == EatingTime.DINNER
+                        && entry.meal().getId().equals(firstMeal.getId())
+        ), "Should contain firstMeal for testDate1 at dinner");
+
+        assertTrue(allMeals.stream().anyMatch(entry ->
+                entry.loggedDate().equals(testDate2)
+                        && entry.eatingTime() == EatingTime.SNACKS
+                        && entry.meal().getId().equals(secondMeal.getId())
+        ), "Should contain secondMeal for testDate2 at snacks");
+    }
+
+    @Test
+    public void testGetAllConsumedFoodsAndMealsWhenEmpty() {
+        List<FoodEntry> allFoods = foodDiary.getAllConsumedFoods();
+        List<MealEntry> allMeals = foodDiary.getAllConsumedMeals();
+
+        assertTrue(allFoods.isEmpty(), "Consumed foods list should be empty initially.");
+        assertTrue(allMeals.isEmpty(), "Consumed meals list should be empty initially.");
+    }
+
 }

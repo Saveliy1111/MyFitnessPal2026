@@ -1,12 +1,14 @@
 package com.fmi.myfitnesspal.command.food;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.FoodPool;
-import com.fmi.myfitnesspal.food.MealPool;
+import com.fmi.myfitnesspal.food.foodpool.FoodPool;
+import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
+import com.fmi.myfitnesspal.food.mealpool.InMemoryMealPool;
 import com.fmi.myfitnesspal.food.FoodId;
 import com.fmi.myfitnesspal.food.Food;
 import com.fmi.myfitnesspal.food.MealId;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
+import com.fmi.myfitnesspal.food.mealpool.MealPool;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -23,8 +25,8 @@ public final class CreateMealCommandTest {
 
     @BeforeEach
     public void setUp() {
-        mealPool = new MealPool();
-        foodPool = new FoodPool();
+        mealPool = new InMemoryMealPool();
+        foodPool = new InMemoryFoodPool();
         createMealCommand = new CreateMealCommand(mealPool, foodPool);
 
         Food firstFood = Food.builder(new FoodId("Apple", "Red"), 2, 2)

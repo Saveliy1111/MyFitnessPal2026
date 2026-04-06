@@ -4,10 +4,11 @@ import com.fmi.myfitnesspal.command.utility.CommandUtilities;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.FoodDiary;
 import com.fmi.myfitnesspal.food.EatingTime;
-import com.fmi.myfitnesspal.food.MealPool;
+import com.fmi.myfitnesspal.food.mealpool.InMemoryMealPool;
 import com.fmi.myfitnesspal.food.MealId;
 import com.fmi.myfitnesspal.food.Meal;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
+import com.fmi.myfitnesspal.food.mealpool.MealPool;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -27,7 +28,7 @@ public final class AddMealCommandTest {
     @BeforeEach
     public void setUp() {
         foodDiary = new FoodDiary();
-        mealPool = new MealPool();
+        mealPool = new InMemoryMealPool();
         addMealCommand = new AddMealCommand(foodDiary, mealPool);
         date = LocalDate.parse("12.03.2024", CommandUtilities.DATE_FORMATTER);
 

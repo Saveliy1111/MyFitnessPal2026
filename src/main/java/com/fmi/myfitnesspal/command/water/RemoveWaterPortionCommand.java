@@ -4,7 +4,7 @@ import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.exception.WaterNotLoggedException;
 import com.fmi.myfitnesspal.water.Portion;
-import com.fmi.myfitnesspal.water.WaterDiary;
+import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
 
 import java.time.LocalDate;
 import java.util.List;
