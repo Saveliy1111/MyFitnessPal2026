@@ -3,7 +3,7 @@ package org.external;
 import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
 import org.external.storage.dataholder.FoodJsonFormat;
-import com.fmi.myfitnesspal.storage.strategy.StorageMappingStrategy;
+import org.external.storage.strategy.StorageMappingStrategy;
 import org.external.storage.JacksonFileStorage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

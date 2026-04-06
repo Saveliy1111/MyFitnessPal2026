@@ -1,4 +1,4 @@
-package com.fmi.myfitnesspal.storage.strategy;
+package org.external.storage.strategy;
 
 import com.fmi.myfitnesspal.food.Meal;
 import com.fmi.myfitnesspal.food.mealpool.MealPool;

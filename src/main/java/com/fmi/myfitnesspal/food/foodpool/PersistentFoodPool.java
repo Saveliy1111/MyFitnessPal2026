@@ -27,10 +27,12 @@ public final class PersistentFoodPool implements FoodPool {
         saveToFile();
     }
 
+    @Override
     public Food getFood(FoodId targetId) {
         return memoryFoodPool.getFood(targetId);
     }
 
+    @Override
     public Collection<Food> getAllFoods() {
         return memoryFoodPool.getAllFoods();
     }

@@ -5,7 +5,7 @@ import com.fmi.myfitnesspal.food.FoodId;
 import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
 import org.external.storage.dataholder.FoodJsonFormat;
-import com.fmi.myfitnesspal.storage.strategy.FoodPoolMappingStrategy;
+import org.external.storage.strategy.FoodPoolMappingStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;

@@ -31,16 +31,16 @@ public final class PersistentMealPool implements MealPool {
         return memoryMealPool.getMeal(targetId);
     }
 
+    @Override
+    public Collection<Meal> getAllMeals() {
+        return memoryMealPool.getAllMeals();
+    }
+
     private void saveToFile() {
         try {
             mealStorage.save(this.memoryMealPool, filePath);
         } catch (IOException e) {
             System.err.println("Error during automatic save of meals: " + e.getMessage());
         }
-    }
-
-    @Override
-    public Collection<Meal> getAllMeals() {
-        return memoryMealPool.getAllMeals();
     }
 }

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.type.CollectionType;
 import com.fmi.myfitnesspal.storage.DataStorage;
-import com.fmi.myfitnesspal.storage.strategy.StorageMappingStrategy;
+import org.external.storage.strategy.StorageMappingStrategy;
 
 import java.io.IOException;
 import java.nio.file.Files;

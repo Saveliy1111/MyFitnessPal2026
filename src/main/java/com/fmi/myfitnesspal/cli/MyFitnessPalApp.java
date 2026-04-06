@@ -56,9 +56,9 @@ import org.external.storage.JacksonFileStorage;
 import org.external.storage.dataholder.FoodJsonFormat;
 import org.external.storage.dataholder.MealJsonFormat;
 import org.external.storage.dataholder.WaterJsonFormat;
-import com.fmi.myfitnesspal.storage.strategy.FoodPoolMappingStrategy;
-import com.fmi.myfitnesspal.storage.strategy.MealPoolMappingStrategy;
-import com.fmi.myfitnesspal.storage.strategy.WaterDiaryMappingStrategy;
+import org.external.storage.strategy.FoodPoolMappingStrategy;
+import org.external.storage.strategy.MealPoolMappingStrategy;
+import org.external.storage.strategy.WaterDiaryMappingStrategy;
 import com.fmi.myfitnesspal.user.UserHolder;
 import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;
 
@@ -132,7 +132,8 @@ public final class MyFitnessPalApp {
             waterStorage.load(this.waterDiary, Path.of("water.json"));
             mealStorage.load(this.mealPool, Path.of("meals.json"));
         } catch (IOException e) {
-            System.err.println("Note: Initial data files not found or could not be loaded. Starting with empty pools.");
+            System.err.println("Note: Could not load initial data. Reason: " + e.getMessage());
+            System.err.println("Starting with empty pools.");
         }
     }
 
