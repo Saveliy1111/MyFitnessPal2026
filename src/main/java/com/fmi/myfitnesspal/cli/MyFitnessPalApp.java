@@ -39,7 +39,9 @@ import com.fmi.myfitnesspal.command.water.RemoveWaterCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterPortionCommand;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 import com.fmi.myfitnesspal.exercise.ExercisePool;
-import com.fmi.myfitnesspal.food.FoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.InMemoryFoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.PersistentFoodDiary;
 import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
 import com.fmi.myfitnesspal.food.foodpool.PersistentFoodPool;
@@ -53,9 +55,11 @@ import com.fmi.myfitnesspal.water.waterdiary.PersistentWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
 import org.external.chart.XChartVisualizer;
 import org.external.storage.JacksonFileStorage;
-import org.external.storage.dataholder.FoodJsonFormat;
-import org.external.storage.dataholder.MealJsonFormat;
-import org.external.storage.dataholder.WaterJsonFormat;
+import org.external.storage.dataholder.FoodDiaryJsonFormat;
+import org.external.storage.dataholder.FoodPoolJsonFormat;
+import org.external.storage.dataholder.MealPoolJsonFormat;
+import org.external.storage.dataholder.WaterDiaryJsonFormat;
+import org.external.storage.strategy.FoodDiaryMappingStrategy;
 import org.external.storage.strategy.FoodPoolMappingStrategy;
 import org.external.storage.strategy.MealPoolMappingStrategy;
 import org.external.storage.strategy.WaterDiaryMappingStrategy;
@@ -85,7 +89,6 @@ public final class MyFitnessPalApp {
     public MyFitnessPalApp(boolean persistent) {
         this.scanner = new Scanner(System.in);
         this.userHolder = new UserHolder();
-        this.foodDiary = new FoodDiary();
         this.exercisePool = new ExercisePool();
         this.exerciseDiary = new ExerciseDiary(this.exercisePool);
 
@@ -93,12 +96,14 @@ public final class MyFitnessPalApp {
             this.foodPool = createPersistentFoodPool();
             this.waterDiary = createPersistentWaterDiary();
             this.mealPool = createPersistentMealPool();
+            this.foodDiary = createPersistentFoodDiary();
 
             loadInitialData();
         } else {
             this.foodPool = new InMemoryFoodPool();
             this.waterDiary = new InMemoryWaterDiary();
             this.mealPool = new InMemoryMealPool();
+            this.foodDiary = new InMemoryFoodDiary();
         }
     }
 
@@ -119,18 +124,22 @@ public final class MyFitnessPalApp {
 
     private void loadInitialData() {
         try {
-            DataStorage<FoodPool> foodStorage
-                    = new JacksonFileStorage<>(FoodJsonFormat.class, new FoodPoolMappingStrategy());
+            DataStorage<FoodPool> createdFoodStorage
+                    = new JacksonFileStorage<>(FoodPoolJsonFormat.class, new FoodPoolMappingStrategy());
 
             DataStorage<WaterDiary> waterStorage
-                    = new JacksonFileStorage<>(WaterJsonFormat.class, new WaterDiaryMappingStrategy());
+                    = new JacksonFileStorage<>(WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy());
 
             DataStorage<MealPool> mealStorage
-                    = new JacksonFileStorage<>(MealJsonFormat.class, new MealPoolMappingStrategy());
+                    = new JacksonFileStorage<>(MealPoolJsonFormat.class, new MealPoolMappingStrategy());
 
-            foodStorage.load(this.foodPool, Path.of("food.json"));
-            waterStorage.load(this.waterDiary, Path.of("water.json"));
-            mealStorage.load(this.mealPool, Path.of("meals.json"));
+            DataStorage<FoodDiary> consumedFoodStorage
+                    = new JacksonFileStorage<>(FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy());
+
+            createdFoodStorage.load(this.foodPool, Path.of("food-pool.json"));
+            waterStorage.load(this.waterDiary, Path.of("water-diary.json"));
+            mealStorage.load(this.mealPool, Path.of("meal-pool.json"));
+            consumedFoodStorage.load(this.foodDiary, Path.of("food-diary.json"));
         } catch (IOException e) {
             System.err.println("Note: Could not load initial data. Reason: " + e.getMessage());
             System.err.println("Starting with empty pools.");
@@ -139,21 +148,30 @@ public final class MyFitnessPalApp {
 
     private FoodPool createPersistentFoodPool() {
         DataStorage<FoodPool> storage
-                = new JacksonFileStorage<>(FoodJsonFormat.class, new FoodPoolMappingStrategy());
+                = new JacksonFileStorage<>(FoodPoolJsonFormat.class, new FoodPoolMappingStrategy());
 
-        return new PersistentFoodPool(new InMemoryFoodPool(), storage, Path.of("food.json"));
+        return new PersistentFoodPool(new InMemoryFoodPool(), storage, Path.of("food-pool.json"));
     }
 
     private WaterDiary createPersistentWaterDiary() {
         DataStorage<WaterDiary> storage
-                = new JacksonFileStorage<>(WaterJsonFormat.class, new WaterDiaryMappingStrategy());
+                = new JacksonFileStorage<>(WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy());
 
-        return new PersistentWaterDiary(new InMemoryWaterDiary(), storage, Path.of("water.json"));
+        return new PersistentWaterDiary(new InMemoryWaterDiary(), storage, Path.of("water-diary.json"));
     }
 
     private MealPool createPersistentMealPool() {
-        DataStorage<MealPool> storage = new JacksonFileStorage<>(MealJsonFormat.class, new MealPoolMappingStrategy());
-        return new PersistentMealPool(new InMemoryMealPool(), storage, Path.of("meals.json"));
+        DataStorage<MealPool> storage
+                = new JacksonFileStorage<>(MealPoolJsonFormat.class, new MealPoolMappingStrategy());
+
+        return new PersistentMealPool(new InMemoryMealPool(), storage, Path.of("meal-pool.json"));
+    }
+
+    private FoodDiary createPersistentFoodDiary() {
+        DataStorage<FoodDiary> storage =
+                new JacksonFileStorage<>(FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy());
+
+        return new PersistentFoodDiary(new InMemoryFoodDiary(), storage, Path.of("food-diary.json"));
     }
 
     private void fillRegistry(ExecutableCommandRegistry registry, UserRegistration userRegistration,

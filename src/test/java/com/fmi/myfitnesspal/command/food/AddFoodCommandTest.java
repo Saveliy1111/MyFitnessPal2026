@@ -2,10 +2,11 @@ package com.fmi.myfitnesspal.command.food;
 
 import com.fmi.myfitnesspal.command.utility.CommandUtilities;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.FoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.food.EatingTime;
 import com.fmi.myfitnesspal.food.Food;
 import com.fmi.myfitnesspal.food.FoodId;
+import com.fmi.myfitnesspal.food.fooddiary.InMemoryFoodDiary;
 import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
@@ -28,7 +29,7 @@ public final class AddFoodCommandTest {
 
     @BeforeEach
     public void setUp() {
-        foodDiary = new FoodDiary();
+        foodDiary = new InMemoryFoodDiary();
         foodPool = new InMemoryFoodPool();
         addFoodCommand = new AddFoodCommand(foodDiary, foodPool);
         date = LocalDate.parse("12.03.2024", CommandUtilities.DATE_FORMATTER);

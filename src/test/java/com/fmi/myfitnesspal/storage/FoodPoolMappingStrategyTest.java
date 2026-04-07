@@ -5,16 +5,18 @@ import com.fmi.myfitnesspal.food.FoodId;
 import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
 import org.external.storage.dataholder.FoodJsonFormat;
+import org.external.storage.dataholder.FoodPoolJsonFormat;
 import org.external.storage.strategy.FoodPoolMappingStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public final class FoodPoolMappingStrategyTest {
 
@@ -33,12 +35,11 @@ public final class FoodPoolMappingStrategyTest {
                 .build();
         foodPool.addFood(apple);
 
+        FoodPoolJsonFormat resultJsonData = strategy.extractJsonData(foodPool);
 
-        List<FoodJsonFormat> jsonFormats = strategy.extractJsonData(foodPool);
+        assertEquals(1, resultJsonData.foods().size());
 
-        assertEquals(1, jsonFormats.size());
-
-        FoodJsonFormat mappedApple = jsonFormats.get(0);
+        FoodJsonFormat mappedApple = resultJsonData.foods().get(0);
         assertEquals("Fruit", mappedApple.brand());
         assertEquals("Apple", mappedApple.description());
         assertEquals(100.0, mappedApple.servingSize());
@@ -55,10 +56,9 @@ public final class FoodPoolMappingStrategyTest {
         FoodJsonFormat jsonChicken = new FoodJsonFormat(
                 "Meat", "Chicken", 150.0, 165.0, null, 3.6, 31.0
         );
-        List<FoodJsonFormat> jsonList = List.of(jsonChicken);
+        FoodPoolJsonFormat foodPoolJsonData = new FoodPoolJsonFormat(List.of(jsonChicken));
 
-        strategy.fillDomain(emptyPool, jsonList);
-
+        strategy.fillDomain(emptyPool, foodPoolJsonData);
 
         List<Food> loadedFoods = new ArrayList<>(emptyPool.getAllFoods());
         assertEquals(1, loadedFoods.size());

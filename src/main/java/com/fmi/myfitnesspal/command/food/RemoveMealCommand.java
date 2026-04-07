@@ -4,7 +4,7 @@ import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.MealId;
-import com.fmi.myfitnesspal.food.FoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.food.EatingTime;
 
 

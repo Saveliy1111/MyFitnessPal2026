@@ -1,5 +1,12 @@
-package com.fmi.myfitnesspal.food;
+package com.fmi.myfitnesspal.food.fooddiary;
 
+import com.fmi.myfitnesspal.food.EatingTime;
+import com.fmi.myfitnesspal.food.Food;
+import com.fmi.myfitnesspal.food.FoodEntry;
+import com.fmi.myfitnesspal.food.FoodId;
+import com.fmi.myfitnesspal.food.Meal;
+import com.fmi.myfitnesspal.food.MealEntry;
+import com.fmi.myfitnesspal.food.MealId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -25,7 +32,7 @@ public final class FoodDiaryTest {
 
     @BeforeEach
     public void setUp() {
-        foodDiary = new FoodDiary();
+        foodDiary = new InMemoryFoodDiary();
         firstFood = Food.builder(new FoodId("apple", "green"), 20, 50)
                 .setFats(Optional.of(12.0))
                 .setCarbs(Optional.of(14.0))

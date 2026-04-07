@@ -2,7 +2,7 @@ package com.fmi.myfitnesspal.command.food;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.FoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 
 import java.util.List;
 import java.time.LocalDate;
