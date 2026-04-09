@@ -3,6 +3,7 @@ package org.external;
 import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
 import org.external.storage.dataholder.FoodJsonFormat;
+import org.external.storage.dataholder.FoodPoolJsonFormat;
 import org.external.storage.strategy.StorageMappingStrategy;
 import org.external.storage.JacksonFileStorage;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,15 +27,15 @@ import static org.mockito.Mockito.when;
 class JacksonFileStorageTest {
 
     @Mock
-    private StorageMappingStrategy<FoodPool, FoodJsonFormat> mockStrategy;
+    private StorageMappingStrategy<FoodPool, FoodPoolJsonFormat> mockStrategy;
 
 
-    private JacksonFileStorage<FoodPool, FoodJsonFormat> fileStorage;
+        private JacksonFileStorage<FoodPool, FoodPoolJsonFormat> fileStorage;
     private Path tempFile;
 
     @BeforeEach
     void setUp() throws IOException {
-        fileStorage = new JacksonFileStorage<>(FoodJsonFormat.class, mockStrategy);
+        fileStorage = new JacksonFileStorage<>(FoodPoolJsonFormat.class, mockStrategy);
 
         tempFile = Files.createTempFile("test_foods", ".json");
     }
@@ -42,13 +43,12 @@ class JacksonFileStorageTest {
     @Test
     void testSaveDelegatesToStrategyAndWritesToFile() throws IOException {
         FoodPool dummyPool = new InMemoryFoodPool();
-        FoodJsonFormat dummyJson = new FoodJsonFormat("TestBrand", "TestDesc", 100, 100, null, null, null);
+        FoodJsonFormat dummyFoodJson = new FoodJsonFormat("TestBrand", "TestDesc", 100.0, 100.0, null, null, null);
+        FoodPoolJsonFormat dummyPoolJson = new FoodPoolJsonFormat(List.of(dummyFoodJson));
 
-        when(mockStrategy.extractJsonData(dummyPool)).thenReturn(List.of(dummyJson));
-
+        when(mockStrategy.extractJsonData(dummyPool)).thenReturn(dummyPoolJson);
 
         fileStorage.save(dummyPool, tempFile);
-
 
         verify(mockStrategy, times(1)).extractJsonData(dummyPool);
         String fileContent = Files.readString(tempFile);

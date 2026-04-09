@@ -1,6 +1,14 @@
-package com.fmi.myfitnesspal.food;
+package com.fmi.myfitnesspal.food.fooddiary;
 
 import com.fmi.myfitnesspal.constants.GlobalConstants;
+import com.fmi.myfitnesspal.food.DailyFoodDiary;
+import com.fmi.myfitnesspal.food.EatingTime;
+import com.fmi.myfitnesspal.food.Food;
+import com.fmi.myfitnesspal.food.FoodEntry;
+import com.fmi.myfitnesspal.food.FoodId;
+import com.fmi.myfitnesspal.food.Meal;
+import com.fmi.myfitnesspal.food.MealEntry;
+import com.fmi.myfitnesspal.food.MealId;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -10,14 +18,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-
 import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 
-public final class FoodDiary {
-
+public final class InMemoryFoodDiary implements FoodDiary {
     private Map<LocalDate, DailyFoodDiary> diary;
 
-    public FoodDiary() {
+    public InMemoryFoodDiary() {
         this.diary = new HashMap<>();
     }
 

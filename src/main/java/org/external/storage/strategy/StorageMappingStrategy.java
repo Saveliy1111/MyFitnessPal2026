@@ -1,6 +1,5 @@
 package org.external.storage.strategy;
 
-import java.util.List;
 
 /**
  * Defines the contract for mapping between the application's domain containers
@@ -8,7 +7,7 @@ import java.util.List;
  * This strategy isolates the data translation logic from the file I/O operations.
  *
  * @param <T>         the type of the domain container (e.g., InMemoryFoodPool, InMemoryWaterDiary)
- * @param <JsonModel> the type of the JSON data model (e.g., FoodJsonFormat, WaterJsonFormat)
+ * @param <JsonModel> the type of the complete JSON data payload (e.g., FoodPoolJsonFormat, WaterDiaryJsonFormat)
  */
 public interface StorageMappingStrategy<T, JsonModel> {
 
@@ -17,16 +16,16 @@ public interface StorageMappingStrategy<T, JsonModel> {
      * of JSON models ready for serialization.
      *
      * @param container the domain container holding the business data
-     * @return a list of JSON models representing the container's contents
+     * @return a single JSON model representing the container's complete contents
      */
-    List<JsonModel> extractJsonData(T container);
+    JsonModel extractJsonData(T container);
 
     /**
      * Populates the given domain container using the provided list of deserialized
      * JSON models.
      *
      * @param container the domain container to be populated
-     * @param data      the list of JSON models read from the external storage
+     * @param data      the complete JSON model read from the external storage
      */
-    void fillDomain(T container, List<JsonModel> data);
+    void fillDomain(T container, JsonModel data);
 }
