@@ -11,13 +11,15 @@ import java.util.Collection;
 public final class PersistentFoodPool implements FoodPool {
 
     private final FoodPool memoryFoodPool;
-    private final DataStorage<FoodPool> foodStorage;
+    private final DataStorage<FoodPool> createdFoodsStorage;
     private final Path filePath;
 
-    public PersistentFoodPool(FoodPool memoryFoodPool, DataStorage<FoodPool> foodStorage, Path filePath) {
+    public PersistentFoodPool(FoodPool memoryFoodPool, DataStorage<FoodPool> createdFoodsStorage, Path filePath) {
         this.memoryFoodPool = memoryFoodPool;
-        this.foodStorage = foodStorage;
+        this.createdFoodsStorage = createdFoodsStorage;
         this.filePath = filePath;
+
+        loadFromFile();
     }
 
     @Override
@@ -39,9 +41,17 @@ public final class PersistentFoodPool implements FoodPool {
 
     private void saveToFile() {
         try {
-            foodStorage.save(memoryFoodPool, filePath);
+            createdFoodsStorage.save(memoryFoodPool, filePath);
         } catch (IOException exception) {
             System.err.println("Error during automatic save of foods: " + exception.getMessage());
+        }
+    }
+
+    private void loadFromFile() {
+        try {
+            this.createdFoodsStorage.load(this.memoryFoodPool, this.filePath);
+        } catch (IOException e) {
+            System.err.println("Note: Could not load initial food pool. Reason: " + e.getMessage());
         }
     }
 }

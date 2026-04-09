@@ -17,6 +17,8 @@ public final class PersistentMealPool implements MealPool {
         this.memoryMealPool = memoryMealPool;
         this.mealStorage = mealStorage;
         this.filePath = filePath;
+
+        loadFromFile();
     }
 
     @Override
@@ -41,6 +43,14 @@ public final class PersistentMealPool implements MealPool {
             mealStorage.save(this.memoryMealPool, filePath);
         } catch (IOException e) {
             System.err.println("Error during automatic save of meals: " + e.getMessage());
+        }
+    }
+
+    private void loadFromFile() {
+        try {
+            this.mealStorage.load(this.memoryMealPool, this.filePath);
+        } catch (IOException e) {
+            System.err.println("Note: Could not load initial meal pool. Reason: " + e.getMessage());
         }
     }
 }

@@ -19,6 +19,8 @@ public final class PersistentWaterDiary implements WaterDiary {
         this.memoryWaterDiary = memoryWaterDiary;
         this.waterStorage = waterStorage;
         this.filePath = filePath;
+
+        loadFromFile();
     }
 
     @Override
@@ -62,6 +64,14 @@ public final class PersistentWaterDiary implements WaterDiary {
             waterStorage.save(memoryWaterDiary, filePath);
         } catch (IOException exception) {
             System.err.println("Error during automatic save of water diary: " + exception.getMessage());
+        }
+    }
+
+    private void loadFromFile() {
+        try {
+            this.waterStorage.load(this.memoryWaterDiary, this.filePath);
+        } catch (IOException e) {
+            System.err.println("Note: Could not load initial water diary. Reason: " + e.getMessage());
         }
     }
 }

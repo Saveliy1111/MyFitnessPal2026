@@ -17,13 +17,15 @@ import java.util.Map;
 public final class PersistentFoodDiary implements FoodDiary {
 
     private final FoodDiary memoryFoodDiary;
-    private final DataStorage<FoodDiary> storage;
+    private final DataStorage<FoodDiary> consumedFoodStorage;
     private final Path filePath;
 
-    public PersistentFoodDiary(FoodDiary memoryFoodDiary, DataStorage<FoodDiary> storage, Path filePath) {
+    public PersistentFoodDiary(FoodDiary memoryFoodDiary, DataStorage<FoodDiary> consumedFoodStorage, Path filePath) {
         this.memoryFoodDiary = memoryFoodDiary;
-        this.storage = storage;
+        this.consumedFoodStorage = consumedFoodStorage;
         this.filePath = filePath;
+
+        loadFromFile();
     }
 
     @Override
@@ -102,9 +104,17 @@ public final class PersistentFoodDiary implements FoodDiary {
 
     private void saveToFile() {
         try {
-            storage.save(memoryFoodDiary, filePath);
+            consumedFoodStorage.save(memoryFoodDiary, filePath);
         } catch (IOException e) {
             System.err.println("Error saving food diary to file: " + e.getMessage());
+        }
+    }
+
+    private void loadFromFile() {
+        try {
+            this.consumedFoodStorage.load(this.memoryFoodDiary, this.filePath);
+        } catch (IOException e) {
+            System.err.println("Note: Could not load initial food diary. Reason: " + e.getMessage());
         }
     }
 }
