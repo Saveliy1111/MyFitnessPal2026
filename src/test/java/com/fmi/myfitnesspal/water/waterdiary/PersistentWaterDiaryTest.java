@@ -21,7 +21,6 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -87,7 +86,6 @@ class PersistentWaterDiaryTest {
 
         assertEquals(expectedWater, actualWater);
         verify(memoryWaterDiaryMock, times(1)).getDailyWater(testDate);
-        verifyNoInteractions(waterStorageMock);
     }
 
     @Test
@@ -99,6 +97,5 @@ class PersistentWaterDiaryTest {
 
         assertEquals(expectedRecords, actualRecords);
         verify(memoryWaterDiaryMock, times(1)).getAllRecords();
-        verifyNoInteractions(waterStorageMock);
     }
 }

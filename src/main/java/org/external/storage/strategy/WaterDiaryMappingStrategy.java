@@ -1,35 +1,26 @@
 package org.external.storage.strategy;
 
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
-import org.external.storage.dataholder.WaterJsonFormat;
+import org.external.storage.dataholder.WaterDiaryJsonFormat;
 import com.fmi.myfitnesspal.water.WaterIntakeEntry;
 
-import java.util.ArrayList;
-import java.util.List;
-
-public final class WaterDiaryMappingStrategy implements StorageMappingStrategy<WaterDiary, WaterJsonFormat> {
+public final class WaterDiaryMappingStrategy implements StorageMappingStrategy<WaterDiary, WaterDiaryJsonFormat> {
 
     @Override
-    public List<WaterJsonFormat> extractJsonData(WaterDiary waterDiary) {
-        List<WaterJsonFormat> jsonModels = new ArrayList<>();
-
-        for (WaterIntakeEntry entry : waterDiary.getAllRecords()) {
-            jsonModels.add(WaterJsonFormat.toJson(entry));
-        }
-
-        return jsonModels;
+    public WaterDiaryJsonFormat extractJsonData(WaterDiary waterDiary) {
+        return WaterDiaryJsonFormat.toJson(waterDiary);
     }
 
     @Override
-    public void fillDomain(WaterDiary waterDiary, List<WaterJsonFormat> jsonWaterData) {
-        if (jsonWaterData == null) {
+    public void fillDomain(WaterDiary waterDiary, WaterDiaryJsonFormat jsonWaterDiaryData) {
+        if (jsonWaterDiaryData == null) {
             return;
         }
 
-        for (WaterJsonFormat waterInJsonFormat : jsonWaterData) {
-            WaterIntakeEntry intake = waterInJsonFormat.toDomain();
-            waterDiary.addWater(intake.date(), intake.quantityInMl());
+        for (WaterIntakeEntry waterIntake: jsonWaterDiaryData.toDomain()) {
+            waterDiary.addWater(waterIntake.date(), waterIntake.quantityInMl());
         }
+
     }
 
 }
