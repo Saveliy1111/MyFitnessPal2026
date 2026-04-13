@@ -1,10 +1,11 @@
 package com.fmi.myfitnesspal.storage;
 
+import com.fmi.myfitnesspal.water.WaterIntakeEntry;
 import com.fmi.myfitnesspal.water.waterdiary.InMemoryWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
+import org.external.storage.dataholder.WaterDiaryJsonFormat;
 import org.external.storage.dataholder.WaterJsonFormat;
 import org.external.storage.strategy.WaterDiaryMappingStrategy;
-import com.fmi.myfitnesspal.water.WaterIntakeEntry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,7 +13,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
 
 class WaterDiaryMappingStrategyTest {
 
@@ -29,11 +29,11 @@ class WaterDiaryMappingStrategyTest {
         LocalDate testDate = LocalDate.of(2023, 10, 25);
         diary.addWater(testDate, 1500);
 
-        List<WaterJsonFormat> jsonFormats = strategy.extractJsonData(diary);
+        WaterDiaryJsonFormat resultJsonData = strategy.extractJsonData(diary);
 
-        assertEquals(1, jsonFormats.size());
+        assertEquals(1, resultJsonData.waterEntries().size());
 
-        WaterJsonFormat mappedWater = jsonFormats.get(0);
+        WaterJsonFormat mappedWater = resultJsonData.waterEntries().get(0);
         assertEquals("2023-10-25", mappedWater.date());
         assertEquals(1500, mappedWater.ml());
     }
@@ -42,14 +42,14 @@ class WaterDiaryMappingStrategyTest {
     void testFillDomain() {
         WaterDiary emptyDiary = new InMemoryWaterDiary();
         WaterJsonFormat jsonWater = new WaterJsonFormat("2023-10-26", 2000);
-        List<WaterJsonFormat> jsonList = List.of(jsonWater);
+        WaterDiaryJsonFormat waterDiaryJsonData = new WaterDiaryJsonFormat(List.of(jsonWater));
 
-        strategy.fillDomain(emptyDiary, jsonList);
+        strategy.fillDomain(emptyDiary, waterDiaryJsonData);
 
-        List<WaterIntakeEntry> records = emptyDiary.getAllRecords();
-        assertEquals(1, records.size());
+        List<WaterIntakeEntry> waterIntakeRecords = emptyDiary.getAllRecords();
+        assertEquals(1, waterIntakeRecords.size());
 
-        WaterIntakeEntry entry = records.get(0);
+        WaterIntakeEntry entry = waterIntakeRecords.get(0);
         LocalDate expectedDate = LocalDate.of(2023, 10, 26);
         assertEquals(expectedDate, entry.date());
         assertEquals(2000, entry.quantityInMl());

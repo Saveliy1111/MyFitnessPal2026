@@ -2,11 +2,12 @@ package com.fmi.myfitnesspal.command.food;
 
 import com.fmi.myfitnesspal.command.utility.CommandUtilities;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.FoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.food.EatingTime;
 import com.fmi.myfitnesspal.food.Meal;
 import com.fmi.myfitnesspal.food.MealId;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
+import com.fmi.myfitnesspal.food.fooddiary.InMemoryFoodDiary;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -23,7 +24,7 @@ public final class RemoveMealCommandTest {
 
     @BeforeEach
     public void setUp() {
-        foodDiary = new FoodDiary();
+        foodDiary = new InMemoryFoodDiary();
         removeMealCommand = new RemoveMealCommand(foodDiary);
         date = LocalDate.parse("12.03.2024", CommandUtilities.DATE_FORMATTER);
 

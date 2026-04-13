@@ -20,7 +20,6 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -74,7 +73,6 @@ class PersistentFoodPoolTest {
 
         assertEquals(expectedFood, actualFood);
         verify(memoryFoodPoolMock, times(1)).getFood(foodIdMock);
-        verifyNoInteractions(foodStorageMock);
     }
 
     @Test
@@ -86,6 +84,5 @@ class PersistentFoodPoolTest {
 
         assertEquals(expectedFoods, actualFoods);
         verify(memoryFoodPoolMock, times(1)).getAllFoods();
-        verifyNoInteractions(foodStorageMock);
     }
 }

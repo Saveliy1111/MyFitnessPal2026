@@ -6,7 +6,7 @@ import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.command.utility.caloriereport.CalorieReportFormatter;
 import com.fmi.myfitnesspal.command.utility.caloriereport.WeeklyCalorieReportData;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.FoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserHolder;
 

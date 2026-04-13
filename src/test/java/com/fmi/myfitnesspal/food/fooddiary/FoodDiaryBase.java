@@ -1,5 +1,10 @@
-package com.fmi.myfitnesspal.food;
+package com.fmi.myfitnesspal.food.fooddiary;
 
+import com.fmi.myfitnesspal.food.DailyFoodDiary;
+import com.fmi.myfitnesspal.food.Food;
+import com.fmi.myfitnesspal.food.FoodId;
+import com.fmi.myfitnesspal.food.Meal;
+import com.fmi.myfitnesspal.food.MealId;
 import org.junit.jupiter.api.BeforeEach;
 
 import java.util.Optional;

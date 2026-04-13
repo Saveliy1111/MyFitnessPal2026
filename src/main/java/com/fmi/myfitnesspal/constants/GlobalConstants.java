@@ -36,4 +36,9 @@ public final class GlobalConstants {
     public static final String DAILY_CALORIES_PIE_CHART_COMMAND_NAME = "show-daily-calories-chart";
     public static final String DAILY_MACROS_PIE_CHART_COMMAND_NAME = "show-daily-macronutrients-chart";
     public static final String WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME = "show-weekly-macronutrients-chart";
+
+    public static final String FOOD_POOL_FILE_NAME = "food-pool.json";
+    public static final String WATER_DIARY_FILE_NAME = "water-diary.json";
+    public static final String MEAL_POOL_FILE_NAME = "meal-pool.json";
+    public static final String FOOD_DIARY_FILE_NAME = "food-diary.json";
 }

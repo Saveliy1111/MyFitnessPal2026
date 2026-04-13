@@ -2,32 +2,23 @@ package org.external.storage.strategy;
 
 import com.fmi.myfitnesspal.food.Meal;
 import com.fmi.myfitnesspal.food.mealpool.MealPool;
-import org.external.storage.dataholder.MealJsonFormat;
+import org.external.storage.dataholder.MealPoolJsonFormat;
 
-import java.util.ArrayList;
-import java.util.List;
-
-public final class MealPoolMappingStrategy implements StorageMappingStrategy<MealPool, MealJsonFormat> {
+public final class MealPoolMappingStrategy implements StorageMappingStrategy<MealPool, MealPoolJsonFormat> {
 
     @Override
-    public List<MealJsonFormat> extractJsonData(MealPool mealPool) {
-        List<MealJsonFormat> jsonMealData = new ArrayList<>();
-
-        for (Meal meal : mealPool.getAllMeals()) {
-            jsonMealData.add(MealJsonFormat.toJson(meal));
-        }
-
-        return jsonMealData;
+    public MealPoolJsonFormat extractJsonData(MealPool mealPool) {
+        return MealPoolJsonFormat.toJson(mealPool);
     }
 
     @Override
-    public void fillDomain(MealPool mealPool, List<MealJsonFormat> jsonMealData) {
-        if (jsonMealData == null) {
+    public void fillDomain(MealPool mealPool, MealPoolJsonFormat jsonMealPoolData) {
+        if (jsonMealPoolData == null) {
             return;
         }
 
-        for (MealJsonFormat mealInJsonFormat : jsonMealData) {
-            mealPool.addMeal(mealInJsonFormat.toDomain());
+        for (Meal meal : jsonMealPoolData.toDomain()) {
+            mealPool.addMeal(meal);
         }
     }
 }

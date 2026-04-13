@@ -16,8 +16,11 @@ public final class InMemoryMealPool implements MealPool {
         this.meals = new HashMap<>();
     }
 
-    public void addMeal(Meal toAdd) {
-        this.meals.put(toAdd.getId(), toAdd);
+    public void addMeal(Meal mealToAdd) {
+        if (contains(mealToAdd.getId())) {
+            throw new IllegalArgumentException(GlobalConstants.ALREADY_ADDED_FOOD_MESSAGE);
+        }
+        this.meals.put(mealToAdd.getId(), mealToAdd);
     }
 
     public Meal getMeal(MealId targetId) {
@@ -31,5 +34,9 @@ public final class InMemoryMealPool implements MealPool {
     @Override
     public Collection<Meal> getAllMeals() {
         return this.meals.values();
+    }
+
+    private boolean contains(MealId mealId) {
+        return this.meals.containsKey(mealId);
     }
 }
