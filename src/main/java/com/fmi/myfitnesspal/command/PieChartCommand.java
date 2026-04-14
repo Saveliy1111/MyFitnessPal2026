@@ -8,13 +8,10 @@ import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import java.util.List;
 import java.util.Map;
 
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_CREATED_PIE_CHART_MESSAGE;
 
 
 public final class PieChartCommand implements ExecutableCommand {
-    private static final int ARGUMENTS_COUNT = 1;
-
     private final String commandName;
     private final PieChartVisualizer chartVisualizer;
 
@@ -33,19 +30,17 @@ public final class PieChartCommand implements ExecutableCommand {
 
     @Override
     public String execute(List<String> arguments) throws InvalidCommandException {
-        validateArgumentsCount(arguments, ARGUMENTS_COUNT);
-
-        String input = arguments.get(0);
-
         try {
-            Map<String, Double> pieChartData = pieChartStrategy.extractPieChartData(input);
-            String pieChartTitle = pieChartStrategy.generatePieChartTitle(input);
+            Map<String, Double> pieChartData = pieChartStrategy.extractPieChartData(arguments);
+            String pieChartTitle = pieChartStrategy.generatePieChartTitle(arguments);
 
             PieChartConfiguration pieChartConfiguration = new PieChartConfiguration(pieChartTitle, pieChartData);
             chartVisualizer.draw(pieChartConfiguration);
 
             return SUCCESSFULLY_CREATED_PIE_CHART_MESSAGE;
         } catch (InvalidCommandException exception) {
+            return exception.getMessage();
+        } catch (IllegalArgumentException exception) {
             return exception.getMessage();
         }
     }
@@ -57,6 +52,6 @@ public final class PieChartCommand implements ExecutableCommand {
 
     @Override
     public String getHelp() {
-        return "Usage: " + commandName + " <date> or <week>";
+        return "Usage: " + commandName + " <date> or <weekNumber> or <weekNumber> + <year>";
     }
 }

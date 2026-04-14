@@ -1,34 +1,29 @@
 package com.fmi.myfitnesspal.command.food;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
+import com.fmi.myfitnesspal.command.parser.WeekDateParser;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 
 import java.util.List;
 import java.time.LocalDate;
-
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWeekNumberFromDate;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMondayDateFrom;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE;
 
 public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
     private static final String COMMAND_NAME = "get-weekly-calories-consumed";
-    private static final int ARGUMENTS_COUNT = 1;
     private final FoodDiary foodDiary;
+    private final WeekDateParser weekDateParser;
 
-    public GetWeeklyCaloriesCommand(FoodDiary foodDiary) {
+    public GetWeeklyCaloriesCommand(FoodDiary foodDiary, WeekDateParser weekDateParser) {
         this.foodDiary = foodDiary;
+        this.weekDateParser = weekDateParser;
     }
 
     @Override
     public String execute(List<String> arguments) throws InvalidCommandException {
-        validateArgumentsCount(arguments, ARGUMENTS_COUNT);
-
-        String input = arguments.get(0);
-        LocalDate currentWeekDay = resolveMondayDateFrom(input);
-        int weekNumber = calculateWeekNumberFromDate(currentWeekDay);
+        LocalDate currentWeekDay = weekDateParser.parseMonday(arguments);
+        int weekNumber = weekDateParser.calculateWeekNumberFromDate(currentWeekDay);
 
         double weeklyCalories = 0;
         double weeklyProteins = 0;
@@ -69,6 +64,6 @@ public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
 
     @Override
     public String getHelp() {
-        return "Usage: " + COMMAND_NAME + " <weekNumber>";
+        return "Usage: " + COMMAND_NAME + "<date> or <weekNumber> or <weekNumber> + <year>";
     }
 }

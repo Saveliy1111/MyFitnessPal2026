@@ -2,6 +2,7 @@ package com.fmi.myfitnesspal.command.user;
 
 import com.fmi.myfitnesspal.chart.BarChartVisualizer;
 import com.fmi.myfitnesspal.chart.dataholder.BarChartConfiguration;
+import com.fmi.myfitnesspal.command.parser.WeekDateParser;
 import com.fmi.myfitnesspal.command.utility.caloriereport.CalorieReportFormatter;
 import com.fmi.myfitnesspal.command.utility.caloriereport.WeeklyCalorieReportData;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
@@ -25,6 +26,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -45,6 +47,9 @@ public class CheckCalorieGoalCommandTest {
     @Mock
     private CalorieReportFormatter reportFormatterMock;
 
+    @Mock
+    private WeekDateParser weekDateParserMock;
+
     @InjectMocks
     private CheckCalorieGoalCommand checkCalorieGoalCommand;
 
@@ -61,7 +66,7 @@ public class CheckCalorieGoalCommandTest {
         mockBreakdown.put(monday, 2500.0);
 
         when(foodDiaryMock.getWeeklyCaloriesBreakdownByDate(monday)).thenReturn(mockBreakdown);
-
+        when(weekDateParserMock.parseMonday(anyList())).thenReturn(monday);
 
         WeeklyCalorieReportData expectedReportData = new WeeklyCalorieReportData(mockBreakdown, 2000);
         when(reportFormatterMock.generateReport(expectedReportData))
@@ -84,7 +89,9 @@ public class CheckCalorieGoalCommandTest {
     }
 
     @Test
-    void testExecuteWithNoCalorieGoalShouldThrowException() {
+    void testExecuteWithNoCalorieGoalShouldThrowException() throws InvalidCommandException {
+        when(weekDateParserMock.parseMonday(anyList())).thenReturn(LocalDate.of(2026, 3, 16));
+
         User userWithoutGoal = new UserBuilder((User) null)
                 .setSex(Sex.MALE)
                 .build();
@@ -104,7 +111,9 @@ public class CheckCalorieGoalCommandTest {
     }
 
     @Test
-    void testExecuteWithNullUserShouldThrowException() {
+    void testExecuteWithNullUserShouldThrowException() throws InvalidCommandException {
+        when(weekDateParserMock.parseMonday(anyList())).thenReturn(LocalDate.of(2026, 3, 16));
+
         when(userHolderMock.getUser()).thenReturn(null);
 
         List<String> arguments = List.of("16.03.2026");
@@ -116,7 +125,10 @@ public class CheckCalorieGoalCommandTest {
     }
 
     @Test
-    void testExecuteWithInvalidArgumentsCountShouldThrowException() {
+    void testExecuteWithInvalidArgumentsCountShouldThrowException() throws InvalidCommandException {
+        when(weekDateParserMock.parseMonday(Collections.emptyList()))
+                .thenThrow(new InvalidCommandException("Invalid arguments"));
+
         assertThrows(InvalidCommandException.class, () -> checkCalorieGoalCommand.execute(Collections.emptyList()));
 
         verifyNoInteractions(userHolderMock);

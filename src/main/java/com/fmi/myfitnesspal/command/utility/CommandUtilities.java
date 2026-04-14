@@ -5,15 +5,11 @@ import com.fmi.myfitnesspal.food.EatingTime;
 import com.fmi.myfitnesspal.water.Portion;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 
-import java.security.InvalidParameterException;
-import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.TextStyle;
-import java.time.temporal.IsoFields;
-import java.time.temporal.WeekFields;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -118,37 +114,6 @@ public final class CommandUtilities {
         } catch (IllegalArgumentException e) {
             throw new InvalidCommandException(GlobalConstants.NOT_EXISTING_EATING_TIME_MESSAGE, e);
         }
-    }
-
-    public static LocalDate resolveMondayDateFrom(String input) throws InvalidCommandException {
-        try {
-            int weekNumber = parseInt(input);
-            int currentYear = LocalDate.now().getYear();
-
-            return calculateMondayDateFromWeekNumber(weekNumber, currentYear);
-
-        } catch (InvalidCommandException e) {
-            LocalDate currentWeekDay = parseDate(input);
-            return currentWeekDay.with(DayOfWeek.MONDAY);
-        }
-    }
-
-    public static int calculateWeekNumberFromDate(LocalDate date) {
-        date = date.with(DayOfWeek.MONDAY);
-        int weekNumber = date.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
-
-        return weekNumber;
-    }
-
-    public static LocalDate calculateMondayDateFromWeekNumber(int weekNumber, int year)
-            throws InvalidParameterException {
-        if (weekNumber < 0 || weekNumber > 52) {
-            throw new InvalidParameterException("Week number must be between 0 and 52");
-        }
-
-        return LocalDate.of(year, 1, 1)
-                .with(WeekFields.ISO.weekOfYear(), weekNumber)
-                .with(WeekFields.ISO.dayOfWeek(), 1);
     }
 
     public static String formatTimeDuration(int totalMinutes) {

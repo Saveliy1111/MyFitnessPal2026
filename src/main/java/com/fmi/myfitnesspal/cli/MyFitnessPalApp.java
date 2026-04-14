@@ -28,6 +28,7 @@ import com.fmi.myfitnesspal.command.food.RemoveMealCommand;
 import com.fmi.myfitnesspal.command.food.ShowFoodsCommand;
 import com.fmi.myfitnesspal.command.food.ShowMealsCommand;
 import com.fmi.myfitnesspal.command.help.HelpCommand;
+import com.fmi.myfitnesspal.command.parser.WeekDateParser;
 import com.fmi.myfitnesspal.command.user.CheckCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.RegisterNewUserCommand;
 import com.fmi.myfitnesspal.command.user.SetCalorieGoalCommand;
@@ -131,9 +132,10 @@ public final class MyFitnessPalApp {
         BarChartVisualizer barChartVisualizer = new XChartVisualizer();
         CalorieIntakeCalculator baseCalorieCalculator = new CalorieIntakeCalculator();
         CalorieReportFormatter calorieReportFormatter = new CalorieReportFormatter();
+        WeekDateParser weekDateParser = new WeekDateParser();
 
         fillRegistry(registry, userRegistration, pieChartVisualizer, barChartVisualizer,
-                baseCalorieCalculator, calorieReportFormatter);
+                baseCalorieCalculator, calorieReportFormatter, weekDateParser);
 
         Menu menu = new Menu(registry, this.scanner);
         menu.start();
@@ -142,7 +144,8 @@ public final class MyFitnessPalApp {
     private void fillRegistry(ExecutableCommandRegistry registry, UserRegistration userRegistration,
                               PieChartVisualizer pieChartVisualizer, BarChartVisualizer barChartVisualizer,
                               CalorieIntakeCalculator calorieCalculator,
-                              CalorieReportFormatter calorieReportFormatter) {
+                              CalorieReportFormatter calorieReportFormatter,
+                              WeekDateParser weekDateParser) {
 
         registry.addCommand(new AddWaterCommand(this.waterDiary));
         registry.addCommand(new AddWaterPortionCommand(this.waterDiary));
@@ -171,9 +174,9 @@ public final class MyFitnessPalApp {
         registry.addCommand(new RegisterNewUserCommand(this.scanner, this.userHolder, userRegistration));
         registry.addCommand(new SetCalorieGoalCommand(this.userHolder, calorieCalculator));
         registry.addCommand(new CheckCalorieGoalCommand(this.foodDiary, this.userHolder,
-                barChartVisualizer, calorieReportFormatter));
-        registry.addCommand(new GetWeeklyCaloriesCommand(this.foodDiary));
-        registry.addCommand(new GetWeeklyCardioCommand(this.exerciseDiary));
+                barChartVisualizer, calorieReportFormatter, weekDateParser));
+        registry.addCommand(new GetWeeklyCaloriesCommand(this.foodDiary, weekDateParser));
+        registry.addCommand(new GetWeeklyCardioCommand(this.exerciseDiary, weekDateParser));
         registry.addCommand(new PieChartCommand(
                 DAILY_CALORIES_PIE_CHART_COMMAND_NAME,
                 pieChartVisualizer,
@@ -185,6 +188,6 @@ public final class MyFitnessPalApp {
         registry.addCommand(new PieChartCommand(
                 WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME,
                 pieChartVisualizer,
-                new WeeklyMacronutrientsPieChartStrategy(this.foodDiary)));
+                new WeeklyMacronutrientsPieChartStrategy(this.foodDiary, weekDateParser)));
     }
 }
