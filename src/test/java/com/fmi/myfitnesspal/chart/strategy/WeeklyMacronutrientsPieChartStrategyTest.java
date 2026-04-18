@@ -1,5 +1,6 @@
 package com.fmi.myfitnesspal.chart.strategy;
 
+import com.fmi.myfitnesspal.command.parser.WeekDateParser;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import org.junit.jupiter.api.Test;
@@ -9,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -24,21 +26,27 @@ public class WeeklyMacronutrientsPieChartStrategyTest {
     @Mock
     private FoodDiary diaryMock;
 
+    @Mock
+    private WeekDateParser dateParserMock;
+
     @InjectMocks
     private WeeklyMacronutrientsPieChartStrategy weeklyMacronutrientsStrategy;
 
     @Test
     void testExtractPieChartDataWithValidArguments() throws InvalidCommandException {
-        String inputDate = "02.04.2024";
+        List<String> arguments = List.of("02.04.2024");
+        LocalDate parsedDate = LocalDate.of(2024, 4, 2);
+
         double protein = 100.0;
         double carbs = 150.0;
         double fats = 50.0;
 
+        when(dateParserMock.parseMonday(arguments)).thenReturn(parsedDate);
         when(diaryMock.getDailyProteinByDate(any(LocalDate.class))).thenReturn(protein);
         when(diaryMock.getDailyCarbsByDate(any(LocalDate.class))).thenReturn(carbs);
         when(diaryMock.getDailyFatsByDate(any(LocalDate.class))).thenReturn(fats);
 
-        Map<String, Double> chartDataResult = weeklyMacronutrientsStrategy.extractPieChartData(inputDate);
+        Map<String, Double> chartDataResult = weeklyMacronutrientsStrategy.extractPieChartData(arguments);
 
         assertEquals(3, chartDataResult.size(), "Map should contain exactly 3 entries.");
         assertEquals(protein * 7, chartDataResult.get("protein"));
@@ -51,27 +59,36 @@ public class WeeklyMacronutrientsPieChartStrategyTest {
     }
 
     @Test
-    void testExtractPieChartDataWithInvalidDate() {
+    void testExtractPieChartDataWithInvalidDate() throws InvalidCommandException {
+        List<String> invalidArguments = List.of("invalid date");
+
+        when(dateParserMock.parseMonday(invalidArguments)).thenThrow(new InvalidCommandException("Invalid input"));
+
         assertThrows(InvalidCommandException.class,
-                () -> weeklyMacronutrientsStrategy.extractPieChartData("invalid date"));
+                () -> weeklyMacronutrientsStrategy.extractPieChartData(invalidArguments));
         verifyNoInteractions(diaryMock);
     }
 
     @Test
     void testExtractPieChartDataWithNoFoodAddedOnGivenWeek() throws InvalidCommandException {
-        String inputDate = "23.03.2026";
+        List<String> inputArguments = List.of("23.03.2026");
+        LocalDate parsedDate = LocalDate.of(2026, 3, 23);
 
+        when(dateParserMock.parseMonday(inputArguments)).thenReturn(parsedDate);
         when(diaryMock.getDailyProteinByDate(any(LocalDate.class))).thenThrow(IllegalArgumentException.class);
 
         assertThrows(IllegalArgumentException.class,
-                () -> weeklyMacronutrientsStrategy.extractPieChartData(inputDate));
+                () -> weeklyMacronutrientsStrategy.extractPieChartData(inputArguments));
     }
 
     @Test
     void testGenerateTitleShouldReturnCorrectlyFormattedTitle() throws InvalidCommandException {
-        String input = "23.03.2026";
+        List<String> inputArguments = List.of("23.03.2026");
+        LocalDate parsedDate = LocalDate.of(2026, 3, 23);
 
-        String title = weeklyMacronutrientsStrategy.generatePieChartTitle(input);
+        when(dateParserMock.parseMonday(inputArguments)).thenReturn(parsedDate);
+
+        String title = weeklyMacronutrientsStrategy.generatePieChartTitle(inputArguments);
 
         assertEquals("Weekly macronutrient chart for (23.03.2026 - 29.03.2026)", title);
     }

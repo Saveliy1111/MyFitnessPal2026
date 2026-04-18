@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
@@ -47,7 +48,7 @@ public class DailyCaloriesPieChartStrategyTest {
         when(diaryMock.getDailyCaloriesByDateAndEatingTime(parsedDate, EatingTime.SNACKS))
                 .thenReturn(snackCalories);
 
-        Map<String, Double> chartDataResult = dailyCaloriesStrategy.extractPieChartData(inputDate);
+        Map<String, Double> chartDataResult = dailyCaloriesStrategy.extractPieChartData(List.of(inputDate));
 
         assertEquals(4, chartDataResult.size(), "Map should contain exactly 4 entries.");
         assertEquals(breakfastCalories, chartDataResult.get(EatingTime.BREAKFAST.name()));
@@ -68,7 +69,7 @@ public class DailyCaloriesPieChartStrategyTest {
     @Test
     void testExtractPieChartDataWithInvalidDate() {
         assertThrows(InvalidCommandException.class,
-                () -> dailyCaloriesStrategy.extractPieChartData("invalid date"));
+                () -> dailyCaloriesStrategy.extractPieChartData(List.of("invalid date")));
         verifyNoInteractions(diaryMock);
     }
 
@@ -81,14 +82,14 @@ public class DailyCaloriesPieChartStrategyTest {
                 .thenThrow(IllegalArgumentException.class);
 
         assertThrows(IllegalArgumentException.class,
-                () -> dailyCaloriesStrategy.extractPieChartData(inputDate));
+                () -> dailyCaloriesStrategy.extractPieChartData(List.of(inputDate)));
     }
 
     @Test
     void testGenerateTitleShouldReturnCorrectlyFormattedTitle() throws InvalidCommandException {
         String input = "20.03.2026";
 
-        String title = dailyCaloriesStrategy.generatePieChartTitle(input);
+        String title = dailyCaloriesStrategy.generatePieChartTitle(List.of(input));
 
         assertEquals("Daily calories chart for (20.03.2026)", title);
     }
