@@ -1,5 +1,6 @@
 package com.fmi.myfitnesspal.command.exercise;
 
+import com.fmi.myfitnesspal.command.parser.WeekDateParser;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 import org.junit.jupiter.api.Test;
@@ -15,6 +16,7 @@ import static com.fmi.myfitnesspal.command.utility.CommandUtilities.formatTimeDu
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -26,6 +28,9 @@ public class GetWeeklyCardioCommandTest {
     @Mock
     private ExerciseDiary diaryMock;
 
+    @Mock
+    private WeekDateParser dateParserMock;
+
     @InjectMocks
     private GetWeeklyCardioCommand command;
 
@@ -35,6 +40,10 @@ public class GetWeeklyCardioCommandTest {
         int durationInMinutesPerDay = 5;
         when(diaryMock.getBurnedDailyCaloriesByCardio(any(LocalDate.class))).thenReturn(caloriesBurnedPerDay);
         when(diaryMock.getDailyCardioDuration(any(LocalDate.class))).thenReturn(durationInMinutesPerDay);
+
+        LocalDate expectedDate = LocalDate.of(2026, 1, 1);
+        when(dateParserMock.parseMonday(anyList())).thenReturn(expectedDate);
+        when(dateParserMock.calculateWeekNumberFromDate(any(LocalDate.class))).thenReturn(1);
 
         String resultMessage = command.execute(List.of("01.01.2026"));
         String expectedResult = String.format("Week %d: burned %d kcal, time spent %s",
@@ -50,6 +59,8 @@ public class GetWeeklyCardioCommandTest {
 
     @Test
     void testExecuteThrowsExceptionWhenNoExercises() throws InvalidCommandException {
+        LocalDate expectedDate = LocalDate.of(2026, 1, 1);
+        when(dateParserMock.parseMonday(any())).thenReturn(expectedDate);
         when(diaryMock.getBurnedDailyCaloriesByCardio(any(LocalDate.class)))
                 .thenThrow(new IllegalArgumentException("No exercises"));
 
@@ -58,22 +69,31 @@ public class GetWeeklyCardioCommandTest {
     }
 
     @Test
-    void testExecuteThrowsExceptionWhenInvalidInput() {
+    void testExecuteThrowsExceptionWhenInvalidInput() throws InvalidCommandException {
+        when(dateParserMock.parseMonday(any())).thenThrow(new InvalidCommandException("Invalid input"));
+
         assertThrows(InvalidCommandException.class, () -> command.execute(List.of("Invalid input")));
         verifyNoInteractions(diaryMock);
     }
 
     @Test
-    void testExecuteThrowsExceptionWhenLessArguments() {
+    void testExecuteThrowsExceptionWhenLessArguments() throws InvalidCommandException {
+        when(dateParserMock.parseMonday(List.of()))
+                .thenThrow(new InvalidCommandException("Arguments count not right!"));
+
         assertThrows(InvalidCommandException.class, () -> command.execute(List.of()),
                 "The method should throw InvalidCommandException when there are no arguments");
         verifyNoInteractions(diaryMock);
     }
 
     @Test
-    void testExecuteThrowsExceptionWhenMoreArguments() {
-        assertThrows(InvalidCommandException.class, () -> command.execute(List.of("12", "extra argument")),
-                "The method should throw InvalidCommandException when there are more than 1 arguments");
+    void testExecuteThrowsExceptionWhenMoreArguments() throws InvalidCommandException {
+        List<String> invalidArgs = List.of("12", "2026", "extra argument");
+        when(dateParserMock.parseMonday(invalidArgs))
+                .thenThrow(new InvalidCommandException("Arguments count not right!"));
+
+        assertThrows(InvalidCommandException.class, () -> command.execute(invalidArgs),
+                "The method should throw InvalidCommandException when there are more than 2 arguments");
         verifyNoInteractions(diaryMock);
     }
 }

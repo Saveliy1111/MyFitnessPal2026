@@ -1,26 +1,29 @@
 package com.fmi.myfitnesspal.chart.strategy;
 
+import com.fmi.myfitnesspal.command.parser.WeekDateParser;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.DATE_FORMATTER;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMondayDateFrom;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 
 public final class WeeklyMacronutrientsPieChartStrategy implements PieChartStrategy {
     private final FoodDiary foodDiary;
+    private final WeekDateParser weekDateParser;
 
-    public WeeklyMacronutrientsPieChartStrategy(FoodDiary foodDiary) {
+    public WeeklyMacronutrientsPieChartStrategy(FoodDiary foodDiary, WeekDateParser weekDateParser) {
         this.foodDiary = foodDiary;
+        this.weekDateParser = weekDateParser;
     }
 
     @Override
-    public Map<String, Double> extractPieChartData(String input) throws InvalidCommandException {
-        LocalDate currentWeekDay = resolveMondayDateFrom(input);
+    public Map<String, Double> extractPieChartData(List<String> arguments) throws InvalidCommandException {
+        LocalDate currentWeekDay = weekDateParser.parseMonday(arguments);
 
         Map<String, Double> pieChartData = new LinkedHashMap<>();
         double weeklyProtein = 0;
@@ -50,8 +53,8 @@ public final class WeeklyMacronutrientsPieChartStrategy implements PieChartStrat
     }
 
     @Override
-    public String generatePieChartTitle(String input) throws InvalidCommandException {
-        LocalDate mondayDate = resolveMondayDateFrom(input);
+    public String generatePieChartTitle(List<String> arguments) throws InvalidCommandException {
+        LocalDate mondayDate = weekDateParser.parseMonday(arguments);
         LocalDate sundayDate = mondayDate.plusDays(6);
 
         return "Weekly macronutrient chart for ("
