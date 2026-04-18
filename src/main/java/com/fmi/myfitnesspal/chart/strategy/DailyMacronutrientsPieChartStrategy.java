@@ -5,9 +5,11 @@ import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDate;
+
 
 public final class DailyMacronutrientsPieChartStrategy implements PieChartStrategy {
     private final FoodDiary foodDiary;
@@ -17,7 +19,8 @@ public final class DailyMacronutrientsPieChartStrategy implements PieChartStrate
     }
 
     @Override
-    public Map<String, Double> extractPieChartData(String input) throws InvalidCommandException {
+    public Map<String, Double> extractPieChartData(List<String> arguments) throws InvalidCommandException {
+        String input = arguments.get(0);
         LocalDate dateInput = parseDate(input);
 
         Map<String, Double> chartData = new LinkedHashMap<>();
@@ -29,7 +32,8 @@ public final class DailyMacronutrientsPieChartStrategy implements PieChartStrate
     }
 
     @Override
-    public String generatePieChartTitle(String input) {
+    public String generatePieChartTitle(List<String> arguments) {
+        String input = arguments.get(0);
         return "Daily macronutrients chart for (" + input + ")";
     }
 }
