@@ -4,7 +4,6 @@ import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.security.InvalidParameterException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
@@ -19,7 +18,7 @@ public final class WeekDateParserTest {
 
     @BeforeEach
     void setUp() {
-        weekDateParser = new WeekDateParser();
+        weekDateParser = WeekDateParser.getInstance();
     }
 
     @Test
@@ -35,7 +34,7 @@ public final class WeekDateParserTest {
     void testParseMondayWithValidWeekNumberOnly() throws InvalidCommandException {
         LocalDate mondayDate = weekDateParser.parseMonday(List.of("15"));
 
-        int currentYear = LocalDate.now().getYear();
+        int currentYear = 2026;
         LocalDate expectedDate = LocalDate.of(currentYear, 1, 1)
                 .with(WeekFields.ISO.weekOfYear(), 15)
                 .with(WeekFields.ISO.dayOfWeek(), 1);
@@ -69,16 +68,16 @@ public final class WeekDateParserTest {
 
     @Test
     void testParseMondayThrowsExceptionWithNegativeWeekNumber() {
-        assertThrows(InvalidParameterException.class,
+        assertThrows(InvalidCommandException.class,
                 () -> weekDateParser.parseMonday(List.of("-1", "2023")),
-                "Should throw InvalidParameterException when week is negative");
+                "Should throw InvalidCommandException when week is negative");
     }
 
     @Test
     void testParseMondayThrowsExceptionWithWeekNumberAbove52() {
-        assertThrows(InvalidParameterException.class,
+        assertThrows(InvalidCommandException.class,
                 () -> weekDateParser.parseMonday(List.of("53", "2023")),
-                "Should throw InvalidParameterException when week is above 52");
+                "Should throw InvalidCommandException when week is above 52");
     }
 
     @Test

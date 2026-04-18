@@ -2,7 +2,6 @@ package com.fmi.myfitnesspal.command.parser;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 
-import java.security.InvalidParameterException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.IsoFields;
@@ -15,6 +14,14 @@ import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgu
 
 public final class WeekDateParser {
 
+    private static final WeekDateParser WEEK_DATE_PARSER = new WeekDateParser();
+
+    private WeekDateParser() {
+    }
+
+    public static WeekDateParser getInstance() {
+        return WEEK_DATE_PARSER;
+    }
     public LocalDate parseMonday(List<String> arguments) throws InvalidCommandException {
         validateArgumentsCount(arguments, args -> args.size() == 1 || args.size() == 2);
 
@@ -51,9 +58,9 @@ public final class WeekDateParser {
     }
 
     private LocalDate calculateMondayDateFromWeekNumber(int weekNumber, int year)
-            throws InvalidParameterException {
+            throws InvalidCommandException {
         if (weekNumber < 0 || weekNumber > 52) {
-            throw new InvalidParameterException("Week number must be between 0 and 52");
+            throw new InvalidCommandException("Week number must be between 0 and 52");
         }
 
         return LocalDate.of(year, 1, 1)

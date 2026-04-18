@@ -132,7 +132,7 @@ public final class MyFitnessPalApp {
         BarChartVisualizer barChartVisualizer = new XChartVisualizer();
         CalorieIntakeCalculator baseCalorieCalculator = new CalorieIntakeCalculator();
         CalorieReportFormatter calorieReportFormatter = new CalorieReportFormatter();
-        WeekDateParser weekDateParser = new WeekDateParser();
+        WeekDateParser weekDateParser = WeekDateParser.getInstance();
 
         fillRegistry(registry, userRegistration, pieChartVisualizer, barChartVisualizer,
                 baseCalorieCalculator, calorieReportFormatter, weekDateParser);
