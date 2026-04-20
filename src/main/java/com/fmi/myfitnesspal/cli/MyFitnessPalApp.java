@@ -31,6 +31,7 @@ import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.user.CheckCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.RegisterNewUserCommand;
 import com.fmi.myfitnesspal.command.user.SetCalorieGoalCommand;
+import com.fmi.myfitnesspal.command.user.SwitchUserCommand;
 import com.fmi.myfitnesspal.command.utility.caloriereport.CalorieReportFormatter;
 import com.fmi.myfitnesspal.command.water.AddWaterCommand;
 import com.fmi.myfitnesspal.command.water.AddWaterPortionCommand;
@@ -51,6 +52,7 @@ import com.fmi.myfitnesspal.food.mealpool.PersistentMealPool;
 import com.fmi.myfitnesspal.registration_cli.UserRegistration;
 import com.fmi.myfitnesspal.water.waterdiary.InMemoryWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.PersistentWaterDiary;
+import com.fmi.myfitnesspal.water.waterdiary.UserWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
 import org.external.chart.XChartVisualizer;
 import org.external.storage.JacksonFileStorage;
@@ -65,7 +67,9 @@ import org.external.storage.strategy.WaterDiaryMappingStrategy;
 import com.fmi.myfitnesspal.user.UserHolder;
 import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;
 
+import java.io.File;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.Scanner;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_CALORIES_PIE_CHART_COMMAND_NAME;
@@ -80,7 +84,7 @@ import static com.fmi.myfitnesspal.constants.GlobalConstants.WEEKLY_CALORIES_PIE
 public final class MyFitnessPalApp {
 
     private final FoodPool foodPool;
-    private final WaterDiary waterDiary;
+    private final UserWaterDiary waterDiary;
     private final MealPool mealPool;
     private final FoodDiary foodDiary;
     private final ExercisePool exercisePool;
@@ -88,22 +92,24 @@ public final class MyFitnessPalApp {
     private final UserHolder userHolder;
     private final Scanner scanner;
 
+    private final boolean persistent;
+
     public MyFitnessPalApp(boolean persistent) {
         this.scanner = new Scanner(System.in);
         this.userHolder = new UserHolder();
         this.exercisePool = new ExercisePool();
         this.exerciseDiary = new ExerciseDiary(this.exercisePool);
+        this.persistent = persistent;
+
+
+        this.waterDiary = new UserWaterDiary(createWaterDiary("Guest"),
+                "Guest", this::createWaterDiary);
 
         if (persistent) {
             this.foodPool = new PersistentFoodPool(
                     new InMemoryFoodPool(),
                     new JacksonFileStorage<>(FoodPoolJsonFormat.class, new FoodPoolMappingStrategy()),
                     Path.of(FOOD_POOL_FILE_NAME)
-            );
-            this.waterDiary = new PersistentWaterDiary(
-                    new InMemoryWaterDiary(),
-                    new JacksonFileStorage<>(WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy()),
-                    Path.of(WATER_DIARY_FILE_NAME)
             );
             this.mealPool = new PersistentMealPool(
                     new InMemoryMealPool(),
@@ -118,7 +124,6 @@ public final class MyFitnessPalApp {
 
         } else {
             this.foodPool = new InMemoryFoodPool();
-            this.waterDiary = new InMemoryWaterDiary();
             this.mealPool = new InMemoryMealPool();
             this.foodDiary = new InMemoryFoodDiary();
         }
@@ -186,5 +191,19 @@ public final class MyFitnessPalApp {
                 WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME,
                 pieChartVisualizer,
                 new WeeklyMacronutrientsPieChartStrategy(this.foodDiary)));
+
+        registry.addCommand(new SwitchUserCommand(waterDiary));
+    }
+
+    public WaterDiary createWaterDiary(String currentUserName) {
+        if (persistent) {
+            return new PersistentWaterDiary(
+                    new InMemoryWaterDiary(),
+                    new JacksonFileStorage<>(WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy()),
+                    Path.of(currentUserName + File.separator + "WaterDiary.json")
+            );
+        } else {
+            return new InMemoryWaterDiary();
+        }
     }
 }
