@@ -1,37 +1,33 @@
 package com.fmi.myfitnesspal.command.exercise;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
+import com.fmi.myfitnesspal.command.parser.WeekDateParser;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 
 import java.time.LocalDate;
 import java.util.List;
 
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.calculateWeekNumberFromDate;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.formatTimeDuration;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.resolveMondayDateFrom;
-import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_DATE_IN_EXERCISE_DIARY_MESSAGE;
 
 
 public final class GetWeeklyCardioCommand implements ExecutableCommand {
     private static final String COMMAND_NAME = "get-weekly-cardio";
-    private static final int ARGUMENTS_COUNT = 1;
     private final ExerciseDiary exerciseDiary;
+    private final WeekDateParser weekDateParser;
 
-    public GetWeeklyCardioCommand(ExerciseDiary diary) {
+    public GetWeeklyCardioCommand(ExerciseDiary diary, WeekDateParser weekDateParser) {
         this.exerciseDiary = diary;
+        this.weekDateParser = weekDateParser;
     }
 
 
     @Override
     public String execute(List<String> arguments) throws InvalidCommandException {
-        validateArgumentsCount(arguments, ARGUMENTS_COUNT);
-
-        String input = arguments.get(0);
-        LocalDate currentWeekDay = resolveMondayDateFrom(input);
-        int weekNumber = calculateWeekNumberFromDate(currentWeekDay);
+        LocalDate currentWeekDay = weekDateParser.parseMonday(arguments);
+        int weekNumber = weekDateParser.calculateWeekNumberFromDate(currentWeekDay);
 
         int weeklyCaloriesBurned = 0;
         int weeklyCardioDuration = 0;
@@ -64,6 +60,6 @@ public final class GetWeeklyCardioCommand implements ExecutableCommand {
 
     @Override
     public String getHelp() {
-        return "Usage: " + COMMAND_NAME + " <weekNumber> " + "or <date>";
+        return "Usage: " + COMMAND_NAME + "<date> or <weekNumber> or <weekNumber> + <year>";
     }
 }
