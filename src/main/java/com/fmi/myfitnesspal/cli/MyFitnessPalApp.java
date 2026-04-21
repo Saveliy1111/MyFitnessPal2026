@@ -40,19 +40,24 @@ import com.fmi.myfitnesspal.command.water.RemoveWaterCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterPortionCommand;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 import com.fmi.myfitnesspal.exercise.ExercisePool;
+import com.fmi.myfitnesspal.food.fooddiary.ActiveUserFoodDiary;
 import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.food.fooddiary.InMemoryFoodDiary;
 import com.fmi.myfitnesspal.food.fooddiary.PersistentFoodDiary;
+import com.fmi.myfitnesspal.food.foodpool.ActiveUserFoodPool;
 import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
 import com.fmi.myfitnesspal.food.foodpool.PersistentFoodPool;
+import com.fmi.myfitnesspal.food.mealpool.ActiveUserMealPool;
 import com.fmi.myfitnesspal.food.mealpool.InMemoryMealPool;
 import com.fmi.myfitnesspal.food.mealpool.MealPool;
 import com.fmi.myfitnesspal.food.mealpool.PersistentMealPool;
 import com.fmi.myfitnesspal.registration_cli.UserRegistration;
+import com.fmi.myfitnesspal.user.observer.UserResourceContainerManager;
+import com.fmi.myfitnesspal.user.observer.UserSessionListener;
 import com.fmi.myfitnesspal.water.waterdiary.InMemoryWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.PersistentWaterDiary;
-import com.fmi.myfitnesspal.water.waterdiary.UserWaterDiary;
+import com.fmi.myfitnesspal.water.waterdiary.ActiveUserWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
 import org.external.chart.XChartVisualizer;
 import org.external.storage.JacksonFileStorage;
@@ -69,7 +74,8 @@ import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator
 
 import java.io.File;
 import java.nio.file.Path;
-import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_CALORIES_PIE_CHART_COMMAND_NAME;
@@ -77,14 +83,13 @@ import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_MACROS_PIE_CH
 import static com.fmi.myfitnesspal.constants.GlobalConstants.FOOD_DIARY_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.FOOD_POOL_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.MEAL_POOL_FILE_NAME;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.WATER_DIARY_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME;
 
 
 public final class MyFitnessPalApp {
 
     private final FoodPool foodPool;
-    private final UserWaterDiary waterDiary;
+    private final ActiveUserWaterDiary waterDiary;
     private final MealPool mealPool;
     private final FoodDiary foodDiary;
     private final ExercisePool exercisePool;
@@ -93,6 +98,7 @@ public final class MyFitnessPalApp {
     private final Scanner scanner;
 
     private final boolean persistent;
+    private final List<UserSessionListener> userSessionListeners = new ArrayList<>();
 
     public MyFitnessPalApp(boolean persistent) {
         this.scanner = new Scanner(System.in);
@@ -102,31 +108,26 @@ public final class MyFitnessPalApp {
         this.persistent = persistent;
 
 
-        this.waterDiary = new UserWaterDiary(createWaterDiary("Guest"),
-                "Guest", this::createWaterDiary);
+        String initialUser = "Guest";
+        UserResourceContainerManager<WaterDiary> waterDiaryManager
+                = new UserResourceContainerManager<>(initialUser, this::createWaterDiary);
+        UserResourceContainerManager<FoodDiary> foodDiaryManager
+                = new UserResourceContainerManager<>(initialUser, this::createFoodDiary);
+        UserResourceContainerManager<FoodPool> foodPoolManager
+                = new UserResourceContainerManager<>(initialUser, this::createFoodPool);
+        UserResourceContainerManager<MealPool> mealPoolManager
+                = new UserResourceContainerManager<>(initialUser, this::createMealPool);
 
-        if (persistent) {
-            this.foodPool = new PersistentFoodPool(
-                    new InMemoryFoodPool(),
-                    new JacksonFileStorage<>(FoodPoolJsonFormat.class, new FoodPoolMappingStrategy()),
-                    Path.of(FOOD_POOL_FILE_NAME)
-            );
-            this.mealPool = new PersistentMealPool(
-                    new InMemoryMealPool(),
-                    new JacksonFileStorage<>(MealPoolJsonFormat.class, new MealPoolMappingStrategy()),
-                    Path.of(MEAL_POOL_FILE_NAME)
-            );
-            this.foodDiary = new PersistentFoodDiary(
-                    new InMemoryFoodDiary(),
-                    new JacksonFileStorage<>(FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy()),
-                    Path.of(FOOD_DIARY_FILE_NAME)
-            );
+        userSessionListeners.add(waterDiaryManager);
+        userSessionListeners.add(foodDiaryManager);
+        userSessionListeners.add(foodPoolManager);
+        userSessionListeners.add(mealPoolManager);
 
-        } else {
-            this.foodPool = new InMemoryFoodPool();
-            this.mealPool = new InMemoryMealPool();
-            this.foodDiary = new InMemoryFoodDiary();
-        }
+        this.waterDiary = new ActiveUserWaterDiary(waterDiaryManager);
+        this.foodDiary = new ActiveUserFoodDiary(foodDiaryManager);
+        this.foodPool = new ActiveUserFoodPool(foodPoolManager);
+        this.mealPool = new ActiveUserMealPool(mealPoolManager);
+
     }
 
     public void run() {
@@ -192,18 +193,50 @@ public final class MyFitnessPalApp {
                 pieChartVisualizer,
                 new WeeklyMacronutrientsPieChartStrategy(this.foodDiary)));
 
-        registry.addCommand(new SwitchUserCommand(waterDiary));
+        registry.addCommand(new SwitchUserCommand(this.userSessionListeners));
     }
 
-    public WaterDiary createWaterDiary(String currentUserName) {
+    public WaterDiary createWaterDiary(String username) {
         if (persistent) {
             return new PersistentWaterDiary(
                     new InMemoryWaterDiary(),
                     new JacksonFileStorage<>(WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy()),
-                    Path.of(currentUserName + File.separator + "WaterDiary.json")
+                    Path.of(username + File.separator + "WaterDiary.json")
             );
-        } else {
-            return new InMemoryWaterDiary();
         }
+        return new InMemoryWaterDiary();
+    }
+
+    public FoodDiary createFoodDiary(String username) {
+        if (persistent) {
+            return new PersistentFoodDiary(
+                    new InMemoryFoodDiary(),
+                    new JacksonFileStorage<>(FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy()),
+                    Path.of(username + File.separator + FOOD_DIARY_FILE_NAME)
+            );
+        }
+        return new InMemoryFoodDiary();
+    }
+
+    public FoodPool createFoodPool(String username) {
+        if (persistent) {
+            return new PersistentFoodPool(
+                    new InMemoryFoodPool(),
+                    new JacksonFileStorage<>(FoodPoolJsonFormat.class, new FoodPoolMappingStrategy()),
+                    Path.of(username + File.separator + FOOD_POOL_FILE_NAME)
+            );
+        }
+        return new InMemoryFoodPool();
+    }
+
+    public MealPool createMealPool(String username) {
+        if (persistent) {
+            return new PersistentMealPool(
+                    new InMemoryMealPool(),
+                    new JacksonFileStorage<>(MealPoolJsonFormat.class, new MealPoolMappingStrategy()),
+                    Path.of(username + File.separator + MEAL_POOL_FILE_NAME)
+            );
+        }
+        return new InMemoryMealPool();
     }
 }

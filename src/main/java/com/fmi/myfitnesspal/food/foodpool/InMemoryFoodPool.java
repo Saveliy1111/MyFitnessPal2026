@@ -16,6 +16,7 @@ public final class InMemoryFoodPool implements FoodPool {
         this.foods = new HashMap<>();
     }
 
+    @Override
     public void addFood(Food foodToAdd) {
         if (contains(foodToAdd.getId())) {
             throw new IllegalArgumentException(GlobalConstants.ALREADY_ADDED_FOOD_MESSAGE);
@@ -24,6 +25,7 @@ public final class InMemoryFoodPool implements FoodPool {
         this.foods.put(foodToAdd.getId(), foodToAdd);
     }
 
+    @Override
     public Food getFood(FoodId targetId) {
         if (!contains(targetId)) {
             throw new IllegalArgumentException(GlobalConstants.NOT_EXISTING_FOOD_MESSAGE);
@@ -32,6 +34,7 @@ public final class InMemoryFoodPool implements FoodPool {
         return this.foods.get(targetId);
     }
 
+    @Override
     public Collection<Food> getAllFoods() {
         return this.foods.values();
     }

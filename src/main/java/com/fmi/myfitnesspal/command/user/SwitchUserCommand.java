@@ -2,24 +2,29 @@ package com.fmi.myfitnesspal.command.user;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.water.waterdiary.UserWaterDiary;
-import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
+import com.fmi.myfitnesspal.user.observer.UserSessionListener;
 
 import java.util.List;
 
-public class SwitchUserCommand implements ExecutableCommand {
-    private int ARGUMENTS_COUNT = 1;
-    private static final String COMMAND_NAME = "switch-user";
-    private UserWaterDiary userWaterDiary;
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 
-    public SwitchUserCommand(UserWaterDiary userWaterDiary) {
-        this.userWaterDiary = userWaterDiary;
+public final class SwitchUserCommand implements ExecutableCommand {
+    private final int ARGUMENTS_COUNT = 1;
+    private static final String COMMAND_NAME = "switch-user";
+    private List<UserSessionListener> sessionListeners;
+
+    public SwitchUserCommand(List<UserSessionListener> sessionListeners) {
+        this.sessionListeners = sessionListeners;
     }
 
     @Override
     public String execute(List<String> arguments) throws InvalidCommandException {
+        validateArgumentsCount(arguments, ARGUMENTS_COUNT);
+
         String userName = arguments.get(0);
-        userWaterDiary.switchCurrentUser(userName);
+        for (UserSessionListener listener : sessionListeners) {
+            listener.onUserSwitched(userName);
+        }
 
         return "Successfully switched to user " + userName;
     }
