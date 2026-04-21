@@ -1,0 +1,11 @@
+{
+  "foods" : [ {
+    "brand" : "Fastuk",
+    "description" : "Nut",
+    "servingSize" : 100.0,
+    "calories" : 500.0,
+    "carbs" : 30.0,
+    "fats" : 60.0,
+    "protein" : 40.0
+  } ]
+}

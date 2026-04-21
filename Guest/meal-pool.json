@@ -1,0 +1,15 @@
+{
+  "meals" : [ {
+    "name" : "Fastuci",
+    "description" : "Fastuki",
+    "foods" : [ {
+      "brand" : "Fastuk",
+      "description" : "Nut",
+      "servingSize" : 1000.0,
+      "calories" : 5000.0,
+      "carbs" : 300.0,
+      "fats" : 600.0,
+      "protein" : 400.0
+    } ]
+  } ]
+}
