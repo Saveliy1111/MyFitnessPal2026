@@ -79,11 +79,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import static com.fmi.myfitnesspal.constants.GlobalConstants.BASE_DIRECTORY;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_CALORIES_PIE_CHART_COMMAND_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_MACROS_PIE_CHART_COMMAND_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.FOOD_DIARY_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.FOOD_POOL_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.MEAL_POOL_FILE_NAME;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.USERS_DIRECTORY;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.WATER_DIARY_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME;
 
 
@@ -203,7 +206,7 @@ public final class MyFitnessPalApp {
             return new PersistentWaterDiary(
                     new InMemoryWaterDiary(),
                     new JacksonFileStorage<>(WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy()),
-                    Path.of(username + File.separator + "WaterDiary.json")
+                    Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username, WATER_DIARY_FILE_NAME)
             );
         }
         return new InMemoryWaterDiary();
@@ -214,7 +217,7 @@ public final class MyFitnessPalApp {
             return new PersistentFoodDiary(
                     new InMemoryFoodDiary(),
                     new JacksonFileStorage<>(FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy()),
-                    Path.of(username + File.separator + FOOD_DIARY_FILE_NAME)
+                    Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username, FOOD_DIARY_FILE_NAME)
             );
         }
         return new InMemoryFoodDiary();
@@ -225,7 +228,7 @@ public final class MyFitnessPalApp {
             return new PersistentFoodPool(
                     new InMemoryFoodPool(),
                     new JacksonFileStorage<>(FoodPoolJsonFormat.class, new FoodPoolMappingStrategy()),
-                    Path.of(username + File.separator + FOOD_POOL_FILE_NAME)
+                    Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username, FOOD_POOL_FILE_NAME)
             );
         }
         return new InMemoryFoodPool();
@@ -236,7 +239,7 @@ public final class MyFitnessPalApp {
             return new PersistentMealPool(
                     new InMemoryMealPool(),
                     new JacksonFileStorage<>(MealPoolJsonFormat.class, new MealPoolMappingStrategy()),
-                    Path.of(username + File.separator + MEAL_POOL_FILE_NAME)
+                    Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username, MEAL_POOL_FILE_NAME)
             );
         }
         return new InMemoryMealPool();

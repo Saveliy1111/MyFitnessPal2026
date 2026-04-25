@@ -41,4 +41,8 @@ public final class GlobalConstants {
     public static final String WATER_DIARY_FILE_NAME = "water-diary.json";
     public static final String MEAL_POOL_FILE_NAME = "meal-pool.json";
     public static final String FOOD_DIARY_FILE_NAME = "food-diary.json";
+
+    public static final String BASE_DIRECTORY = "data";
+    public static final String USERS_DIRECTORY = "users";
+    public static final String USERNAME_REGEX = "^[a-zA-Z0-9_-]{1,50}$";
 }

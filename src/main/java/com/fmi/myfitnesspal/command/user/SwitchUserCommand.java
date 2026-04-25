@@ -6,10 +6,11 @@ import com.fmi.myfitnesspal.user.observer.UserSessionListener;
 
 import java.util.List;
 
+import static com.fmi.myfitnesspal.command.utility.CommandUtilities.isValidUsername;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 
 public final class SwitchUserCommand implements ExecutableCommand {
-    private final int ARGUMENTS_COUNT = 1;
+    private static final int ARGUMENTS_COUNT = 1;
     private static final String COMMAND_NAME = "switch-user";
     private List<UserSessionListener> sessionListeners;
 
@@ -22,6 +23,11 @@ public final class SwitchUserCommand implements ExecutableCommand {
         validateArgumentsCount(arguments, ARGUMENTS_COUNT);
 
         String userName = arguments.get(0);
+        if (!isValidUsername(userName)) {
+            throw new InvalidCommandException("Invalid username. " +
+                    "Only alphanumeric characters, dashes, and underscores are allowed (max 50 chars).");
+        }
+
         for (UserSessionListener listener : sessionListeners) {
             listener.onUserSwitched(userName);
         }
