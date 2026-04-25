@@ -73,7 +73,6 @@ import org.external.storage.strategy.WaterDiaryMappingStrategy;
 import com.fmi.myfitnesspal.user.UserHolder;
 import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;
 
-import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;

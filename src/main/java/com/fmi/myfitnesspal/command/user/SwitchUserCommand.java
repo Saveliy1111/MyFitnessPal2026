@@ -24,8 +24,8 @@ public final class SwitchUserCommand implements ExecutableCommand {
 
         String userName = arguments.get(0);
         if (!isValidUsername(userName)) {
-            throw new InvalidCommandException("Invalid username. " +
-                    "Only alphanumeric characters, dashes, and underscores are allowed (max 50 chars).");
+            throw new InvalidCommandException("Invalid username. "
+                    + "Only alphanumeric characters, dashes, and underscores are allowed (max 50 chars).");
         }
 
         for (UserSessionListener listener : sessionListeners) {
