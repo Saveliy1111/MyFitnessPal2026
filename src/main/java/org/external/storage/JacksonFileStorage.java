@@ -40,6 +40,8 @@ public final class JacksonFileStorage<T, JsonModel> implements DataStorage<T> {
     public void save(T container, Path filePath) throws IOException {
         JsonModel jsonData = storageMappingStrategy.extractJsonData(container);
         String jsonDataString = mapper.writeValueAsString(jsonData);
+
+        Files.createDirectories(filePath.getParent());
         Files.writeString(filePath, jsonDataString);
     }
 
