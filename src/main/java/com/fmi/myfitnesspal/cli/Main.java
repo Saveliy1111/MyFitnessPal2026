@@ -1,6 +1,5 @@
 package com.fmi.myfitnesspal.cli;
 
-
 public final class Main {
     private Main() {
     }

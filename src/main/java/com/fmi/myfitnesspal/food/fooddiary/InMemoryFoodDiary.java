@@ -31,16 +31,19 @@ public final class InMemoryFoodDiary implements FoodDiary {
         return Collections.unmodifiableMap(this.diary);
     }
 
+    @Override
     public void removeFood(LocalDate date, EatingTime eatingTime, FoodId foodId) {
         validateDate(date);
         this.diary.get(date).removeFood(eatingTime, foodId);
     }
 
+    @Override
     public void removeMeal(LocalDate date, EatingTime eatingTime, MealId id) {
         validateDate(date);
         this.diary.get(date).removeMeal(eatingTime, id);
     }
 
+    @Override
     public void addFood(LocalDate date, EatingTime eatingTime, Food food, double numberOfServings) {
 
         if (isDailyDiaryEmpty(date)) {
@@ -50,6 +53,7 @@ public final class InMemoryFoodDiary implements FoodDiary {
         this.diary.get(date).addFood(eatingTime, food, numberOfServings);
     }
 
+    @Override
     public void addMeal(LocalDate date, EatingTime eatingTime, Meal meal) {
 
         if (isDailyDiaryEmpty(date)) {
@@ -59,26 +63,31 @@ public final class InMemoryFoodDiary implements FoodDiary {
         this.diary.get(date).addMeal(eatingTime, meal);
     }
 
+    @Override
     public double getDailyCaloriesByDate(LocalDate date) {
         validateDate(date);
         return this.diary.get(date).getDailyCalories();
     }
 
+    @Override
     public double getDailyProteinByDate(LocalDate date) {
         validateDate(date);
         return this.diary.get(date).getDailyProtein();
     }
 
+    @Override
     public double getDailyCarbsByDate(LocalDate date) {
         validateDate(date);
         return this.diary.get(date).getDailyCarbs();
     }
 
+    @Override
     public double getDailyFatsByDate(LocalDate date) {
         validateDate(date);
         return this.diary.get(date).getDailyFats();
     }
 
+    @Override
     public Map<LocalDate, Double> getWeeklyCaloriesBreakdownByDate(LocalDate mondayDate) {
         Map<LocalDate, Double> weeklyCaloriesBreakdown = new LinkedHashMap<>();
 
@@ -103,21 +112,25 @@ public final class InMemoryFoodDiary implements FoodDiary {
         return weeklyCaloriesBreakdown;
     }
 
+    @Override
     public List<Food> getFoodsByDateAndEatingTime(LocalDate date, EatingTime eatingTime) {
         validateDate(date);
         return this.diary.get(date).getFoodsByEatingTime(eatingTime);
     }
 
+    @Override
     public List<Meal> getMealsByDateAndEatingTime(LocalDate date, EatingTime eatingTime) {
         validateDate(date);
         return this.diary.get(date).getMealsByEatingTime(eatingTime);
     }
 
+    @Override
     public double getDailyCaloriesByDateAndEatingTime(LocalDate date, EatingTime eatingTime) {
         validateDate(date);
         return this.diary.get(date).getDailyCaloriesByEatingTime(eatingTime);
     }
 
+    @Override
     public List<FoodEntry> getAllConsumedFoods() {
         List<FoodEntry> allFoodEntries = new ArrayList<>();
 
@@ -136,6 +149,7 @@ public final class InMemoryFoodDiary implements FoodDiary {
         return allFoodEntries;
     }
 
+    @Override
     public List<MealEntry> getAllConsumedMeals() {
         List<MealEntry> allMealEntries = new ArrayList<>();
 
