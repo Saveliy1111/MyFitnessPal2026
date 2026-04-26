@@ -9,7 +9,7 @@ import com.fmi.myfitnesspal.command.utility.caloriereport.WeeklyCalorieReportDat
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.user.User;
-import com.fmi.myfitnesspal.user.UserHolder;
+import com.fmi.myfitnesspal.user.CurrentSessionUser;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -23,16 +23,16 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
     private static final String CHART_TITLE = "Weekly Calorie Intake";
 
     private final FoodDiary foodDiary;
-    private final UserHolder userHolder;
+    private final CurrentSessionUser currentSessionUser;
     private final BarChartVisualizer chartVisualizer;
     private final CalorieReportFormatter calorieReportFormatter;
     private final WeekDateParser weekDateParser;
 
-    public CheckCalorieGoalCommand(FoodDiary foodDiary, UserHolder userHolder,
+    public CheckCalorieGoalCommand(FoodDiary foodDiary, CurrentSessionUser currentSessionUser,
                                    BarChartVisualizer chartVisualizer, CalorieReportFormatter calorieReportFormatter,
                                    WeekDateParser weekDateParser) {
         this.foodDiary = foodDiary;
-        this.userHolder = userHolder;
+        this.currentSessionUser = currentSessionUser;
         this.chartVisualizer = chartVisualizer;
         this.calorieReportFormatter = calorieReportFormatter;
         this.weekDateParser = weekDateParser;
@@ -43,7 +43,7 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
         LocalDate mondayDate = weekDateParser.parseMonday(arguments);
 
         User user = getValidUserOrThrow();
-        int dailyCaloriesGoal = user.dailyCalorieGoal();
+        int dailyCaloriesGoal = user.getDailyCalorieGoal();
 
         Map<LocalDate, Double> weeklyCaloriesBreakdown = foodDiary.getWeeklyCaloriesBreakdownByDate(mondayDate);
 
@@ -54,8 +54,8 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
     }
 
     private User getValidUserOrThrow() throws InvalidCommandException {
-        User user = userHolder.getUser();
-        if (user == null || user.dailyCalorieGoal() == null) {
+        User user = currentSessionUser.getUser();
+        if (user == null || user.getDailyCalorieGoal() == null) {
             throw new InvalidCommandException("Please set a calorie goal first using 'set-calorie-goal'.");
         }
         return user;

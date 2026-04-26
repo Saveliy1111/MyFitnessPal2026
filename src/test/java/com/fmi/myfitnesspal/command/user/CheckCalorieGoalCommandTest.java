@@ -8,8 +8,8 @@ import com.fmi.myfitnesspal.command.utility.caloriereport.WeeklyCalorieReportDat
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.user.User;
-import com.fmi.myfitnesspal.user.UserBuilder;
-import com.fmi.myfitnesspal.user.UserHolder;
+import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.sex.Sex;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -39,7 +39,7 @@ public class CheckCalorieGoalCommandTest {
     private FoodDiary foodDiaryMock;
 
     @Mock
-    private UserHolder userHolderMock;
+    private CurrentSessionUser currentSessionUserMock;
 
     @Mock
     private BarChartVisualizer chartVisualizerMock;
@@ -55,11 +55,9 @@ public class CheckCalorieGoalCommandTest {
 
     @Test
     void testExecuteWithValidDataShouldDrawChartAndReturnReport() throws InvalidCommandException {
-        User validUser = new UserBuilder((User) null)
-                .setSex(Sex.MALE)
-                .setDailyCalorieGoal(2000)
-                .build();
-        when(userHolderMock.getUser()).thenReturn(validUser);
+        User validUser = new User(new UserName("testUser"), null, null,
+                25, Sex.MALE, null, null, 2000);
+        when(currentSessionUserMock.getUser()).thenReturn(validUser);
 
         LocalDate monday = LocalDate.of(2026, 3, 16);
         Map<LocalDate, Double> mockBreakdown = new LinkedHashMap<>();
@@ -92,11 +90,10 @@ public class CheckCalorieGoalCommandTest {
     void testExecuteWithNoCalorieGoalShouldThrowException() throws InvalidCommandException {
         when(weekDateParserMock.parseMonday(anyList())).thenReturn(LocalDate.of(2026, 3, 16));
 
-        User userWithoutGoal = new UserBuilder((User) null)
-                .setSex(Sex.MALE)
-                .build();
+        User userWithoutGoal = new User(new UserName("testUser"), null, null,
+                25, Sex.MALE, null, null, null);
 
-        when(userHolderMock.getUser()).thenReturn(userWithoutGoal);
+        when(currentSessionUserMock.getUser()).thenReturn(userWithoutGoal);
 
         List<String> arguments = List.of("16.03.2026");
 
@@ -114,7 +111,7 @@ public class CheckCalorieGoalCommandTest {
     void testExecuteWithNullUserShouldThrowException() throws InvalidCommandException {
         when(weekDateParserMock.parseMonday(anyList())).thenReturn(LocalDate.of(2026, 3, 16));
 
-        when(userHolderMock.getUser()).thenReturn(null);
+        when(currentSessionUserMock.getUser()).thenReturn(null);
 
         List<String> arguments = List.of("16.03.2026");
 
@@ -131,8 +128,9 @@ public class CheckCalorieGoalCommandTest {
 
         assertThrows(InvalidCommandException.class, () -> checkCalorieGoalCommand.execute(Collections.emptyList()));
 
-        verifyNoInteractions(userHolderMock);
+        verifyNoInteractions(currentSessionUserMock);
         verifyNoInteractions(foodDiaryMock);
         verifyNoInteractions(chartVisualizerMock);
     }
 }
+

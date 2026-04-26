@@ -1,0 +1,103 @@
+package com.fmi.myfitnesspal.cli;
+
+import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.InMemoryFoodDiary;
+import com.fmi.myfitnesspal.food.fooddiary.PersistentFoodDiary;
+import com.fmi.myfitnesspal.food.foodpool.FoodPool;
+import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
+import com.fmi.myfitnesspal.food.foodpool.PersistentFoodPool;
+import com.fmi.myfitnesspal.food.mealpool.InMemoryMealPool;
+import com.fmi.myfitnesspal.food.mealpool.MealPool;
+import com.fmi.myfitnesspal.food.mealpool.PersistentMealPool;
+import com.fmi.myfitnesspal.user.UserName;
+import com.fmi.myfitnesspal.user.userpool.InMemoryUserPool;
+import com.fmi.myfitnesspal.user.userpool.PersistentUserPool;
+import com.fmi.myfitnesspal.user.userpool.UserPool;
+import com.fmi.myfitnesspal.water.waterdiary.InMemoryWaterDiary;
+import com.fmi.myfitnesspal.water.waterdiary.PersistentWaterDiary;
+import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
+import org.external.storage.JacksonFileStorage;
+import org.external.storage.dataholder.food.FoodDiaryJsonFormat;
+import org.external.storage.dataholder.food.FoodPoolJsonFormat;
+import org.external.storage.dataholder.food.MealPoolJsonFormat;
+import org.external.storage.dataholder.user.UserPoolJsonFormat;
+import org.external.storage.dataholder.water.WaterDiaryJsonFormat;
+import org.external.storage.strategy.FoodDiaryMappingStrategy;
+import org.external.storage.strategy.FoodPoolMappingStrategy;
+import org.external.storage.strategy.MealPoolMappingStrategy;
+import org.external.storage.strategy.UserPoolMappingStrategy;
+import org.external.storage.strategy.WaterDiaryMappingStrategy;
+
+import java.nio.file.Path;
+
+import static com.fmi.myfitnesspal.constants.GlobalConstants.BASE_DIRECTORY;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.FOOD_DIARY_FILE_NAME;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.FOOD_POOL_FILE_NAME;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.MEAL_POOL_FILE_NAME;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.USERS_DIRECTORY;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.USER_POOL_FILE_NAME;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.WATER_DIARY_FILE_NAME;
+
+public final class AppResourceFactory {
+
+    private final boolean persistent;
+
+    public AppResourceFactory(boolean persistent) {
+        this.persistent = persistent;
+    }
+
+    public UserPool createUserPool() {
+        if (persistent) {
+            return new PersistentUserPool(
+                    new InMemoryUserPool(),
+                    new JacksonFileStorage<>(UserPoolJsonFormat.class, new UserPoolMappingStrategy()),
+                    Path.of(BASE_DIRECTORY, USER_POOL_FILE_NAME)
+            );
+        }
+        return new InMemoryUserPool();
+    }
+
+    public WaterDiary createWaterDiary(UserName username) {
+        if (persistent) {
+            return new PersistentWaterDiary(
+                    new InMemoryWaterDiary(),
+                    new JacksonFileStorage<>(WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy()),
+                    Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), WATER_DIARY_FILE_NAME)
+            );
+        }
+        return new InMemoryWaterDiary();
+    }
+
+    public FoodDiary createFoodDiary(UserName username) {
+        if (persistent) {
+            return new PersistentFoodDiary(
+                    new InMemoryFoodDiary(),
+                    new JacksonFileStorage<>(FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy()),
+                    Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), FOOD_DIARY_FILE_NAME)
+            );
+        }
+        return new InMemoryFoodDiary();
+    }
+
+    public FoodPool createFoodPool(UserName username) {
+        if (persistent) {
+            return new PersistentFoodPool(
+                    new InMemoryFoodPool(),
+                    new JacksonFileStorage<>(FoodPoolJsonFormat.class, new FoodPoolMappingStrategy()),
+                    Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), FOOD_POOL_FILE_NAME)
+            );
+        }
+        return new InMemoryFoodPool();
+    }
+
+    public MealPool createMealPool(UserName username) {
+        if (persistent) {
+            return new PersistentMealPool(
+                    new InMemoryMealPool(),
+                    new JacksonFileStorage<>(MealPoolJsonFormat.class, new MealPoolMappingStrategy()),
+                    Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), MEAL_POOL_FILE_NAME)
+            );
+        }
+        return new InMemoryMealPool();
+    }
+}
