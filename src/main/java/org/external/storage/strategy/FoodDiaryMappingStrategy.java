@@ -3,7 +3,7 @@ package org.external.storage.strategy;
 import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.food.FoodEntry;
 import com.fmi.myfitnesspal.food.MealEntry;
-import org.external.storage.dataholder.FoodDiaryJsonFormat;
+import org.external.storage.dataholder.food.FoodDiaryJsonFormat;
 
 public final class FoodDiaryMappingStrategy
         implements StorageMappingStrategy<FoodDiary, FoodDiaryJsonFormat> {
