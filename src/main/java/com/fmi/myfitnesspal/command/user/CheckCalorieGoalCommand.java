@@ -43,7 +43,7 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
         LocalDate mondayDate = weekDateParser.parseMonday(arguments);
 
         User user = getValidUserOrThrow();
-        int dailyCaloriesGoal = user.getDailyCalorieGoal();
+        int dailyCaloriesGoal = user.getDailyCalorieGoal().get();
 
         Map<LocalDate, Double> weeklyCaloriesBreakdown = foodDiary.getWeeklyCaloriesBreakdownByDate(mondayDate);
 
@@ -55,7 +55,7 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
 
     private User getValidUserOrThrow() throws InvalidCommandException {
         User user = currentSessionUser.getUser();
-        if (user == null || user.getDailyCalorieGoal() == null) {
+        if (user == null || user.getDailyCalorieGoal().isEmpty()) {
             throw new InvalidCommandException("Please set a calorie goal first using 'set-calorie-goal'.");
         }
         return user;

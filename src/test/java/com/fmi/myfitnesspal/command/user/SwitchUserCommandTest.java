@@ -4,9 +4,13 @@ import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.CurrentSessionUser;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
+import com.fmi.myfitnesspal.user.height.Height;
+import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
 import com.fmi.myfitnesspal.user.observer.UserSessionListener;
 import com.fmi.myfitnesspal.user.sex.Sex;
 import com.fmi.myfitnesspal.user.userpool.UserPool;
+import com.fmi.myfitnesspal.user.weight.Weight;
+import com.fmi.myfitnesspal.user.weight.WeightMeasurementUnit;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
+import java.util.Optional;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.INVALID_USERNAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_USER_MESSAGE;
@@ -41,6 +46,9 @@ class SwitchUserCommandTest {
 
     private SwitchUserCommand switchUserCommand;
 
+    private final Height dummyHeight = new Height(175, LengthMeasurementUnit.CENTIMETER);
+    private final Weight dummyWeight = new Weight(70, WeightMeasurementUnit.KILOGRAM);
+
     @BeforeEach
     void setUp() {
         switchUserCommand
@@ -50,8 +58,9 @@ class SwitchUserCommandTest {
     @Test
     void testExecuteSuccessfullySwitchesUserAndNotifiesListeners() throws InvalidCommandException {
         UserName userName = new UserName("Ivan");
-        User mockUser = new User(userName, null, null,
-                25, Sex.MALE, null, null, 2000);
+        User mockUser = User.builder(userName, dummyHeight, dummyWeight, 25, Sex.MALE)
+                .setDailyCalorieGoal(Optional.of(2000))
+                .build();
 
         when(userPoolMock.contains(userName)).thenReturn(true);
         when(userPoolMock.getUser(userName)).thenReturn(mockUser);

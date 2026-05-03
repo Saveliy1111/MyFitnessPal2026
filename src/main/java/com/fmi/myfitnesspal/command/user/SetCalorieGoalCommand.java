@@ -9,6 +9,7 @@ import com.fmi.myfitnesspal.user.goal.GoalType;
 import com.fmi.myfitnesspal.user.userpool.UserPool;
 
 import java.util.List;
+import java.util.Optional;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 
@@ -42,9 +43,12 @@ public final class SetCalorieGoalCommand implements ExecutableCommand {
 
             int targetCalories = calorieCalculator.getTargetCaloriesBy(currentUser.getSex(), goalType);
 
-            currentUser.setDailyCalorieGoal(targetCalories);
+            User updatedUser = currentUser.toBuilder()
+                    .setDailyCalorieGoal(Optional.of(targetCalories))
+                    .build();
 
-            userPool.updateUser(currentUser);
+            userPool.updateUser(updatedUser);
+            currentSessionUser.setUser(updatedUser);
 
             return "Calorie goal successfully set to " + targetCalories + " kcal for user "
                     + currentUser.getUserName().userName() + ".";

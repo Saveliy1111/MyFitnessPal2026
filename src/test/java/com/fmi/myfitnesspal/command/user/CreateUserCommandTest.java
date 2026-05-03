@@ -46,7 +46,7 @@ class CreateUserCommandTest {
         User createdUser = userCaptor.getValue();
         assertEquals("Ivan_123", createdUser.getUserName().userName());
         assertEquals(25, createdUser.getAge());
-        assertEquals(2500, createdUser.getDailyCalorieGoal());
+        assertEquals(2500, createdUser.getDailyCalorieGoal().get());
         assertEquals("MALE", createdUser.getSex().name());
     }
 

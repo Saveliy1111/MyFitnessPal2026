@@ -14,6 +14,7 @@ import com.fmi.myfitnesspal.user.weight.Weight;
 import com.fmi.myfitnesspal.user.weight.WeightMeasurementUnit;
 
 import java.util.List;
+import java.util.Optional;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.isValidUsername;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseInt;
@@ -68,20 +69,26 @@ public final class CreateUserCommand implements ExecutableCommand {
             int heightValue = parseInt(arguments.get(1));
             int weightValue = parseInt(arguments.get(3));
             int age = parseInt(arguments.get(5));
-            int dailyCalories = parseInt(arguments.get(9));
+            int dailyCaloriesValue = parseInt(arguments.get(9));
 
-            validatePositiveValues(heightValue, weightValue, age, dailyCalories);
+            validatePositiveValues(heightValue, weightValue, age, dailyCaloriesValue);
 
             LengthMeasurementUnit heightUnit = LengthMeasurementUnit.valueOf(arguments.get(2).toUpperCase());
             WeightMeasurementUnit weightUnit = WeightMeasurementUnit.valueOf(arguments.get(4).toUpperCase());
-            Sex sex = Sex.valueOf(arguments.get(6).toUpperCase());
-            Country country = Country.valueOf(arguments.get(7).toUpperCase());
-            ActivityLevel activityLevel = ActivityLevel.valueOf(arguments.get(8).toUpperCase());
-
             Height height = new Height(heightValue, heightUnit);
             Weight weight = new Weight(weightValue, weightUnit);
 
-            return new User(userName, height, weight, age, sex, country, activityLevel, dailyCalories);
+            Sex sex = Sex.valueOf(arguments.get(6).toUpperCase());
+
+            Optional<Country> country = Optional.of(Country.valueOf(arguments.get(7).toUpperCase()));
+            Optional<ActivityLevel> activityLevel = Optional.of(ActivityLevel.valueOf(arguments.get(8).toUpperCase()));
+            Optional<Integer> dailyCalories = Optional.of(dailyCaloriesValue);
+
+            return User.builder(userName, height, weight, age, sex)
+                    .setCountry(country)
+                    .setActivityLevel(activityLevel)
+                    .setDailyCalorieGoal(dailyCalories)
+                    .build();
 
         } catch (IllegalArgumentException e) {
             throw new InvalidCommandException("Invalid argument format."

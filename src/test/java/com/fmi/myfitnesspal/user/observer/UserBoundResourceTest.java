@@ -16,12 +16,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public final class UserResourceContainerManagerTest {
+public final class UserBoundResourceTest {
 
     @Mock
     private Function<UserName, String> containerCreatorMock;
 
-    private UserResourceContainerManager<String> containerManager;
+    private UserBoundResource<String> containerManager;
 
     private UserName guestUser;
     private UserName ivanUser;
@@ -36,12 +36,12 @@ public final class UserResourceContainerManagerTest {
             return "Diary for " + usernameObj.userName();
         });
 
-        containerManager = new UserResourceContainerManager<>(guestUser, containerCreatorMock);
+        containerManager = new UserBoundResource<>(guestUser, containerCreatorMock);
     }
 
     @Test
     void testInitialUserIsSetCorrectly() {
-        assertEquals("Diary for Guest", containerManager.getActiveResourceContainer());
+        assertEquals("Diary for Guest", containerManager.getActiveResource());
         verify(containerCreatorMock, times(1)).apply(guestUser);
     }
 
@@ -49,7 +49,7 @@ public final class UserResourceContainerManagerTest {
     void testSwitchToNewUserCreatesNewResource() {
         containerManager.onUserSwitched(ivanUser);
 
-        assertEquals("Diary for Ivan", containerManager.getActiveResourceContainer());
+        assertEquals("Diary for Ivan", containerManager.getActiveResource());
         verify(containerCreatorMock, times(1)).apply(ivanUser);
     }
 
@@ -58,7 +58,7 @@ public final class UserResourceContainerManagerTest {
         containerManager.onUserSwitched(ivanUser);
         containerManager.onUserSwitched(guestUser);
 
-        assertEquals("Diary for Guest", containerManager.getActiveResourceContainer());
+        assertEquals("Diary for Guest", containerManager.getActiveResource());
         verify(containerCreatorMock, times(1)).apply(guestUser);
         verify(containerCreatorMock, times(1)).apply(ivanUser);
     }

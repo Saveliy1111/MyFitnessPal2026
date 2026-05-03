@@ -9,9 +9,9 @@ import java.nio.file.Path;
 import java.util.Collection;
 
 public final class PersistentUserPool implements UserPool {
-    private UserPool memoryUserPool;
-    private DataStorage<UserPool> createdUsersStorage;
-    private Path filePath;
+    private final UserPool memoryUserPool;
+    private final DataStorage<UserPool> createdUsersStorage;
+    private final Path filePath;
 
     public PersistentUserPool(UserPool memoryUserPool, DataStorage<UserPool> createdUsersStorage, Path filePath) {
         this.memoryUserPool = memoryUserPool;

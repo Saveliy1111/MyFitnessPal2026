@@ -7,7 +7,7 @@ import com.fmi.myfitnesspal.food.FoodId;
 import com.fmi.myfitnesspal.food.Meal;
 import com.fmi.myfitnesspal.food.MealEntry;
 import com.fmi.myfitnesspal.food.MealId;
-import com.fmi.myfitnesspal.user.observer.UserResourceContainerManager;
+import com.fmi.myfitnesspal.user.observer.UserBoundResource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,7 +28,7 @@ import static org.mockito.Mockito.when;
 class ProxyFoodDiaryTest {
 
     @Mock
-    private UserResourceContainerManager<FoodDiary> foodDiaryManagerMock;
+    private UserBoundResource<FoodDiary> foodDiaryManagerMock;
 
     @Mock
     private FoodDiary activeFoodDiaryMock;
@@ -40,7 +40,7 @@ class ProxyFoodDiaryTest {
     void setUp() {
         testDate = LocalDate.of(2024, 5, 10);
         proxyFoodDiary = new ProxyFoodDiary(foodDiaryManagerMock);
-        when(foodDiaryManagerMock.getActiveResourceContainer()).thenReturn(activeFoodDiaryMock);
+        when(foodDiaryManagerMock.getActiveResource()).thenReturn(activeFoodDiaryMock);
     }
 
     @Test

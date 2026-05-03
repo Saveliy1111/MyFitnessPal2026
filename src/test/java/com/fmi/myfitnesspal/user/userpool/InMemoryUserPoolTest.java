@@ -2,11 +2,16 @@ package com.fmi.myfitnesspal.user.userpool;
 
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
+import com.fmi.myfitnesspal.user.height.Height;
+import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
 import com.fmi.myfitnesspal.user.sex.Sex;
+import com.fmi.myfitnesspal.user.weight.Weight;
+import com.fmi.myfitnesspal.user.weight.WeightMeasurementUnit;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Collection;
+import java.util.Optional;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.ALREADY_ADDED_USER_MESSAGE;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_USER_MESSAGE;
@@ -21,12 +26,17 @@ class InMemoryUserPoolTest {
     private User testUser;
     private UserName testUserName;
 
+    private final Height dummyHeight = new Height(175, LengthMeasurementUnit.CENTIMETER);
+    private final Weight dummyWeight = new Weight(70, WeightMeasurementUnit.KILOGRAM);
+
     @BeforeEach
     void setUp() {
         userPool = new InMemoryUserPool();
         testUserName = new UserName("Ivan");
-        testUser = new User(testUserName, null, null,
-                25, Sex.MALE, null, null, 2000);
+
+        testUser = User.builder(testUserName, dummyHeight, dummyWeight, 25, Sex.MALE)
+                .setDailyCalorieGoal(Optional.of(2000))
+                .build();
     }
 
     @Test
@@ -87,13 +97,15 @@ class InMemoryUserPoolTest {
     @Test
     void testUpdateUserSuccessfullyUpdatesExistingUser() {
         userPool.addUser(testUser);
-        User updatedUser = new User(testUserName, null, null,
-                25, Sex.MALE, null, null, 2500);
+        User updatedUser = User.builder(testUserName, dummyHeight, dummyWeight, 25, Sex.MALE)
+                .setDailyCalorieGoal(Optional.of(2500))
+                .build();
 
         userPool.updateUser(updatedUser);
 
         User fetchedUser = userPool.getUser(testUserName);
-        assertEquals(2500, fetchedUser.getDailyCalorieGoal());
+
+        assertEquals(2500, fetchedUser.getDailyCalorieGoal().get());
     }
 
     @Test

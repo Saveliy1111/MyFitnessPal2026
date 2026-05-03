@@ -5,6 +5,7 @@ import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -53,7 +54,7 @@ public final class InMemoryUserPool implements UserPool {
 
     @Override
     public Collection<User> getAllUsers() {
-        return this.users.values();
+        return Collections.unmodifiableCollection(this.users.values());
     }
 
     @Override

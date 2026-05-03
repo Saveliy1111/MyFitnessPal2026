@@ -48,7 +48,7 @@ import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.food.mealpool.ProxyMealPool;
 import com.fmi.myfitnesspal.food.mealpool.MealPool;
 import com.fmi.myfitnesspal.user.UserName;
-import com.fmi.myfitnesspal.user.observer.UserResourceContainerManager;
+import com.fmi.myfitnesspal.user.observer.UserBoundResource;
 import com.fmi.myfitnesspal.user.observer.UserSessionListener;
 import com.fmi.myfitnesspal.user.userpool.UserPool;
 import com.fmi.myfitnesspal.water.waterdiary.ProxyWaterDiary;
@@ -94,14 +94,14 @@ public final class MyFitnessPalApp {
         this.userPool = factory.createUserPool();
 
         UserName initialUser = new UserName("Guest");
-        UserResourceContainerManager<WaterDiary> waterDiaryManager
-                = new UserResourceContainerManager<>(initialUser, factory::createWaterDiary);
-        UserResourceContainerManager<FoodDiary> foodDiaryManager
-                = new UserResourceContainerManager<>(initialUser, factory::createFoodDiary);
-        UserResourceContainerManager<FoodPool> foodPoolManager
-                = new UserResourceContainerManager<>(initialUser, factory::createFoodPool);
-        UserResourceContainerManager<MealPool> mealPoolManager
-                = new UserResourceContainerManager<>(initialUser, factory::createMealPool);
+        UserBoundResource<WaterDiary> waterDiaryManager
+                = new UserBoundResource<>(initialUser, factory::createWaterDiary);
+        UserBoundResource<FoodDiary> foodDiaryManager
+                = new UserBoundResource<>(initialUser, factory::createFoodDiary);
+        UserBoundResource<FoodPool> foodPoolManager
+                = new UserBoundResource<>(initialUser, factory::createFoodPool);
+        UserBoundResource<MealPool> mealPoolManager
+                = new UserBoundResource<>(initialUser, factory::createMealPool);
 
         userSessionListeners.add(waterDiaryManager);
         userSessionListeners.add(foodDiaryManager);

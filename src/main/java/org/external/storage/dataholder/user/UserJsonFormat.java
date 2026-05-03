@@ -10,6 +10,8 @@ import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
 import com.fmi.myfitnesspal.user.weight.Weight;
 import com.fmi.myfitnesspal.user.weight.WeightMeasurementUnit;
 
+import java.util.Optional;
+
 public record UserJsonFormat(
         String username,
         int heightValue,
@@ -28,16 +30,12 @@ public record UserJsonFormat(
         Height domainHeight = new Height(this.heightValue, this.heightUnit);
         Weight domainWeight = new Weight(this.weightValue, this.weightUnit);
 
-        return new User(
-                domainUserName,
-                domainHeight,
-                domainWeight,
-                this.age,
-                this.sex,
-                this.country,
-                this.activityLevel,
-                this.dailyCalorieGoal
-        );
+        User.UserBuilder builder = User.builder(domainUserName, domainHeight, domainWeight, this.age, this.sex)
+                .setCountry(Optional.ofNullable(this.country))
+                .setActivityLevel(Optional.ofNullable(this.activityLevel))
+                .setDailyCalorieGoal(Optional.ofNullable(this.dailyCalorieGoal));
+
+        return builder.build();
     }
 
     public static UserJsonFormat toJson(User user) {
@@ -49,9 +47,9 @@ public record UserJsonFormat(
                 user.getWeight().measure(),
                 user.getAge(),
                 user.getSex(),
-                user.getCountry(),
-                user.getActivityLevel(),
-                user.getDailyCalorieGoal()
+                user.getCountry().orElse(null),
+                user.getActivityLevel().orElse(null),
+                user.getDailyCalorieGoal().orElse(null)
         );
     }
 }
