@@ -1,7 +1,7 @@
 package org.external.storage.strategy;
 
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
-import org.external.storage.dataholder.WaterDiaryJsonFormat;
+import org.external.storage.dataholder.water.WaterDiaryJsonFormat;
 import com.fmi.myfitnesspal.water.WaterIntakeEntry;
 
 public final class WaterDiaryMappingStrategy implements StorageMappingStrategy<WaterDiary, WaterDiaryJsonFormat> {

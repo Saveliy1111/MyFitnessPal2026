@@ -8,6 +8,10 @@ public final class GlobalConstants {
     }
 
     public static final String NOT_VALID_ARGUMENTS_NEGATIVE_VALUE_MESSAGE = "All values should be positive!";
+    public static final String ALREADY_ADDED_USER_MESSAGE = "This user already exists!";
+    public static final String NOT_EXISTING_USER_MESSAGE = "This user does not exist!";
+    public static final String INVALID_USERNAME = "Invalid username. "
+            + "Only alphanumeric characters, dashes, and underscores are allowed (max 50 chars)!";
     public static final String NOT_EXISTING_EXERCISE_MESSAGE = "No such exercise!";
     public static final String NOT_EXISTING_FOOD_MESSAGE = "No such food in the food pool!";
     public static final String NOT_EXISTING_MEAL_MESSAGE = "No such meal in the meal pool!";
@@ -41,6 +45,7 @@ public final class GlobalConstants {
     public static final String WATER_DIARY_FILE_NAME = "water-diary.json";
     public static final String MEAL_POOL_FILE_NAME = "meal-pool.json";
     public static final String FOOD_DIARY_FILE_NAME = "food-diary.json";
+    public static final String USER_POOL_FILE_NAME = "users.json";
 
     public static final String BASE_DIRECTORY = "data";
     public static final String USERS_DIRECTORY = "users";

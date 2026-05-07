@@ -1,0 +1,30 @@
+package com.fmi.myfitnesspal.food.mealpool;
+
+import com.fmi.myfitnesspal.food.Meal;
+import com.fmi.myfitnesspal.food.MealId;
+import com.fmi.myfitnesspal.user.observer.UserBoundResource;
+
+import java.util.Collection;
+
+public final class ProxyMealPool implements MealPool {
+    private UserBoundResource<MealPool> mealPoolManager;
+
+    public ProxyMealPool(UserBoundResource<MealPool> mealPoolManager) {
+        this.mealPoolManager = mealPoolManager;
+    }
+
+    @Override
+    public void addMeal(Meal mealToAdd) {
+        mealPoolManager.getActiveResource().addMeal(mealToAdd);
+    }
+
+    @Override
+    public Meal getMeal(MealId targetId) {
+        return mealPoolManager.getActiveResource().getMeal(targetId);
+    }
+
+    @Override
+    public Collection<Meal> getAllMeals() {
+        return mealPoolManager.getActiveResource().getAllMeals();
+    }
+}

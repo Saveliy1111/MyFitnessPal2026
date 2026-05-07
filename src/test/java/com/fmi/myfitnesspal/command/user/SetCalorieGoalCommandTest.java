@@ -3,12 +3,18 @@ package com.fmi.myfitnesspal.command.user;
 import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.User;
-import com.fmi.myfitnesspal.user.UserBuilder;
-import com.fmi.myfitnesspal.user.UserHolder;
+import com.fmi.myfitnesspal.user.UserName;
+import com.fmi.myfitnesspal.user.CurrentSessionUser;
 import com.fmi.myfitnesspal.user.goal.GoalType;
+import com.fmi.myfitnesspal.user.height.Height;
+import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
 import com.fmi.myfitnesspal.user.sex.Sex;
+import com.fmi.myfitnesspal.user.userpool.UserPool;
+import com.fmi.myfitnesspal.user.weight.Weight;
+import com.fmi.myfitnesspal.user.weight.WeightMeasurementUnit;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -18,7 +24,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -28,29 +33,49 @@ import static org.mockito.Mockito.when;
 public class SetCalorieGoalCommandTest {
 
     @Mock
-    private UserHolder userHolderMock;
+    private CurrentSessionUser currentSessionUserMock;
 
     @Mock
     private CalorieIntakeCalculator calorieCalculatorMock;
 
+    @Mock
+    private UserPool userPoolMock;
+
     @InjectMocks
     private SetCalorieGoalCommand setCalorieGoalCommand;
 
+    private final Height dummyHeight = new Height(180, LengthMeasurementUnit.CENTIMETER);
+    private final Weight dummyWeight = new Weight(80, WeightMeasurementUnit.KILOGRAM);
+
     @Test
-    void testExecuteWithValidArguments() throws InvalidCommandException {
-        List<String> arguments = List.of("MALE", "LOSE_WEIGHT");
-
-        when(calorieCalculatorMock.getTargetCaloriesBy(Sex.MALE, GoalType.LOSE_WEIGHT)).thenReturn(2000);
-        when(userHolderMock.getUser()).thenReturn(null);
-
-        String result = setCalorieGoalCommand.execute(arguments);
-        User expectedUser = new UserBuilder((User) null)
-                .setSex(Sex.MALE)
-                .setDailyCalorieGoal(2000)
+    void testExecuteWithValidArgumentsShouldSetGoalAndUpdatePool() throws InvalidCommandException {
+        List<String> arguments = List.of("LOSE_WEIGHT");
+        User validUser = User.builder(new UserName("testUser"), dummyHeight, dummyWeight, 25, Sex.MALE)
                 .build();
 
-        assertEquals("Calorie goal set to 2000.", result);
-        verify(userHolderMock, times(1)).setUser(expectedUser);
+        when(currentSessionUserMock.getUser()).thenReturn(validUser);
+        when(calorieCalculatorMock.getTargetCaloriesBy(Sex.MALE, GoalType.LOSE_WEIGHT)).thenReturn(2000);
+
+        String result = setCalorieGoalCommand.execute(arguments);
+        String expectedMessage = "Calorie goal successfully set to 2000 kcal for user testUser.";
+
+        assertEquals(expectedMessage, result);
+        ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
+        verify(userPoolMock, times(1)).updateUser(userCaptor.capture());
+        User updatedUser = userCaptor.getValue();
+        assertEquals(2000, updatedUser.getDailyCalorieGoal().get());
+    }
+
+    @Test
+    void testExecuteShouldThrowExceptionWhenNoActiveUserSession() {
+        List<String> arguments = List.of("LOSE_WEIGHT");
+        when(currentSessionUserMock.getUser()).thenReturn(null);
+
+        InvalidCommandException exception = assertThrows(InvalidCommandException.class,
+                () -> setCalorieGoalCommand.execute(arguments));
+        assertEquals("No active user session. Please use 'switch-user' first.", exception.getMessage());
+        verifyNoInteractions(calorieCalculatorMock);
+        verifyNoInteractions(userPoolMock);
     }
 
     @Test
@@ -58,20 +83,24 @@ public class SetCalorieGoalCommandTest {
         List<String> invalidArguments = Collections.emptyList();
 
         assertThrows(InvalidCommandException.class, () -> setCalorieGoalCommand.execute(invalidArguments));
-
         verifyNoInteractions(calorieCalculatorMock);
-        verifyNoInteractions(userHolderMock);
+        verifyNoInteractions(currentSessionUserMock);
+        verifyNoInteractions(userPoolMock);
     }
 
     @Test
-    void testExecuteShouldThrowInvalidCommandExceptionWhenInvalidSexOrGoal() {
-        List<String> arguments = List.of("ALIEN", "LOSE_WEIGHT");
+    void testExecuteShouldThrowInvalidCommandExceptionWhenInvalidGoalType() {
+        List<String> arguments = List.of("FLY_IN_SPACE");
+        User validUser = User.builder(new UserName("testUser"), dummyHeight, dummyWeight, 25, Sex.MALE)
+                .build();
+
+        when(currentSessionUserMock.getUser()).thenReturn(validUser);
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
                 () -> setCalorieGoalCommand.execute(arguments));
-
-        assertEquals("Invalid sex or goal type provided.", exception.getMessage());
-        verify(userHolderMock, times(0)).setUser(any());
+        assertEquals("Invalid goal type provided. Use a valid GoalType.", exception.getMessage());
+        verifyNoInteractions(calorieCalculatorMock);
+        verifyNoInteractions(userPoolMock);
     }
 
     @Test
@@ -81,7 +110,7 @@ public class SetCalorieGoalCommandTest {
 
     @Test
     void testGetHelpShouldReturnCorrectHelpMessage() {
-        String expectedHelp = "Usage: set-calorie-goal <sex> <goal>";
+        String expectedHelp = "Usage: set-calorie-goal <goal>";
         assertEquals(expectedHelp, setCalorieGoalCommand.getHelp());
     }
 }

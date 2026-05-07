@@ -1,5 +1,7 @@
 package com.fmi.myfitnesspal.user.observer;
 
+import com.fmi.myfitnesspal.user.UserName;
+
 /**
  * Listener interface for receiving user session switch events.
  * Classes that need to be notified when the active user in the system changes
@@ -12,5 +14,5 @@ public interface UserSessionListener {
      *
      * @param newUserName the name of the newly switched active user
      */
-    void onUserSwitched(String newUserName);
+    void onUserSwitched(UserName newUserName);
 }

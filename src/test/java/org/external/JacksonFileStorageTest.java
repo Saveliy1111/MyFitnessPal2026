@@ -2,8 +2,8 @@ package org.external;
 
 import com.fmi.myfitnesspal.food.foodpool.FoodPool;
 import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
-import org.external.storage.dataholder.FoodJsonFormat;
-import org.external.storage.dataholder.FoodPoolJsonFormat;
+import org.external.storage.dataholder.food.FoodJsonFormat;
+import org.external.storage.dataholder.food.FoodPoolJsonFormat;
 import org.external.storage.strategy.StorageMappingStrategy;
 import org.external.storage.JacksonFileStorage;
 import org.junit.jupiter.api.BeforeEach;
