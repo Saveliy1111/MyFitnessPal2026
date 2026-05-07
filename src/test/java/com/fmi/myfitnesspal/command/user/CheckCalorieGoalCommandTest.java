@@ -8,9 +8,13 @@ import com.fmi.myfitnesspal.command.utility.caloriereport.WeeklyCalorieReportDat
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.user.User;
-import com.fmi.myfitnesspal.user.UserBuilder;
-import com.fmi.myfitnesspal.user.UserHolder;
+import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserName;
+import com.fmi.myfitnesspal.user.height.Height;
+import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
 import com.fmi.myfitnesspal.user.sex.Sex;
+import com.fmi.myfitnesspal.user.weight.Weight;
+import com.fmi.myfitnesspal.user.weight.WeightMeasurementUnit;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -22,6 +26,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -39,7 +44,7 @@ public class CheckCalorieGoalCommandTest {
     private FoodDiary foodDiaryMock;
 
     @Mock
-    private UserHolder userHolderMock;
+    private CurrentSessionUser currentSessionUserMock;
 
     @Mock
     private BarChartVisualizer chartVisualizerMock;
@@ -53,13 +58,16 @@ public class CheckCalorieGoalCommandTest {
     @InjectMocks
     private CheckCalorieGoalCommand checkCalorieGoalCommand;
 
+    private final Height dummyHeight = new Height(180, LengthMeasurementUnit.CENTIMETER);
+    private final Weight dummyWeight = new Weight(80, WeightMeasurementUnit.KILOGRAM);
+
     @Test
     void testExecuteWithValidDataShouldDrawChartAndReturnReport() throws InvalidCommandException {
-        User validUser = new UserBuilder((User) null)
-                .setSex(Sex.MALE)
-                .setDailyCalorieGoal(2000)
+        User validUser = User.builder(new UserName("testUser"), dummyHeight, dummyWeight, 25, Sex.MALE)
+                .setDailyCalorieGoal(Optional.of(2000))
                 .build();
-        when(userHolderMock.getUser()).thenReturn(validUser);
+
+        when(currentSessionUserMock.getUser()).thenReturn(validUser);
 
         LocalDate monday = LocalDate.of(2026, 3, 16);
         Map<LocalDate, Double> mockBreakdown = new LinkedHashMap<>();
@@ -92,19 +100,16 @@ public class CheckCalorieGoalCommandTest {
     void testExecuteWithNoCalorieGoalShouldThrowException() throws InvalidCommandException {
         when(weekDateParserMock.parseMonday(anyList())).thenReturn(LocalDate.of(2026, 3, 16));
 
-        User userWithoutGoal = new UserBuilder((User) null)
-                .setSex(Sex.MALE)
+        User userWithoutGoal = User.builder(new UserName("testUser"), dummyHeight, dummyWeight, 25, Sex.MALE)
                 .build();
 
-        when(userHolderMock.getUser()).thenReturn(userWithoutGoal);
+        when(currentSessionUserMock.getUser()).thenReturn(userWithoutGoal);
 
         List<String> arguments = List.of("16.03.2026");
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
                 () -> checkCalorieGoalCommand.execute(arguments));
-
         assertEquals("Please set a calorie goal first using 'set-calorie-goal'.", exception.getMessage());
-
         verifyNoInteractions(chartVisualizerMock);
         verifyNoInteractions(foodDiaryMock);
         verifyNoInteractions(reportFormatterMock);
@@ -113,14 +118,11 @@ public class CheckCalorieGoalCommandTest {
     @Test
     void testExecuteWithNullUserShouldThrowException() throws InvalidCommandException {
         when(weekDateParserMock.parseMonday(anyList())).thenReturn(LocalDate.of(2026, 3, 16));
-
-        when(userHolderMock.getUser()).thenReturn(null);
-
+        when(currentSessionUserMock.getUser()).thenReturn(null);
         List<String> arguments = List.of("16.03.2026");
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
                 () -> checkCalorieGoalCommand.execute(arguments));
-
         assertEquals("Please set a calorie goal first using 'set-calorie-goal'.", exception.getMessage());
     }
 
@@ -130,9 +132,9 @@ public class CheckCalorieGoalCommandTest {
                 .thenThrow(new InvalidCommandException("Invalid arguments"));
 
         assertThrows(InvalidCommandException.class, () -> checkCalorieGoalCommand.execute(Collections.emptyList()));
-
-        verifyNoInteractions(userHolderMock);
+        verifyNoInteractions(currentSessionUserMock);
         verifyNoInteractions(foodDiaryMock);
         verifyNoInteractions(chartVisualizerMock);
     }
 }
+
