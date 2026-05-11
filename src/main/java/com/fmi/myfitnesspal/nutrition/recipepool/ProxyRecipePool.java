@@ -1,0 +1,31 @@
+package com.fmi.myfitnesspal.nutrition.recipepool;
+
+import com.fmi.myfitnesspal.nutrition.recipe.Recipe;
+import com.fmi.myfitnesspal.nutrition.recipe.RecipeId;
+import com.fmi.myfitnesspal.user.observer.UserBoundResource;
+
+import java.util.Collection;
+
+public final class ProxyRecipePool implements RecipePool {
+
+    private UserBoundResource<RecipePool> recipePoolManager;
+
+    public ProxyRecipePool(UserBoundResource<RecipePool> recipePoolManager) {
+        this.recipePoolManager = recipePoolManager;
+    }
+
+    @Override
+    public void addRecipe(Recipe recipeToAdd) {
+        recipePoolManager.getActiveResource().addRecipe(recipeToAdd);
+    }
+
+    @Override
+    public Recipe getRecipe(RecipeId targetId) {
+        return recipePoolManager.getActiveResource().getRecipe(targetId);
+    }
+
+    @Override
+    public Collection<Recipe> getAllRecipes() {
+        return recipePoolManager.getActiveResource().getAllRecipes();
+    }
+}

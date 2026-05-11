@@ -1,0 +1,87 @@
+package com.fmi.myfitnesspal.nutrition.recipe;
+
+import com.fmi.myfitnesspal.nutrition.NutritionElement;
+import com.fmi.myfitnesspal.nutrition.food.FoodCalculator;
+import com.fmi.myfitnesspal.nutrition.food.Food;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Function;
+
+public final class Recipe implements NutritionElement {
+
+    private final RecipeId id;
+    private final List<Food> ingredients;
+    private final double totalServings;
+
+    public Recipe(RecipeId id, double totalServings) {
+        if (totalServings <= 0) {
+            throw new IllegalArgumentException("Total servings must be greater than zero.");
+        }
+        this.id = id;
+        this.totalServings = totalServings;
+        this.ingredients = new ArrayList<>();
+    }
+
+    public RecipeId getId() {
+        return this.id;
+    }
+
+    public double getTotalServings() {
+        return this.totalServings;
+    }
+
+    public void addIngredient(Food food, double numberOfServings) {
+        Food adjustedIngredient = FoodCalculator.recalculateFoodParameters(food, numberOfServings);
+        this.ingredients.add(adjustedIngredient);
+    }
+
+    public List<Food> getIngredients() {
+        return Collections.unmodifiableList(this.ingredients);
+    }
+
+    @Override
+    public String getName() {
+        return this.id.name();
+    }
+
+    @Override
+    public double getCalories() {
+        double total = 0;
+        for (Food food : this.ingredients) {
+            total += food.getCalories();
+        }
+        return total;
+    }
+
+    @Override
+    public Optional<Double> getProtein() {
+        return Optional.of(sumMacro(Food::getProtein));
+    }
+
+    @Override
+    public Optional<Double> getCarbs() {
+        return Optional.of(sumMacro(Food::getCarbs));
+    }
+
+    @Override
+    public Optional<Double> getFats() {
+        return Optional.of(sumMacro(Food::getFats));
+    }
+
+    private double sumMacro(Function<Food, Optional<Double>> macroExtractor) {
+        double total = 0.0;
+        for (Food food : this.ingredients) {
+            total += macroExtractor.apply(food).orElse(0.0);
+        }
+        return total;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Recipe: %s (Total servings: %.1f, Total calories: %.1f)",
+                getName(), totalServings, getCalories());
+    }
+}

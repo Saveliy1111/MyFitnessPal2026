@@ -1,8 +1,8 @@
 package com.fmi.myfitnesspal.chart.strategy;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.EatingTime;
-import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
+import com.fmi.myfitnesspal.nutrition.EatingTime;
+import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -86,7 +86,7 @@ public class DailyCaloriesPieChartStrategyTest {
     }
 
     @Test
-    void testGenerateTitleShouldReturnCorrectlyFormattedTitle() throws InvalidCommandException {
+    void testGenerateTitleShouldReturnCorrectlyFormattedTitle() {
         String input = "20.03.2026";
 
         String title = dailyCaloriesStrategy.generatePieChartTitle(List.of(input));

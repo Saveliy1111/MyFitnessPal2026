@@ -1,14 +1,17 @@
 package com.fmi.myfitnesspal.cli;
 
-import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
-import com.fmi.myfitnesspal.food.fooddiary.InMemoryFoodDiary;
-import com.fmi.myfitnesspal.food.fooddiary.PersistentFoodDiary;
-import com.fmi.myfitnesspal.food.foodpool.FoodPool;
-import com.fmi.myfitnesspal.food.foodpool.InMemoryFoodPool;
-import com.fmi.myfitnesspal.food.foodpool.PersistentFoodPool;
-import com.fmi.myfitnesspal.food.mealpool.InMemoryMealPool;
-import com.fmi.myfitnesspal.food.mealpool.MealPool;
-import com.fmi.myfitnesspal.food.mealpool.PersistentMealPool;
+import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
+import com.fmi.myfitnesspal.nutrition.fooddiary.InMemoryFoodDiary;
+import com.fmi.myfitnesspal.nutrition.fooddiary.PersistentFoodDiary;
+import com.fmi.myfitnesspal.nutrition.foodpool.FoodPool;
+import com.fmi.myfitnesspal.nutrition.foodpool.InMemoryFoodPool;
+import com.fmi.myfitnesspal.nutrition.foodpool.PersistentFoodPool;
+import com.fmi.myfitnesspal.nutrition.mealpool.InMemoryMealPool;
+import com.fmi.myfitnesspal.nutrition.mealpool.MealPool;
+import com.fmi.myfitnesspal.nutrition.mealpool.PersistentMealPool;
+import com.fmi.myfitnesspal.nutrition.recipepool.InMemoryRecipePool;
+import com.fmi.myfitnesspal.nutrition.recipepool.PersistentRecipePool;
+import com.fmi.myfitnesspal.nutrition.recipepool.RecipePool;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.userpool.InMemoryUserPool;
 import com.fmi.myfitnesspal.user.userpool.PersistentUserPool;
@@ -17,14 +20,16 @@ import com.fmi.myfitnesspal.water.waterdiary.InMemoryWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.PersistentWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
 import org.external.storage.JacksonFileStorage;
-import org.external.storage.dataholder.food.FoodDiaryJsonFormat;
-import org.external.storage.dataholder.food.FoodPoolJsonFormat;
-import org.external.storage.dataholder.food.MealPoolJsonFormat;
+import org.external.storage.dataholder.nutrition.FoodDiaryJsonFormat;
+import org.external.storage.dataholder.nutrition.FoodPoolJsonFormat;
+import org.external.storage.dataholder.nutrition.MealPoolJsonFormat;
+import org.external.storage.dataholder.nutrition.RecipePoolJsonFormat;
 import org.external.storage.dataholder.user.UserPoolJsonFormat;
 import org.external.storage.dataholder.water.WaterDiaryJsonFormat;
 import org.external.storage.strategy.FoodDiaryMappingStrategy;
 import org.external.storage.strategy.FoodPoolMappingStrategy;
 import org.external.storage.strategy.MealPoolMappingStrategy;
+import org.external.storage.strategy.RecipePoolMappingStrategy;
 import org.external.storage.strategy.UserPoolMappingStrategy;
 import org.external.storage.strategy.WaterDiaryMappingStrategy;
 
@@ -34,6 +39,7 @@ import static com.fmi.myfitnesspal.constants.GlobalConstants.BASE_DIRECTORY;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.FOOD_DIARY_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.FOOD_POOL_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.MEAL_POOL_FILE_NAME;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.RECIPE_POOL_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.USERS_DIRECTORY;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.USER_POOL_FILE_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.WATER_DIARY_FILE_NAME;
@@ -99,5 +105,16 @@ public final class AppResourceFactory {
             );
         }
         return new InMemoryMealPool();
+    }
+
+    public RecipePool createRecipePool(UserName username) {
+        if (persistent) {
+            return new PersistentRecipePool(
+                    new InMemoryRecipePool(),
+                    new JacksonFileStorage<>(RecipePoolJsonFormat.class, new RecipePoolMappingStrategy()),
+                    Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), RECIPE_POOL_FILE_NAME)
+            );
+        }
+        return new InMemoryRecipePool();
     }
 }

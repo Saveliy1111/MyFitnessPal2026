@@ -1,9 +1,10 @@
 package org.external.storage.strategy;
 
-import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
-import com.fmi.myfitnesspal.food.FoodEntry;
-import com.fmi.myfitnesspal.food.MealEntry;
-import org.external.storage.dataholder.food.FoodDiaryJsonFormat;
+import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
+import com.fmi.myfitnesspal.nutrition.food.FoodEntry;
+import com.fmi.myfitnesspal.nutrition.meal.MealEntry;
+import com.fmi.myfitnesspal.nutrition.recipe.RecipeEntry;
+import org.external.storage.dataholder.nutrition.FoodDiaryJsonFormat;
 
 public final class FoodDiaryMappingStrategy
         implements StorageMappingStrategy<FoodDiary, FoodDiaryJsonFormat> {
@@ -20,11 +21,16 @@ public final class FoodDiaryMappingStrategy
         }
 
         for (FoodEntry foodEntry : jsonData.toDomainFoods()) {
-            foodDiary.addFood(foodEntry.loggedDate(), foodEntry.eatingTime(), foodEntry.food(), 1.0);
+            foodDiary.addNutritionElement(foodEntry.loggedDate(), foodEntry.eatingTime(), foodEntry.food(), 1.0);
         }
 
         for (MealEntry mealEntry : jsonData.toDomainMeals()) {
-            foodDiary.addMeal(mealEntry.loggedDate(), mealEntry.eatingTime(), mealEntry.meal());
+            foodDiary.addNutritionElement(mealEntry.loggedDate(), mealEntry.eatingTime(), mealEntry.meal());
+        }
+
+        for (RecipeEntry recipeEntry : jsonData.toDomainRecipes()) {
+            foodDiary.addNutritionElement(recipeEntry.loggedDate(), recipeEntry.eatingTime(),
+                    recipeEntry.recipe(), 1.0);
         }
     }
 }
