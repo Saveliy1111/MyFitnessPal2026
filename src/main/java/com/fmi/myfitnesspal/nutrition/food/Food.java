@@ -3,6 +3,8 @@ package com.fmi.myfitnesspal.nutrition.food;
 import com.fmi.myfitnesspal.nutrition.NutritionElement;
 import java.util.Optional;
 
+import static com.fmi.myfitnesspal.utility.validator.Validator.requireNonNegative;
+
 public final class Food implements NutritionElement {
 
     private final FoodId id;
@@ -44,6 +46,25 @@ public final class Food implements NutritionElement {
 
     public double getServingSize() {
         return this.servingSize;
+    }
+
+    @Override
+    public Food recalculateParametersFor(double servingSize) {
+        requireNonNegative(servingSize, "serving size cannot be negative");
+
+        double newCalories = this.calories * servingSize;
+        Optional<Double> newFats = this.fats.map(fats -> fats * servingSize);
+        Optional<Double> newProtein = this.protein.map(protein -> protein * servingSize);
+        Optional<Double> newCarbs = this.carbs.map(carbs -> carbs * servingSize);
+        double newServingsSize = this.servingSize * servingSize;
+
+        Food recalculatedFood = Food.builder(this.id, newServingsSize, newCalories)
+                .setFats(newFats)
+                .setProtein(newProtein)
+                .setCarbs(newCarbs)
+                .build();
+
+        return recalculatedFood;
     }
 
     public static FoodBuilder builder(FoodId id, double servingSize, double calories) {

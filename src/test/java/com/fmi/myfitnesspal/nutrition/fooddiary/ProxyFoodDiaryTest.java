@@ -70,9 +70,10 @@ class ProxyFoodDiaryTest {
     void addMealDelegatesToActiveContainer() {
         Meal mealMock = mock(Meal.class);
 
-        proxyFoodDiary.addNutritionElement(testDate, EatingTime.DINNER, mealMock);
+        proxyFoodDiary.addNutritionElement(testDate, EatingTime.DINNER, mealMock, 1.0);
 
-        verify(activeFoodDiaryMock, times(1)).addNutritionElement(testDate, EatingTime.DINNER, mealMock);
+        verify(activeFoodDiaryMock, times(1))
+                .addNutritionElement(testDate, EatingTime.DINNER, mealMock, 1.0);
     }
 
     @Test

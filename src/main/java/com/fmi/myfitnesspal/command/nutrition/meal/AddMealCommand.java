@@ -38,7 +38,7 @@ public final class AddMealCommand implements ExecutableCommand {
         MealId mealId = new MealId(arguments.get(2), arguments.get(3));
         Meal targetMeal = this.availableMeals.getMeal(mealId);
 
-        this.diary.addNutritionElement(date, eatingTime, targetMeal);
+        this.diary.addNutritionElement(date, eatingTime, targetMeal, 1);
 
         return GlobalConstants.SUCCESSFULLY_ADDED_MEAL_MESSAGE;
     }

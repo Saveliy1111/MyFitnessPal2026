@@ -88,10 +88,10 @@ class PersistentFoodDiaryTest {
     void addMealShouldTriggerSave() throws IOException {
         Meal mealMock = mock(Meal.class);
 
-        persistentFoodDiary.addNutritionElement(testDate, EatingTime.DINNER, mealMock);
+        persistentFoodDiary.addNutritionElement(testDate, EatingTime.DINNER, mealMock, 1.0);
 
         verify(memoryFoodDiaryMock, times(1))
-                .addNutritionElement(testDate, EatingTime.DINNER, mealMock);
+                .addNutritionElement(testDate, EatingTime.DINNER, mealMock, 1.0);
         verify(consumedFoodStorageMock, times(1))
                 .save(memoryFoodDiaryMock, testFilePath);
     }

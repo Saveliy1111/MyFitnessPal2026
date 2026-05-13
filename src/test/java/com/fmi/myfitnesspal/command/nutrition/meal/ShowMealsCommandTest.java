@@ -42,7 +42,7 @@ public final class ShowMealsCommandTest {
         meal.addFood(firstFood, 2.0);
         meal.addFood(secondFood, 2.0);
 
-        diary.addNutritionElement(date, EatingTime.BREAKFAST, meal);
+        diary.addNutritionElement(date, EatingTime.BREAKFAST, meal, 1.0);
 
         List<String> arguments = new ArrayList<>();
         arguments.add("12.03.2024");

@@ -75,7 +75,7 @@ public final class FoodDiaryTest {
 
     @Test
     public void testAddMeal() {
-        foodDiary.addNutritionElement(today, EatingTime.LUNCH, firstMeal);
+        foodDiary.addNutritionElement(today, EatingTime.LUNCH, firstMeal, 1.0);
 
         List<Meal> meals = foodDiary.getMealsByDateAndEatingTime(today, EatingTime.LUNCH);
 
@@ -111,7 +111,7 @@ public final class FoodDiaryTest {
 
     @Test
     public void testRemoveMeal() {
-        foodDiary.addNutritionElement(today, EatingTime.BREAKFAST, firstMeal);
+        foodDiary.addNutritionElement(today, EatingTime.BREAKFAST, firstMeal, 1.0);
         foodDiary.removeNutritionElement(today, EatingTime.BREAKFAST, firstMeal.getId());
 
         List<Meal> meals = foodDiary.getMealsByDateAndEatingTime(today, EatingTime.BREAKFAST);
@@ -154,7 +154,7 @@ public final class FoodDiaryTest {
     @Test
     public void getDailyProteinByDateTest() {
         foodDiary.addNutritionElement(today, EatingTime.LUNCH, firstFood, 1.0);
-        foodDiary.addNutritionElement(today, EatingTime.DINNER, secondMeal);
+        foodDiary.addNutritionElement(today, EatingTime.DINNER, secondMeal, 1.0);
 
         double resultProtein = foodDiary.getDailyProteinByDate(today);
         double expectedProtein = firstFood.getProtein().orElse(0.0) + secondMeal.getProtein().orElse(0.0);
@@ -170,7 +170,7 @@ public final class FoodDiaryTest {
     @Test
     public void getDailyCarbsByDateTest() {
         foodDiary.addNutritionElement(today, EatingTime.LUNCH, firstFood, 1.0);
-        foodDiary.addNutritionElement(today, EatingTime.DINNER, secondMeal);
+        foodDiary.addNutritionElement(today, EatingTime.DINNER, secondMeal, 1.0);
 
         double resultCarbs = foodDiary.getDailyCarbsByDate(today);
         double expectedCarbs = firstFood.getCarbs().orElse(0.0) + secondMeal.getCarbs().orElse(0.0);
@@ -186,7 +186,7 @@ public final class FoodDiaryTest {
     @Test
     public void getDailyFatsByDateTest() {
         foodDiary.addNutritionElement(today, EatingTime.LUNCH, firstFood, 1.0);
-        foodDiary.addNutritionElement(today, EatingTime.DINNER, secondMeal);
+        foodDiary.addNutritionElement(today, EatingTime.DINNER, secondMeal, 1.0);
 
         double resultFats = foodDiary.getDailyFatsByDate(today);
         double expectedFats = firstFood.getFats().orElse(0.0) + secondMeal.getFats().orElse(0.0);
@@ -207,7 +207,7 @@ public final class FoodDiaryTest {
 
         foodDiary.addNutritionElement(monday, EatingTime.BREAKFAST, firstFood, 1.0);
         foodDiary.addNutritionElement(wednesday, EatingTime.LUNCH, secondFood, 1.0);
-        foodDiary.addNutritionElement(sunday, EatingTime.DINNER, firstMeal);
+        foodDiary.addNutritionElement(sunday, EatingTime.DINNER, firstMeal, 1.0);
 
         Map<LocalDate, Double> weeklyCalorieBreakdown = foodDiary.getWeeklyCaloriesBreakdownByDate(monday);
 
@@ -236,7 +236,7 @@ public final class FoodDiaryTest {
     public void getDailyCaloriesByDateAndEatingTimeValidEatingTime(EatingTime eatingTime) {
         LocalDate testDate = LocalDate.of(2026, 5, 25);
         foodDiary.addNutritionElement(testDate, eatingTime, firstFood, 1.0);
-        foodDiary.addNutritionElement(testDate, eatingTime, firstMeal);
+        foodDiary.addNutritionElement(testDate, eatingTime, firstMeal, 1.0);
 
         double resultCalories = foodDiary.getDailyCaloriesByDateAndEatingTime(testDate, eatingTime);
 
@@ -287,8 +287,8 @@ public final class FoodDiaryTest {
         LocalDate testDate1 = LocalDate.of(2026, 5, 25);
         LocalDate testDate2 = LocalDate.of(2026, 5, 24);
 
-        foodDiary.addNutritionElement(testDate1, EatingTime.DINNER, firstMeal);
-        foodDiary.addNutritionElement(testDate2, EatingTime.SNACKS, secondMeal);
+        foodDiary.addNutritionElement(testDate1, EatingTime.DINNER, firstMeal, 1.0);
+        foodDiary.addNutritionElement(testDate2, EatingTime.SNACKS, secondMeal, 1.0);
 
         List<MealEntry> allMeals = foodDiary.getAllConsumedMeals();
 

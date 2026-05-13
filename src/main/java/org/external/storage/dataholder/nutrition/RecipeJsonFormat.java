@@ -33,7 +33,7 @@ public record RecipeJsonFormat(
         }
 
         return new RecipeJsonFormat(
-                recipe.getName(),
+                recipe.getId().name(),
                 recipe.getTotalServings(),
                 jsonIngredients
         );

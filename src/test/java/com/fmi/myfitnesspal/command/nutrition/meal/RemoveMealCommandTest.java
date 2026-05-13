@@ -29,7 +29,7 @@ public final class RemoveMealCommandTest {
         date = LocalDate.parse("12.03.2024", CommandUtilities.DATE_FORMATTER);
 
         Meal meal = new Meal(new MealId("Healthy Meal", "Veggie"));
-        foodDiary.addNutritionElement(date, EatingTime.BREAKFAST, meal);
+        foodDiary.addNutritionElement(date, EatingTime.BREAKFAST, meal, 1.0);
     }
 
     @Test

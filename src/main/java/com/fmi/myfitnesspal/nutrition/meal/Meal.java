@@ -2,7 +2,6 @@ package com.fmi.myfitnesspal.nutrition.meal;
 
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.nutrition.NutritionElement;
-import com.fmi.myfitnesspal.nutrition.food.FoodCalculator;
 import com.fmi.myfitnesspal.nutrition.food.Food;
 import com.fmi.myfitnesspal.nutrition.food.FoodId;
 
@@ -11,6 +10,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
+
+import static com.fmi.myfitnesspal.utility.validator.Validator.requireNonNegative;
 
 public final class Meal implements NutritionElement {
 
@@ -31,7 +32,7 @@ public final class Meal implements NutritionElement {
     }
 
     public void addFood(Food food, double numberOfServings) {
-        Food modifiedFood = FoodCalculator.recalculateFoodParameters(food, numberOfServings);
+        Food modifiedFood = food.recalculateParametersFor(numberOfServings);
         this.foods.add(modifiedFood);
     }
 
@@ -80,8 +81,16 @@ public final class Meal implements NutritionElement {
         return totalMacro;
     }
 
-    private boolean isMissing(FoodId targetId) {
-        return this.foods.stream().noneMatch(food -> food.getId().equals(targetId));
+    @Override
+    public Meal recalculateParametersFor(double servingSize) {
+        requireNonNegative(servingSize, "serving size cannot be negative");
+
+        Meal recalculatedMeal = new Meal(this.id);
+        for (Food food : this.foods) {
+            recalculatedMeal.addFood(food, servingSize);
+        }
+
+        return recalculatedMeal;
     }
 
     @Override
@@ -96,5 +105,9 @@ public final class Meal implements NutritionElement {
         }
 
         return sb.toString();
+    }
+
+    private boolean isMissing(FoodId targetId) {
+        return this.foods.stream().noneMatch(food -> food.getId().equals(targetId));
     }
 }

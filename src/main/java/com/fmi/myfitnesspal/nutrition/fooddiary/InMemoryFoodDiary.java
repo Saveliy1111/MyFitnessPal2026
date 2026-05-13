@@ -43,14 +43,6 @@ public final class InMemoryFoodDiary implements FoodDiary {
     }
 
     @Override
-    public void addNutritionElement(LocalDate date, EatingTime eatingTime, NutritionElement element) {
-        if (isEntryAbsent(date)) {
-            this.diary.put(date, new DailyFoodDiary());
-        }
-        this.diary.get(date).addNutritionElement(eatingTime, element);
-    }
-
-    @Override
     public void removeNutritionElement(LocalDate date, EatingTime eatingTime, FoodId foodId) {
         validateDate(date);
         this.diary.get(date).removeNutritionElement(eatingTime, foodId);

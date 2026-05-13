@@ -23,7 +23,6 @@ import java.util.Map;
 public interface FoodDiary {
 
     void addNutritionElement(LocalDate date, EatingTime eatingTime, NutritionElement element, double servings);
-    void addNutritionElement(LocalDate date, EatingTime eatingTime, NutritionElement element);
 
     void removeNutritionElement(LocalDate date, EatingTime eatingTime, FoodId foodId);
     void removeNutritionElement(LocalDate date, EatingTime eatingTime, MealId mealId);

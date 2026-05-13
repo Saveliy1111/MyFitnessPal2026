@@ -18,4 +18,6 @@ public interface NutritionElement {
     Optional<Double> getCarbs();
 
     Optional<Double> getFats();
+
+    NutritionElement recalculateParametersFor(double servingSize);
 }

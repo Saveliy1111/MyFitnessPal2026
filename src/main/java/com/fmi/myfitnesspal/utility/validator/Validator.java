@@ -8,4 +8,10 @@ public final class Validator {
             throw new IllegalArgumentException(errorMessage);
         }
     }
+
+    public static void requireNonNegative(double argument, String errorMessage) {
+        if (argument < 0) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
 }

@@ -4,13 +4,11 @@ import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.nutrition.EatingTime;
 import com.fmi.myfitnesspal.nutrition.NutritionElement;
 import com.fmi.myfitnesspal.nutrition.food.Food;
-import com.fmi.myfitnesspal.nutrition.food.FoodCalculator;
 import com.fmi.myfitnesspal.nutrition.food.FoodId;
 import com.fmi.myfitnesspal.nutrition.meal.Meal;
 import com.fmi.myfitnesspal.nutrition.meal.MealId;
 import com.fmi.myfitnesspal.nutrition.recipe.Recipe;
 import com.fmi.myfitnesspal.nutrition.recipe.RecipeId;
-import com.fmi.myfitnesspal.nutrition.recipe.RecipePortionCalculator;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -24,44 +22,34 @@ import static com.fmi.myfitnesspal.utility.validator.Validator.requireNotNull;
 
 public final class DailyFoodDiary {
 
-    private final Map<EatingTime, List<NutritionElement>> consumedElements;
+    private final Map<EatingTime, List<NutritionElement>> consumedNutrionElements;
 
     public DailyFoodDiary() {
-        this.consumedElements = new HashMap<>();
+        this.consumedNutrionElements = new HashMap<>();
 
         for (EatingTime eatingTime : EatingTime.values()) {
-            this.consumedElements.put(eatingTime, new ArrayList<>());
+            this.consumedNutrionElements.put(eatingTime, new ArrayList<>());
         }
     }
 
-    public void addNutritionElement(EatingTime eatingTime, NutritionElement element, double servings) {
+    public void addNutritionElement(EatingTime eatingTime, NutritionElement element, double servingSize) {
         requireNotNull(eatingTime, "Eating time cannot be null");
         requireNotNull(element, "Element cannot be null");
 
-        NutritionElement portionedElement;
-        if (element instanceof Food) {
-            portionedElement = FoodCalculator.recalculateFoodParameters((Food) element, servings);
-        } else if (element instanceof Recipe) {
-            portionedElement = RecipePortionCalculator.calculatePortion((Recipe) element, servings);
-        } else {
-            portionedElement = element;
-        }
+        NutritionElement recalculatedElement;
+        recalculatedElement = element.recalculateParametersFor(servingSize);
 
-        this.consumedElements.get(eatingTime).add(portionedElement);
-    }
-
-    public void addNutritionElement(EatingTime eatingTime, NutritionElement element) {
-        requireNotNull(eatingTime, "Eating time cannot be null");
-        requireNotNull(element, "Element cannot be null");
-        this.consumedElements.get(eatingTime).add(element);
+        this.consumedNutrionElements.get(eatingTime).add(recalculatedElement);
     }
 
     public void removeNutritionElement(EatingTime eatingTime, FoodId id) {
+        requireNotNull(eatingTime, "Eating time cannot be null");
+        requireNotNull(id, "Id cannot be null");
         if (foodIsMissing(eatingTime, id)) {
             throw new IllegalArgumentException(GlobalConstants.FOOD_NOT_CONSUMED_MESSAGE);
         }
 
-        this.consumedElements.get(eatingTime).removeIf(element ->
+        this.consumedNutrionElements.get(eatingTime).removeIf(element ->
                 element instanceof Food && ((Food) element).getId().equals(id));
     }
 
@@ -73,7 +61,7 @@ public final class DailyFoodDiary {
             throw new IllegalArgumentException(GlobalConstants.MEAL_NOT_CONSUMED_MESSAGE);
         }
 
-        this.consumedElements.get(eatingTime).removeIf(element ->
+        this.consumedNutrionElements.get(eatingTime).removeIf(element ->
                 element instanceof Meal && ((Meal) element).getId().equals(id));
     }
 
@@ -85,7 +73,7 @@ public final class DailyFoodDiary {
             throw new IllegalArgumentException(GlobalConstants.RECIPE_SERVING_NOT_CONSUMED_MESSAGE);
         }
 
-        this.consumedElements.get(eatingTime).removeIf(element ->
+        this.consumedNutrionElements.get(eatingTime).removeIf(element ->
                 element instanceof Recipe && ((Recipe) element).getId().equals(id));
     }
 
@@ -93,7 +81,7 @@ public final class DailyFoodDiary {
         requireNotNull(eatingTime, "Eating time cannot be null");
 
         List<Food> foods = new ArrayList<>();
-        for (NutritionElement element : this.consumedElements.get(eatingTime)) {
+        for (NutritionElement element : this.consumedNutrionElements.get(eatingTime)) {
             if (element instanceof Food) {
                 foods.add((Food) element);
             }
@@ -105,7 +93,7 @@ public final class DailyFoodDiary {
         requireNotNull(eatingTime, "Eating time cannot be null");
 
         List<Meal> meals = new ArrayList<>();
-        for (NutritionElement element : this.consumedElements.get(eatingTime)) {
+        for (NutritionElement element : this.consumedNutrionElements.get(eatingTime)) {
             if (element instanceof Meal) {
                 meals.add((Meal) element);
             }
@@ -117,7 +105,7 @@ public final class DailyFoodDiary {
         requireNotNull(eatingTime, "Eating time cannot be null");
 
         List<Recipe> recipes = new ArrayList<>();
-        for (NutritionElement element : this.consumedElements.get(eatingTime)) {
+        for (NutritionElement element : this.consumedNutrionElements.get(eatingTime)) {
             if (element instanceof Recipe) {
                 recipes.add((Recipe) element);
             }
@@ -137,7 +125,7 @@ public final class DailyFoodDiary {
         requireNotNull(eatingTime, "Eating time cannot be null");
 
         double dailyCalories = 0;
-        for (NutritionElement element : this.consumedElements.get(eatingTime)) {
+        for (NutritionElement element : this.consumedNutrionElements.get(eatingTime)) {
             dailyCalories += element.getCalories();
         }
         return dailyCalories;
@@ -158,7 +146,7 @@ public final class DailyFoodDiary {
     private double getDailyMacroNutrient(Function<NutritionElement, Optional<Double>> macroExtractor) {
         double dailyMacroNutrient = 0;
         for (EatingTime eatingTime : EatingTime.values()) {
-            for (NutritionElement element : this.consumedElements.get(eatingTime)) {
+            for (NutritionElement element : this.consumedNutrionElements.get(eatingTime)) {
                 dailyMacroNutrient += macroExtractor.apply(element).orElse(0.0);
             }
         }
@@ -166,17 +154,17 @@ public final class DailyFoodDiary {
     }
 
     private boolean foodIsMissing(EatingTime eatingTime, FoodId id) {
-        return this.consumedElements.get(eatingTime).stream()
+        return this.consumedNutrionElements.get(eatingTime).stream()
                 .noneMatch(element -> element instanceof Food && ((Food) element).getId().equals(id));
     }
 
     private boolean mealIsMissing(EatingTime eatingTime, MealId id) {
-        return this.consumedElements.get(eatingTime).stream()
+        return this.consumedNutrionElements.get(eatingTime).stream()
                 .noneMatch(element -> element instanceof Meal && ((Meal) element).getId().equals(id));
     }
 
     private boolean recipeIsMissing(EatingTime eatingTime, RecipeId id) {
-        return this.consumedElements.get(eatingTime).stream()
+        return this.consumedNutrionElements.get(eatingTime).stream()
                 .noneMatch(element -> element instanceof Recipe && ((Recipe) element).getId().equals(id));
     }
 

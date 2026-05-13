@@ -40,12 +40,6 @@ public final class PersistentFoodDiary implements FoodDiary {
     }
 
     @Override
-    public void addNutritionElement(LocalDate date, EatingTime time, NutritionElement element) {
-        memoryFoodDiary.addNutritionElement(date, time, element);
-        saveToFile();
-    }
-
-    @Override
     public void removeNutritionElement(LocalDate date, EatingTime time, FoodId foodId) {
         memoryFoodDiary.removeNutritionElement(date, time, foodId);
         saveToFile();

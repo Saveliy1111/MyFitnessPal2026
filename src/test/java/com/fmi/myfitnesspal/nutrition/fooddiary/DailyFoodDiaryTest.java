@@ -93,7 +93,7 @@ public final class DailyFoodDiaryTest {
 
     @Test
     public void testAddMeal() {
-        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstMeal);
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstMeal, 1.0);
 
         List<Meal> meals = dailyFoodDiary.getMealsByEatingTime(EatingTime.BREAKFAST);
 
@@ -132,7 +132,7 @@ public final class DailyFoodDiaryTest {
 
     @Test
     public void testRemoveMeal() {
-        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstMeal);
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstMeal, 1.0);
         dailyFoodDiary.removeNutritionElement(EatingTime.BREAKFAST, firstMeal.getId());
 
         List<Meal> meals = dailyFoodDiary.getMealsByEatingTime(EatingTime.BREAKFAST);
@@ -142,7 +142,7 @@ public final class DailyFoodDiaryTest {
 
     @Test
     public void testRemoveMealThrowsExceptionWhenMealIsMissing() {
-        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstMeal);
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstMeal, 1.0);
 
         assertThrows(IllegalArgumentException.class,
                 () -> dailyFoodDiary.removeNutritionElement(EatingTime.BREAKFAST, secondMeal.getId()),
@@ -162,7 +162,7 @@ public final class DailyFoodDiaryTest {
     @Test
     public void testGetDailyCaloriesAndMacronutrients() {
         dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstFood, 1.0);
-        dailyFoodDiary.addNutritionElement(EatingTime.LUNCH, firstMeal);
+        dailyFoodDiary.addNutritionElement(EatingTime.LUNCH, firstMeal, 1.0);
 
         double calories = dailyFoodDiary.getDailyCalories();
         double protein =  dailyFoodDiary.getDailyProtein();
@@ -184,7 +184,7 @@ public final class DailyFoodDiaryTest {
     @EnumSource(EatingTime.class)
     public void testDailyCaloriesByEatingTimeValidEatingTime(EatingTime eatingTime) {
         dailyFoodDiary.addNutritionElement(eatingTime, firstFood, 1.0);
-        dailyFoodDiary.addNutritionElement(eatingTime, firstMeal);
+        dailyFoodDiary.addNutritionElement(eatingTime, firstMeal, 1.0);
 
         double resultCalories = dailyFoodDiary.getDailyCaloriesByEatingTime(eatingTime);
 

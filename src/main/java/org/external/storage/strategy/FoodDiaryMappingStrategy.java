@@ -25,7 +25,7 @@ public final class FoodDiaryMappingStrategy
         }
 
         for (MealEntry mealEntry : jsonData.toDomainMeals()) {
-            foodDiary.addNutritionElement(mealEntry.loggedDate(), mealEntry.eatingTime(), mealEntry.meal());
+            foodDiary.addNutritionElement(mealEntry.loggedDate(), mealEntry.eatingTime(), mealEntry.meal(), 1.0);
         }
 
         for (RecipeEntry recipeEntry : jsonData.toDomainRecipes()) {

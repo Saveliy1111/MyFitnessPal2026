@@ -1,7 +1,6 @@
 package com.fmi.myfitnesspal.nutrition.recipe;
 
 import com.fmi.myfitnesspal.nutrition.NutritionElement;
-import com.fmi.myfitnesspal.nutrition.food.FoodCalculator;
 import com.fmi.myfitnesspal.nutrition.food.Food;
 
 import java.util.ArrayList;
@@ -10,6 +9,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
+import static com.fmi.myfitnesspal.utility.validator.Validator.requireNonNegative;
+
 public final class Recipe implements NutritionElement {
 
     private final RecipeId id;
@@ -17,9 +18,7 @@ public final class Recipe implements NutritionElement {
     private final double totalServings;
 
     public Recipe(RecipeId id, double totalServings) {
-        if (totalServings <= 0) {
-            throw new IllegalArgumentException("Total servings must be greater than zero.");
-        }
+        requireNonNegative(totalServings, "Total Servings cannot be negative");
         this.id = id;
         this.totalServings = totalServings;
         this.ingredients = new ArrayList<>();
@@ -29,22 +28,22 @@ public final class Recipe implements NutritionElement {
         return this.id;
     }
 
+    @Override
+    public String getName() {
+        return this.id.name();
+    }
+
     public double getTotalServings() {
         return this.totalServings;
     }
 
     public void addIngredient(Food food, double numberOfServings) {
-        Food adjustedIngredient = FoodCalculator.recalculateFoodParameters(food, numberOfServings);
+        Food adjustedIngredient = food.recalculateParametersFor(numberOfServings);
         this.ingredients.add(adjustedIngredient);
     }
 
     public List<Food> getIngredients() {
         return Collections.unmodifiableList(this.ingredients);
-    }
-
-    @Override
-    public String getName() {
-        return this.id.name();
     }
 
     @Override
@@ -77,6 +76,19 @@ public final class Recipe implements NutritionElement {
             total += macroExtractor.apply(food).orElse(0.0);
         }
         return total;
+    }
+
+    @Override
+    public Recipe recalculateParametersFor(double servingSize) {
+        requireNonNegative(servingSize, "serving size cannot be negative");
+
+        double ratio = servingSize / this.totalServings;
+        Recipe recalculatedRecipe = new Recipe(this.id, servingSize);
+        for (Food ingredient : this.ingredients) {
+            recalculatedRecipe.addIngredient(ingredient, ratio);
+        }
+
+        return recalculatedRecipe;
     }
 
     @Override
