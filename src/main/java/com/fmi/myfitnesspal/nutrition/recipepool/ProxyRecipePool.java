@@ -8,7 +8,7 @@ import java.util.Collection;
 
 public final class ProxyRecipePool implements RecipePool {
 
-    private UserBoundResource<RecipePool> recipePoolManager;
+    private final UserBoundResource<RecipePool> recipePoolManager;
 
     public ProxyRecipePool(UserBoundResource<RecipePool> recipePoolManager) {
         this.recipePoolManager = recipePoolManager;

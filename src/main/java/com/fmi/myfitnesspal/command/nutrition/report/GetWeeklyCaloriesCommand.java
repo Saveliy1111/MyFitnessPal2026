@@ -11,7 +11,7 @@ import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE;
 
 public final class GetWeeklyCaloriesCommand implements ExecutableCommand {
-    private static final String COMMAND_NAME = "get-weekly-calories-consumed";
+    private static final String COMMAND_NAME = "get-weekly-calories-consumed    ";
     private final FoodDiary foodDiary;
     private final WeekDateParser weekDateParser;
 

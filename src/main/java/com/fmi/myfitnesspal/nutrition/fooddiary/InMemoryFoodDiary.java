@@ -36,7 +36,7 @@ public final class InMemoryFoodDiary implements FoodDiary {
 
     @Override
     public void addNutritionElement(LocalDate date, EatingTime eatingTime, NutritionElement element, double servings) {
-        if (isDailyDiaryEmpty(date)) {
+        if (isEntryAbsent(date)) {
             this.diary.put(date, new DailyFoodDiary());
         }
         this.diary.get(date).addNutritionElement(eatingTime, element, servings);
@@ -44,7 +44,7 @@ public final class InMemoryFoodDiary implements FoodDiary {
 
     @Override
     public void addNutritionElement(LocalDate date, EatingTime eatingTime, NutritionElement element) {
-        if (isDailyDiaryEmpty(date)) {
+        if (isEntryAbsent(date)) {
             this.diary.put(date, new DailyFoodDiary());
         }
         this.diary.get(date).addNutritionElement(eatingTime, element);
@@ -188,12 +188,12 @@ public final class InMemoryFoodDiary implements FoodDiary {
         return allRecipeEntries;
     }
 
-    private boolean isDailyDiaryEmpty(LocalDate date) {
+    private boolean isEntryAbsent(LocalDate date) {
         return !this.diary.containsKey(date);
     }
 
     private void validateDate(LocalDate date) {
-        if (isDailyDiaryEmpty(date)) {
+        if (isEntryAbsent(date)) {
             throw new IllegalArgumentException(GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE);
         }
     }

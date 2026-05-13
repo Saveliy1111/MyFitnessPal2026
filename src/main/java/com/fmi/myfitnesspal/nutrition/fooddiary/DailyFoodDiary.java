@@ -20,6 +20,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 
+import static com.fmi.myfitnesspal.utility.validator.Validator.requireNotNull;
+
 public final class DailyFoodDiary {
 
     private final Map<EatingTime, List<NutritionElement>> consumedElements;
@@ -33,9 +35,8 @@ public final class DailyFoodDiary {
     }
 
     public void addNutritionElement(EatingTime eatingTime, NutritionElement element, double servings) {
-        if (eatingTime == null || element == null) {
-            throw new IllegalArgumentException("Eating time and element cannot be null");
-        }
+        requireNotNull(eatingTime, "Eating time cannot be null");
+        requireNotNull(element, "Element cannot be null");
 
         NutritionElement portionedElement;
         if (element instanceof Food) {
@@ -50,9 +51,8 @@ public final class DailyFoodDiary {
     }
 
     public void addNutritionElement(EatingTime eatingTime, NutritionElement element) {
-        if (eatingTime == null || element == null) {
-            throw new IllegalArgumentException("Eating time and element cannot be null");
-        }
+        requireNotNull(eatingTime, "Eating time cannot be null");
+        requireNotNull(element, "Element cannot be null");
         this.consumedElements.get(eatingTime).add(element);
     }
 
@@ -66,6 +66,9 @@ public final class DailyFoodDiary {
     }
 
     public void removeNutritionElement(EatingTime eatingTime, MealId id) {
+        requireNotNull(eatingTime, "Eating time cannot be null");
+        requireNotNull(id, "Id cannot be null");
+
         if (mealIsMissing(eatingTime, id)) {
             throw new IllegalArgumentException(GlobalConstants.MEAL_NOT_CONSUMED_MESSAGE);
         }
@@ -75,6 +78,9 @@ public final class DailyFoodDiary {
     }
 
     public void removeNutritionElement(EatingTime eatingTime, RecipeId id) {
+        requireNotNull(eatingTime, "Eating time cannot be null");
+        requireNotNull(id, "Id cannot be null");
+
         if (recipeIsMissing(eatingTime, id)) {
             throw new IllegalArgumentException(GlobalConstants.RECIPE_SERVING_NOT_CONSUMED_MESSAGE);
         }
@@ -84,6 +90,8 @@ public final class DailyFoodDiary {
     }
 
     public List<Food> getFoodsByEatingTime(EatingTime eatingTime) {
+        requireNotNull(eatingTime, "Eating time cannot be null");
+
         List<Food> foods = new ArrayList<>();
         for (NutritionElement element : this.consumedElements.get(eatingTime)) {
             if (element instanceof Food) {
@@ -94,6 +102,8 @@ public final class DailyFoodDiary {
     }
 
     public List<Meal> getMealsByEatingTime(EatingTime eatingTime) {
+        requireNotNull(eatingTime, "Eating time cannot be null");
+
         List<Meal> meals = new ArrayList<>();
         for (NutritionElement element : this.consumedElements.get(eatingTime)) {
             if (element instanceof Meal) {
@@ -104,6 +114,8 @@ public final class DailyFoodDiary {
     }
 
     public List<Recipe> getRecipesByEatingTime(EatingTime eatingTime) {
+        requireNotNull(eatingTime, "Eating time cannot be null");
+
         List<Recipe> recipes = new ArrayList<>();
         for (NutritionElement element : this.consumedElements.get(eatingTime)) {
             if (element instanceof Recipe) {
@@ -122,9 +134,7 @@ public final class DailyFoodDiary {
     }
 
     public double getDailyCaloriesByEatingTime(EatingTime eatingTime) {
-        if (eatingTime == null) {
-            throw new IllegalArgumentException("Eating time cannot be null");
-        }
+        requireNotNull(eatingTime, "Eating time cannot be null");
 
         double dailyCalories = 0;
         for (NutritionElement element : this.consumedElements.get(eatingTime)) {
@@ -169,4 +179,5 @@ public final class DailyFoodDiary {
         return this.consumedElements.get(eatingTime).stream()
                 .noneMatch(element -> element instanceof Recipe && ((Recipe) element).getId().equals(id));
     }
+
 }

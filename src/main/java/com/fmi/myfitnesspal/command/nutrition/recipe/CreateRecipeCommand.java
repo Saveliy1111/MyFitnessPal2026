@@ -1,6 +1,8 @@
 package com.fmi.myfitnesspal.command.nutrition.recipe;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
+import com.fmi.myfitnesspal.command.parser.IngredientParser;
+import com.fmi.myfitnesspal.command.parser.ParsedIngredient;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.nutrition.foodpool.FoodPool;
@@ -14,6 +16,9 @@ import java.util.List;
 
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validateArgumentsCount;
 import static com.fmi.myfitnesspal.command.utility.CommandUtilities.parseDouble;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.ARGUMENTS_PER_INGREDIENT;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.MIN_RECIPE_ARGUMENTS;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.RECIPE_BASE_ARGUMENTS_COUNT;
 
 public final class CreateRecipeCommand implements ExecutableCommand {
     private static final String COMMAND_NAME = "create-recipe";
@@ -30,15 +35,16 @@ public final class CreateRecipeCommand implements ExecutableCommand {
      */
     @Override
     public String execute(List<String> arguments) throws InvalidCommandException {
-        validateArgumentsCount(arguments, (args) -> args.size() >= 5 && args.size() % 3 == 2);
+        validateArguments(arguments);
 
         RecipeId recipeId = new RecipeId(arguments.get(0));
         double totalServings = parseDouble(arguments.get(1));
         Recipe resultRecipe = new Recipe(recipeId, totalServings);
 
-        for (int i = 2; i < arguments.size() - 2; i += 3) {
-            FoodId foodId = new FoodId(arguments.get(i), arguments.get(i + 1));
-            double ingredientServings = parseDouble(arguments.get(i + 2));
+        List<ParsedIngredient> parsedIngredients = IngredientParser.parse(arguments, RECIPE_BASE_ARGUMENTS_COUNT);
+        for (ParsedIngredient parsedIngredient : parsedIngredients) {
+            FoodId foodId = new FoodId(parsedIngredient.foodBrand(), parsedIngredient.foodDescription());
+            double ingredientServings = parsedIngredient.servingSize();
 
             Food food = this.foods.getFood(foodId);
             resultRecipe.addIngredient(food, ingredientServings);
@@ -57,5 +63,11 @@ public final class CreateRecipeCommand implements ExecutableCommand {
     @Override
     public String getHelp() {
         return "Usage: " + COMMAND_NAME + " <recipeName> <totalServings> <brand1> <description1> <servings1> ...";
+    }
+
+    private void validateArguments(List<String> arguments) throws InvalidCommandException {
+        validateArgumentsCount(arguments, (args) -> args.size() >= MIN_RECIPE_ARGUMENTS
+                        && (args.size() - RECIPE_BASE_ARGUMENTS_COUNT) % ARGUMENTS_PER_INGREDIENT == 0
+        );
     }
 }

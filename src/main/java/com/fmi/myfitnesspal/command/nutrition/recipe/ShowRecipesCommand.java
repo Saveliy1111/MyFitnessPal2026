@@ -1,6 +1,7 @@
 package com.fmi.myfitnesspal.command.nutrition.recipe;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
+import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.nutrition.EatingTime;
@@ -29,8 +30,12 @@ public final class ShowRecipesCommand implements ExecutableCommand {
         LocalDate date = parseDate(arguments.get(0));
         EatingTime eatingTime = parseEatingTime(arguments.get(1));
 
-        StringBuilder sb = new StringBuilder();
         List<Recipe> recipes = this.diary.getRecipesByDateAndEatingTime(date, eatingTime);
+        if (recipes.isEmpty()) {
+            return GlobalConstants.NO_RECIPES_LOGGED_MESSAGE;
+        }
+
+        StringBuilder sb = new StringBuilder();
         for (Recipe recipe : recipes) {
             sb.append(recipe.toString()).append(System.lineSeparator());
         }

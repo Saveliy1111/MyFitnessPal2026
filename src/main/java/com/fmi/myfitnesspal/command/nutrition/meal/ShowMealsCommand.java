@@ -1,6 +1,7 @@
 package com.fmi.myfitnesspal.command.nutrition.meal;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
+import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.nutrition.EatingTime;
@@ -30,8 +31,12 @@ public final class ShowMealsCommand implements ExecutableCommand {
         LocalDate date = parseDate(arguments.get(0));
         EatingTime eatingTime = parseEatingTime(arguments.get(1));
 
-        StringBuilder sb = new StringBuilder();
         List<Meal> meals = this.diary.getMealsByDateAndEatingTime(date, eatingTime);
+        if (meals.isEmpty()) {
+            return GlobalConstants.NO_MEALS_LOGGED_MESSAGE;
+        }
+
+        StringBuilder sb = new StringBuilder();
         for (Meal meal : meals) {
             sb.append(meal.toString());
         }

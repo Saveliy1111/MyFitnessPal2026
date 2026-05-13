@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 public final class ProxyFoodDiary implements FoodDiary {
-    private UserBoundResource<FoodDiary> foodDiaryManager;
+    private final UserBoundResource<FoodDiary> foodDiaryManager;
 
     public ProxyFoodDiary(UserBoundResource<FoodDiary> foodDiaryManager) {
         this.foodDiaryManager = foodDiaryManager;

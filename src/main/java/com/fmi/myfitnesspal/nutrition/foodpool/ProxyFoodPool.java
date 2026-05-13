@@ -7,7 +7,7 @@ import com.fmi.myfitnesspal.user.observer.UserBoundResource;
 import java.util.Collection;
 
 public final class ProxyFoodPool implements FoodPool {
-    private UserBoundResource<FoodPool> foodPoolManager;
+    private final UserBoundResource<FoodPool> foodPoolManager;
 
     public ProxyFoodPool(UserBoundResource<FoodPool> foodPoolManager) {
         this.foodPoolManager = foodPoolManager;
