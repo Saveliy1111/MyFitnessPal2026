@@ -1,8 +1,8 @@
 package org.external.storage.strategy;
 
-import com.fmi.myfitnesspal.food.Meal;
-import com.fmi.myfitnesspal.food.mealpool.MealPool;
-import org.external.storage.dataholder.food.MealPoolJsonFormat;
+import com.fmi.myfitnesspal.nutrition.meal.Meal;
+import com.fmi.myfitnesspal.nutrition.mealpool.MealPool;
+import org.external.storage.dataholder.nutrition.MealPoolJsonFormat;
 
 public final class MealPoolMappingStrategy implements StorageMappingStrategy<MealPool, MealPoolJsonFormat> {
 
