@@ -96,7 +96,7 @@ public final class FoodDiaryTest {
     @Test
     public void testRemoveFood() {
         foodDiary.addNutritionElement(today, EatingTime.DINNER, secondFood, 1.0);
-        foodDiary.removeNutritionElement(today, EatingTime.DINNER, secondFood.getId());
+        foodDiary.removeFood(today, EatingTime.DINNER, secondFood.getId());
 
         List<Food> foods = foodDiary.getFoodsByDateAndEatingTime(today, EatingTime.DINNER);
 
@@ -106,13 +106,13 @@ public final class FoodDiaryTest {
     @Test
     public void testRemoveFoodWithNonExistingDateThrowsException() {
         assertThrows(IllegalArgumentException.class,
-                () -> foodDiary.removeNutritionElement(today, EatingTime.BREAKFAST, firstFood.getId()));
+                () -> foodDiary.removeFood(today, EatingTime.BREAKFAST, firstFood.getId()));
     }
 
     @Test
     public void testRemoveMeal() {
         foodDiary.addNutritionElement(today, EatingTime.BREAKFAST, firstMeal, 1.0);
-        foodDiary.removeNutritionElement(today, EatingTime.BREAKFAST, firstMeal.getId());
+        foodDiary.removeMeal(today, EatingTime.BREAKFAST, firstMeal.getId());
 
         List<Meal> meals = foodDiary.getMealsByDateAndEatingTime(today, EatingTime.BREAKFAST);
 
@@ -122,13 +122,13 @@ public final class FoodDiaryTest {
     @Test
     public void testRemoveMealWithNonExistingDateThrowsException() {
         assertThrows(IllegalArgumentException.class,
-                () -> foodDiary.removeNutritionElement(today, EatingTime.BREAKFAST, firstMeal.getId()));
+                () -> foodDiary.removeMeal(today, EatingTime.BREAKFAST, firstMeal.getId()));
     }
 
     @Test
     public void testRemoveRecipe() {
         foodDiary.addNutritionElement(today, EatingTime.LUNCH, firstRecipe, 1.0);
-        foodDiary.removeNutritionElement(today, EatingTime.LUNCH, firstRecipe.getId());
+        foodDiary.removeRecipe(today, EatingTime.LUNCH, firstRecipe.getId());
 
         List<Recipe> recipes = foodDiary.getRecipesByDateAndEatingTime(today, EatingTime.LUNCH);
 

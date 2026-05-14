@@ -60,10 +60,10 @@ class ProxyFoodDiaryTest {
     void removeFoodDelegatesToActiveContainer() {
         FoodId foodIdMock = mock(FoodId.class);
 
-        proxyFoodDiary.removeNutritionElement(testDate, EatingTime.LUNCH, foodIdMock);
+        proxyFoodDiary.removeFood(testDate, EatingTime.LUNCH, foodIdMock);
 
         verify(activeFoodDiaryMock, times(1))
-                .removeNutritionElement(testDate, EatingTime.LUNCH, foodIdMock);
+                .removeFood(testDate, EatingTime.LUNCH, foodIdMock);
     }
 
     @Test
@@ -80,10 +80,10 @@ class ProxyFoodDiaryTest {
     void removeMealDelegatesToActiveContainer() {
         MealId mealIdMock = mock(MealId.class);
 
-        proxyFoodDiary.removeNutritionElement(testDate, EatingTime.SNACKS, mealIdMock);
+        proxyFoodDiary.removeMeal(testDate, EatingTime.SNACKS, mealIdMock);
 
         verify(activeFoodDiaryMock, times(1))
-                .removeNutritionElement(testDate, EatingTime.SNACKS, mealIdMock);
+                .removeMeal(testDate, EatingTime.SNACKS, mealIdMock);
     }
 
 
@@ -101,10 +101,10 @@ class ProxyFoodDiaryTest {
     void removeRecipeDelegatesToActiveContainer() {
         RecipeId recipeIdMock = mock(RecipeId.class);
 
-        proxyFoodDiary.removeNutritionElement(testDate, EatingTime.DINNER, recipeIdMock);
+        proxyFoodDiary.removeRecipe(testDate, EatingTime.DINNER, recipeIdMock);
 
         verify(activeFoodDiaryMock, times(1))
-                .removeNutritionElement(testDate, EatingTime.DINNER, recipeIdMock);
+                .removeRecipe(testDate, EatingTime.DINNER, recipeIdMock);
     }
 
     @Test

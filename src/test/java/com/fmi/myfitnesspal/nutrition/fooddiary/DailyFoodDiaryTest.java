@@ -114,7 +114,7 @@ public final class DailyFoodDiaryTest {
     @Test
     public void testRemoveFood() {
         dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstFood, 1.0);
-        dailyFoodDiary.removeNutritionElement(EatingTime.BREAKFAST, firstFood.getId());
+        dailyFoodDiary.removeFood(EatingTime.BREAKFAST, firstFood.getId());
 
         List<Food> foods = dailyFoodDiary.getFoodsByEatingTime(EatingTime.BREAKFAST);
 
@@ -126,14 +126,14 @@ public final class DailyFoodDiaryTest {
         dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstFood, 1.0);
 
         assertThrows(IllegalArgumentException.class,
-                () -> dailyFoodDiary.removeNutritionElement(EatingTime.BREAKFAST, secondFood.getId()),
+                () -> dailyFoodDiary.removeFood(EatingTime.BREAKFAST, secondFood.getId()),
                 "should throw, this food was not consumed");
     }
 
     @Test
     public void testRemoveMeal() {
         dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstMeal, 1.0);
-        dailyFoodDiary.removeNutritionElement(EatingTime.BREAKFAST, firstMeal.getId());
+        dailyFoodDiary.removeMeal(EatingTime.BREAKFAST, firstMeal.getId());
 
         List<Meal> meals = dailyFoodDiary.getMealsByEatingTime(EatingTime.BREAKFAST);
 
@@ -145,14 +145,14 @@ public final class DailyFoodDiaryTest {
         dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstMeal, 1.0);
 
         assertThrows(IllegalArgumentException.class,
-                () -> dailyFoodDiary.removeNutritionElement(EatingTime.BREAKFAST, secondMeal.getId()),
+                () -> dailyFoodDiary.removeMeal(EatingTime.BREAKFAST, secondMeal.getId()),
                 "should throw, this meal was not consumed");
     }
 
     @Test
     public void testRemoveRecipe() {
         dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstRecipe, 1.0);
-        dailyFoodDiary.removeNutritionElement(EatingTime.BREAKFAST, firstRecipe.getId());
+        dailyFoodDiary.removeRecipe(EatingTime.BREAKFAST, firstRecipe.getId());
 
         List<Recipe> recipes = dailyFoodDiary.getRecipesByEatingTime(EatingTime.BREAKFAST);
 

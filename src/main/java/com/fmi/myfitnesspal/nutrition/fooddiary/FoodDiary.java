@@ -24,9 +24,9 @@ public interface FoodDiary {
 
     void addNutritionElement(LocalDate date, EatingTime eatingTime, NutritionElement element, double servings);
 
-    void removeNutritionElement(LocalDate date, EatingTime eatingTime, FoodId foodId);
-    void removeNutritionElement(LocalDate date, EatingTime eatingTime, MealId mealId);
-    void removeNutritionElement(LocalDate date, EatingTime eatingTime, RecipeId recipeId);
+    void removeFood(LocalDate date, EatingTime eatingTime, FoodId foodId);
+    void removeMeal(LocalDate date, EatingTime eatingTime, MealId mealId);
+    void removeRecipe(LocalDate date, EatingTime eatingTime, RecipeId recipeId);
 
     List<Food> getFoodsByDateAndEatingTime(LocalDate date, EatingTime eatingTime);
     List<Meal> getMealsByDateAndEatingTime(LocalDate date, EatingTime eatingTime);

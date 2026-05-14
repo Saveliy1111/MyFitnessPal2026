@@ -40,20 +40,20 @@ public final class PersistentFoodDiary implements FoodDiary {
     }
 
     @Override
-    public void removeNutritionElement(LocalDate date, EatingTime time, FoodId foodId) {
-        memoryFoodDiary.removeNutritionElement(date, time, foodId);
+    public void removeFood(LocalDate date, EatingTime time, FoodId foodId) {
+        memoryFoodDiary.removeFood(date, time, foodId);
         saveToFile();
     }
 
     @Override
-    public void removeNutritionElement(LocalDate date, EatingTime time, MealId mealId) {
-        memoryFoodDiary.removeNutritionElement(date, time, mealId);
+    public void removeMeal(LocalDate date, EatingTime time, MealId mealId) {
+        memoryFoodDiary.removeMeal(date, time, mealId);
         saveToFile();
     }
 
     @Override
-    public void removeNutritionElement(LocalDate date, EatingTime time, RecipeId recipeId) {
-        memoryFoodDiary.removeNutritionElement(date, time, recipeId);
+    public void removeRecipe(LocalDate date, EatingTime time, RecipeId recipeId) {
+        memoryFoodDiary.removeRecipe(date, time, recipeId);
         saveToFile();
     }
 

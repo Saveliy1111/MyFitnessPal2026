@@ -31,7 +31,7 @@ public final class RemoveRecipeCommand implements ExecutableCommand {
         EatingTime eatingTime = parseEatingTime(arguments.get(1));
         RecipeId recipeId = new RecipeId(arguments.get(2));
 
-        this.diary.removeNutritionElement(date, eatingTime, recipeId);
+        this.diary.removeRecipe(date, eatingTime, recipeId);
 
         return GlobalConstants.SUCCESSFULLY_REMOVED_RECIPE_MESSAGE;
     }

@@ -42,7 +42,7 @@ public final class DailyFoodDiary {
         this.consumedNutrionElements.get(eatingTime).add(recalculatedElement);
     }
 
-    public void removeNutritionElement(EatingTime eatingTime, FoodId id) {
+    public void removeFood(EatingTime eatingTime, FoodId id) {
         requireNotNull(eatingTime, "Eating time cannot be null");
         requireNotNull(id, "Id cannot be null");
         if (foodIsMissing(eatingTime, id)) {
@@ -53,7 +53,7 @@ public final class DailyFoodDiary {
                 element instanceof Food && ((Food) element).getId().equals(id));
     }
 
-    public void removeNutritionElement(EatingTime eatingTime, MealId id) {
+    public void removeMeal(EatingTime eatingTime, MealId id) {
         requireNotNull(eatingTime, "Eating time cannot be null");
         requireNotNull(id, "Id cannot be null");
 
@@ -65,7 +65,7 @@ public final class DailyFoodDiary {
                 element instanceof Meal && ((Meal) element).getId().equals(id));
     }
 
-    public void removeNutritionElement(EatingTime eatingTime, RecipeId id) {
+    public void removeRecipe(EatingTime eatingTime, RecipeId id) {
         requireNotNull(eatingTime, "Eating time cannot be null");
         requireNotNull(id, "Id cannot be null");
 

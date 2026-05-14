@@ -76,10 +76,10 @@ class PersistentFoodDiaryTest {
     void removeFoodShouldTriggerSave() throws IOException {
         FoodId foodIdMock = mock(FoodId.class);
 
-        persistentFoodDiary.removeNutritionElement(testDate, EatingTime.LUNCH, foodIdMock);
+        persistentFoodDiary.removeFood(testDate, EatingTime.LUNCH, foodIdMock);
 
         verify(memoryFoodDiaryMock, times(1))
-                .removeNutritionElement(testDate, EatingTime.LUNCH, foodIdMock);
+                .removeFood(testDate, EatingTime.LUNCH, foodIdMock);
         verify(consumedFoodStorageMock, times(1))
                 .save(memoryFoodDiaryMock, testFilePath);
     }
@@ -100,10 +100,10 @@ class PersistentFoodDiaryTest {
     void removeMealShouldTriggerSave() throws IOException {
         MealId mealIdMock = mock(MealId.class);
 
-        persistentFoodDiary.removeNutritionElement(testDate, EatingTime.SNACKS, mealIdMock);
+        persistentFoodDiary.removeMeal(testDate, EatingTime.SNACKS, mealIdMock);
 
         verify(memoryFoodDiaryMock, times(1))
-                .removeNutritionElement(testDate, EatingTime.SNACKS, mealIdMock);
+                .removeMeal(testDate, EatingTime.SNACKS, mealIdMock);
         verify(consumedFoodStorageMock, times(1))
                 .save(memoryFoodDiaryMock, testFilePath);
     }
@@ -124,10 +124,10 @@ class PersistentFoodDiaryTest {
     void removeRecipeShouldTriggerSave() throws IOException {
         RecipeId recipeIdMock = mock(RecipeId.class);
 
-        persistentFoodDiary.removeNutritionElement(testDate, EatingTime.SNACKS, recipeIdMock);
+        persistentFoodDiary.removeRecipe(testDate, EatingTime.SNACKS, recipeIdMock);
 
         verify(memoryFoodDiaryMock, times(1))
-                .removeNutritionElement(testDate, EatingTime.SNACKS, recipeIdMock);
+                .removeRecipe(testDate, EatingTime.SNACKS, recipeIdMock);
         verify(consumedFoodStorageMock, times(1))
                 .save(memoryFoodDiaryMock, testFilePath);
     }

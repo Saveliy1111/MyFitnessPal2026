@@ -32,7 +32,7 @@ public final class RemoveFoodCommand implements ExecutableCommand {
         LocalDate date = parseDate(arguments.get(0));
         EatingTime eatingTime = parseEatingTime(arguments.get(1));
         FoodId id = new FoodId(arguments.get(2), arguments.get(3));
-        this.diary.removeNutritionElement(date, eatingTime, id);
+        this.diary.removeFood(date, eatingTime, id);
 
         return GlobalConstants.SUCCESSFULLY_REMOVED_FOOD_MESSAGE;
     }

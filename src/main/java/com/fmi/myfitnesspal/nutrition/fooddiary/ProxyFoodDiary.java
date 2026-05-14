@@ -31,18 +31,18 @@ public final class ProxyFoodDiary implements FoodDiary {
     }
 
     @Override
-    public void removeNutritionElement(LocalDate date, EatingTime eatingTime, FoodId foodId) {
-        foodDiaryManager.getActiveResource().removeNutritionElement(date, eatingTime, foodId);
+    public void removeFood(LocalDate date, EatingTime eatingTime, FoodId foodId) {
+        foodDiaryManager.getActiveResource().removeFood(date, eatingTime, foodId);
     }
 
     @Override
-    public void removeNutritionElement(LocalDate date, EatingTime eatingTime, MealId mealId) {
-        foodDiaryManager.getActiveResource().removeNutritionElement(date, eatingTime, mealId);
+    public void removeMeal(LocalDate date, EatingTime eatingTime, MealId mealId) {
+        foodDiaryManager.getActiveResource().removeMeal(date, eatingTime, mealId);
     }
 
     @Override
-    public void removeNutritionElement(LocalDate date, EatingTime eatingTime, RecipeId recipeId) {
-        foodDiaryManager.getActiveResource().removeNutritionElement(date, eatingTime, recipeId);
+    public void removeRecipe(LocalDate date, EatingTime eatingTime, RecipeId recipeId) {
+        foodDiaryManager.getActiveResource().removeRecipe(date, eatingTime, recipeId);
     }
 
     @Override

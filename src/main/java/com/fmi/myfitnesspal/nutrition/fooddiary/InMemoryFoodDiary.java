@@ -43,21 +43,21 @@ public final class InMemoryFoodDiary implements FoodDiary {
     }
 
     @Override
-    public void removeNutritionElement(LocalDate date, EatingTime eatingTime, FoodId foodId) {
+    public void removeFood(LocalDate date, EatingTime eatingTime, FoodId foodId) {
         validateDate(date);
-        this.diary.get(date).removeNutritionElement(eatingTime, foodId);
+        this.diary.get(date).removeFood(eatingTime, foodId);
     }
 
     @Override
-    public void removeNutritionElement(LocalDate date, EatingTime eatingTime, MealId mealId) {
+    public void removeMeal(LocalDate date, EatingTime eatingTime, MealId mealId) {
         validateDate(date);
-        this.diary.get(date).removeNutritionElement(eatingTime, mealId);
+        this.diary.get(date).removeMeal(eatingTime, mealId);
     }
 
     @Override
-    public void removeNutritionElement(LocalDate date, EatingTime eatingTime, RecipeId recipeId) {
+    public void removeRecipe(LocalDate date, EatingTime eatingTime, RecipeId recipeId) {
         validateDate(date);
-        this.diary.get(date).removeNutritionElement(eatingTime, recipeId);
+        this.diary.get(date).removeRecipe(eatingTime, recipeId);
     }
 
     @Override
