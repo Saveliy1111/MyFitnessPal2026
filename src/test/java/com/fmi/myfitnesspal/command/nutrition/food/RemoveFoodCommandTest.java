@@ -1,0 +1,50 @@
+package com.fmi.myfitnesspal.command.nutrition.food;
+
+import com.fmi.myfitnesspal.command.utility.CommandUtilities;
+import com.fmi.myfitnesspal.exception.InvalidCommandException;
+import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
+import com.fmi.myfitnesspal.nutrition.EatingTime;
+import com.fmi.myfitnesspal.nutrition.food.Food;
+import com.fmi.myfitnesspal.nutrition.food.FoodId;
+import com.fmi.myfitnesspal.constants.GlobalConstants;
+import com.fmi.myfitnesspal.nutrition.fooddiary.InMemoryFoodDiary;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public final class RemoveFoodCommandTest {
+
+    private RemoveFoodCommand removeFoodCommand;
+    private FoodDiary foodDiary;
+    private LocalDate date;
+
+    @BeforeEach
+    public void setUp() {
+        foodDiary = new InMemoryFoodDiary();
+        removeFoodCommand = new RemoveFoodCommand(foodDiary);
+        date = LocalDate.parse("12.03.2024", CommandUtilities.DATE_FORMATTER);
+
+        Food food = Food.builder(new FoodId("Apple", "Red"), 2, 2)
+                .build();
+
+        foodDiary.addNutritionElement(date, EatingTime.BREAKFAST, food, 1.0);
+    }
+
+    @Test
+    public void testExecuteWithValidArguments() throws InvalidCommandException {
+
+        List<String> arguments = new ArrayList<>();
+        arguments.add("12.03.2024");
+        arguments.add("Breakfast");
+        arguments.add("Apple");
+        arguments.add("Red");
+
+        assertEquals(GlobalConstants.SUCCESSFULLY_REMOVED_FOOD_MESSAGE, removeFoodCommand.execute(arguments));
+        assertTrue(foodDiary.getFoodsByDateAndEatingTime(date, EatingTime.BREAKFAST).isEmpty());
+    }
+}

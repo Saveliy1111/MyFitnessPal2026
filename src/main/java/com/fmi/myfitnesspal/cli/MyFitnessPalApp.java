@@ -18,15 +18,19 @@ import com.fmi.myfitnesspal.command.exercise.ShowDailyExerciseCommand;
 import com.fmi.myfitnesspal.command.exercise.ShowExercisesCommand;
 import com.fmi.myfitnesspal.command.exercise.ShowStrengthExercisesCommand;
 import com.fmi.myfitnesspal.command.exercise.ShowWorkoutsCommand;
-import com.fmi.myfitnesspal.command.food.AddFoodCommand;
-import com.fmi.myfitnesspal.command.food.AddMealCommand;
-import com.fmi.myfitnesspal.command.food.CreateFoodCommand;
-import com.fmi.myfitnesspal.command.food.CreateMealCommand;
-import com.fmi.myfitnesspal.command.food.GetWeeklyCaloriesCommand;
-import com.fmi.myfitnesspal.command.food.RemoveFoodCommand;
-import com.fmi.myfitnesspal.command.food.RemoveMealCommand;
-import com.fmi.myfitnesspal.command.food.ShowFoodsCommand;
-import com.fmi.myfitnesspal.command.food.ShowMealsCommand;
+import com.fmi.myfitnesspal.command.nutrition.food.AddFoodCommand;
+import com.fmi.myfitnesspal.command.nutrition.meal.AddMealCommand;
+import com.fmi.myfitnesspal.command.nutrition.food.CreateFoodCommand;
+import com.fmi.myfitnesspal.command.nutrition.meal.CreateMealCommand;
+import com.fmi.myfitnesspal.command.nutrition.recipe.AddRecipeCommand;
+import com.fmi.myfitnesspal.command.nutrition.recipe.CreateRecipeCommand;
+import com.fmi.myfitnesspal.command.nutrition.recipe.RemoveRecipeCommand;
+import com.fmi.myfitnesspal.command.nutrition.recipe.ShowRecipesCommand;
+import com.fmi.myfitnesspal.command.nutrition.report.GetWeeklyCaloriesCommand;
+import com.fmi.myfitnesspal.command.nutrition.food.RemoveFoodCommand;
+import com.fmi.myfitnesspal.command.nutrition.meal.RemoveMealCommand;
+import com.fmi.myfitnesspal.command.nutrition.food.ShowFoodsCommand;
+import com.fmi.myfitnesspal.command.nutrition.meal.ShowMealsCommand;
 import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.parser.WeekDateParser;
 import com.fmi.myfitnesspal.command.user.CheckCalorieGoalCommand;
@@ -41,12 +45,14 @@ import com.fmi.myfitnesspal.command.water.RemoveWaterCommand;
 import com.fmi.myfitnesspal.command.water.RemoveWaterPortionCommand;
 import com.fmi.myfitnesspal.exercise.ExerciseDiary;
 import com.fmi.myfitnesspal.exercise.ExercisePool;
-import com.fmi.myfitnesspal.food.fooddiary.ProxyFoodDiary;
-import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
-import com.fmi.myfitnesspal.food.foodpool.ProxyFoodPool;
-import com.fmi.myfitnesspal.food.foodpool.FoodPool;
-import com.fmi.myfitnesspal.food.mealpool.ProxyMealPool;
-import com.fmi.myfitnesspal.food.mealpool.MealPool;
+import com.fmi.myfitnesspal.nutrition.fooddiary.ProxyFoodDiary;
+import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
+import com.fmi.myfitnesspal.nutrition.foodpool.ProxyFoodPool;
+import com.fmi.myfitnesspal.nutrition.foodpool.FoodPool;
+import com.fmi.myfitnesspal.nutrition.mealpool.ProxyMealPool;
+import com.fmi.myfitnesspal.nutrition.mealpool.MealPool;
+import com.fmi.myfitnesspal.nutrition.recipepool.ProxyRecipePool;
+import com.fmi.myfitnesspal.nutrition.recipepool.RecipePool;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.observer.UserBoundResource;
 import com.fmi.myfitnesspal.user.observer.UserSessionListener;
@@ -70,8 +76,9 @@ public final class MyFitnessPalApp {
 
     private final UserPool userPool;
     private final FoodPool foodPool;
-    private final ProxyWaterDiary waterDiary;
     private final MealPool mealPool;
+    private final RecipePool recipePool;
+    private final ProxyWaterDiary waterDiary;
     private final FoodDiary foodDiary;
     private final ExercisePool exercisePool;
     private final ExerciseDiary exerciseDiary;
@@ -102,16 +109,20 @@ public final class MyFitnessPalApp {
                 = new UserBoundResource<>(initialUser, factory::createFoodPool);
         UserBoundResource<MealPool> mealPoolManager
                 = new UserBoundResource<>(initialUser, factory::createMealPool);
+        UserBoundResource<RecipePool> recipePoolManager
+                = new UserBoundResource<>(initialUser, factory::createRecipePool);
 
         userSessionListeners.add(waterDiaryManager);
         userSessionListeners.add(foodDiaryManager);
         userSessionListeners.add(foodPoolManager);
         userSessionListeners.add(mealPoolManager);
+        userSessionListeners.add(recipePoolManager);
 
         this.waterDiary = new ProxyWaterDiary(waterDiaryManager);
         this.foodDiary = new ProxyFoodDiary(foodDiaryManager);
         this.foodPool = new ProxyFoodPool(foodPoolManager);
         this.mealPool = new ProxyMealPool(mealPoolManager);
+        this.recipePool = new ProxyRecipePool(recipePoolManager);
 
     }
 
@@ -148,6 +159,10 @@ public final class MyFitnessPalApp {
         registry.addCommand(new AddMealCommand(this.foodDiary, this.mealPool));
         registry.addCommand(new ShowMealsCommand(this.foodDiary));
         registry.addCommand(new RemoveMealCommand(this.foodDiary));
+        registry.addCommand(new CreateRecipeCommand(this.recipePool, this.foodPool));
+        registry.addCommand(new AddRecipeCommand(this.foodDiary, this.recipePool));
+        registry.addCommand(new ShowRecipesCommand(this.foodDiary));
+        registry.addCommand(new RemoveRecipeCommand(this.foodDiary));
         registry.addCommand(new CreateCardioExerciseCommand(this.exercisePool));
         registry.addCommand(new CreateStrengthExerciseCommand(this.exercisePool));
         registry.addCommand(new CreateWorkoutCommand(this.exercisePool));

@@ -1,14 +1,14 @@
 package com.fmi.myfitnesspal.storage;
 
-import com.fmi.myfitnesspal.food.Food;
-import com.fmi.myfitnesspal.food.FoodId;
-import com.fmi.myfitnesspal.food.Meal;
-import com.fmi.myfitnesspal.food.MealId;
-import com.fmi.myfitnesspal.food.mealpool.InMemoryMealPool;
-import com.fmi.myfitnesspal.food.mealpool.MealPool;
-import org.external.storage.dataholder.food.FoodJsonFormat;
-import org.external.storage.dataholder.food.MealJsonFormat;
-import org.external.storage.dataholder.food.MealPoolJsonFormat;
+import com.fmi.myfitnesspal.nutrition.food.Food;
+import com.fmi.myfitnesspal.nutrition.food.FoodId;
+import com.fmi.myfitnesspal.nutrition.meal.Meal;
+import com.fmi.myfitnesspal.nutrition.meal.MealId;
+import com.fmi.myfitnesspal.nutrition.mealpool.InMemoryMealPool;
+import com.fmi.myfitnesspal.nutrition.mealpool.MealPool;
+import org.external.storage.dataholder.nutrition.FoodJsonFormat;
+import org.external.storage.dataholder.nutrition.MealJsonFormat;
+import org.external.storage.dataholder.nutrition.MealPoolJsonFormat;
 import org.external.storage.strategy.MealPoolMappingStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -61,6 +61,6 @@ public final class MealPoolMappingStrategyTest {
         Meal loadedMeal = loadedMeals.get(0);
         assertEquals("Pasta", loadedMeal.getId().name());
         assertEquals("Bolognese", loadedMeal.getId().description());
-        assertEquals(350.0, loadedMeal.getCaloriesInMeal());
+        assertEquals(350.0, loadedMeal.getCalories());
     }
 }
