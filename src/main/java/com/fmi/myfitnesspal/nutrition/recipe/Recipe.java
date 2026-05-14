@@ -57,25 +57,37 @@ public final class Recipe implements NutritionElement {
 
     @Override
     public Optional<Double> getProtein() {
-        return Optional.of(sumMacro(Food::getProtein));
+        return getMacronutrient(Food::getProtein);
     }
 
     @Override
     public Optional<Double> getCarbs() {
-        return Optional.of(sumMacro(Food::getCarbs));
+        return getMacronutrient(Food::getCarbs);
     }
 
     @Override
     public Optional<Double> getFats() {
-        return Optional.of(sumMacro(Food::getFats));
+        return getMacronutrient(Food::getFats);
     }
 
-    private double sumMacro(Function<Food, Optional<Double>> macroExtractor) {
-        double total = 0.0;
+    private Optional<Double> getMacronutrient(Function<Food, Optional<Double>> macroExtractor) {
+        double totalMacro = 0.0;
+        boolean hasAtLeastOneKnownValue = false;
+
         for (Food food : this.ingredients) {
-            total += macroExtractor.apply(food).orElse(0.0);
+            Optional<Double> macro = macroExtractor.apply(food);
+
+            if (macro.isPresent()) {
+                totalMacro += macro.get();
+                hasAtLeastOneKnownValue = true;
+            }
         }
-        return total;
+
+        if (hasAtLeastOneKnownValue) {
+            return Optional.of(totalMacro);
+        } else {
+            return Optional.empty();
+        }
     }
 
     @Override
