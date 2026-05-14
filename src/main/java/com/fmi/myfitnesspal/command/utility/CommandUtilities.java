@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.command.utility;
 
 import com.fmi.myfitnesspal.constants.GlobalConstants;
-import com.fmi.myfitnesspal.food.EatingTime;
+import com.fmi.myfitnesspal.nutrition.EatingTime;
 import com.fmi.myfitnesspal.water.Portion;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 

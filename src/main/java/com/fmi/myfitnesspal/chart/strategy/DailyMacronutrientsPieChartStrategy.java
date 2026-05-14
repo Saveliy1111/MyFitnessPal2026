@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.chart.strategy;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.food.fooddiary.FoodDiary;
+import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
 
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
