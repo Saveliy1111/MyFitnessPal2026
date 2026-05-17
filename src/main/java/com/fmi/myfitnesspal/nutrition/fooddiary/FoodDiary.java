@@ -44,4 +44,6 @@ public interface FoodDiary {
     List<MealEntry> getAllConsumedMeals();
 
     List<RecipeEntry> getAllConsumedRecipes();
+
+    void clear();
 }

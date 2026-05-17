@@ -39,6 +39,11 @@ public final class InMemoryFoodPool implements FoodPool {
         return this.foods.values();
     }
 
+    @Override
+    public void clear() {
+        this.foods.clear();
+    }
+
     private boolean contains(FoodId foodId) {
         return this.foods.containsKey(foodId);
     }

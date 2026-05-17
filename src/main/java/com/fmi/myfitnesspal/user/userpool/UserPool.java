@@ -21,14 +21,14 @@ public interface UserPool {
     /**
      * Removes an existing user from the pool.
      *
-     * @param targetUserName The User object to be removed.
+     * @param targetUserName The UserName object to be removed.
      */
     void removeUser(UserName targetUserName);
 
     /**
      * Checks if a user with the specified username exists in the pool.
      *
-     * @param targetUserName The unique identifier (UserName) to check for.
+     * @param targetUserName The unique identifier {@link UserName} to check for.
      * @return true if the user exists, false otherwise.
      */
     boolean contains(UserName targetUserName);
@@ -36,7 +36,7 @@ public interface UserPool {
     /**
      * Retrieves a User object based on their unique identifier.
      *
-     * @param targetUserName The unique identifier (UserName) of the user.
+     * @param targetUserName The unique identifier {@link UserName} of the user.
      * @return The User object associated with the username, or null if not found.
      */
     User getUser(UserName targetUserName);
@@ -54,4 +54,9 @@ public interface UserPool {
      * @param updatedUser The User object that is going to be updated.
      */
     void updateUser(User updatedUser);
+
+    /**
+     * Clears all users saved in the pool
+     */
+    void clear();
 }

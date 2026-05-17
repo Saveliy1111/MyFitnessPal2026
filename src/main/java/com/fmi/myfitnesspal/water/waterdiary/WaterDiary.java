@@ -61,4 +61,10 @@ public interface WaterDiary {
      * @return a list containing all current water diary entries
      */
     List<WaterIntakeEntry> getAllRecords();
+
+
+    /**
+     * Clears all water intake entries from the diary
+     */
+    void clear();
 }

@@ -33,10 +33,12 @@ import com.fmi.myfitnesspal.command.nutrition.food.ShowFoodsCommand;
 import com.fmi.myfitnesspal.command.nutrition.meal.ShowMealsCommand;
 import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.parser.WeekDateParser;
-import com.fmi.myfitnesspal.command.user.CheckCalorieGoalCommand;
+import com.fmi.myfitnesspal.command.user.goal.CheckCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.CreateUserCommand;
-import com.fmi.myfitnesspal.command.user.SetCalorieGoalCommand;
+import com.fmi.myfitnesspal.command.user.goal.SetCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.SwitchUserCommand;
+import com.fmi.myfitnesspal.command.user.sync.ExportDataCommand;
+import com.fmi.myfitnesspal.command.user.sync.ImportDataCommand;
 import com.fmi.myfitnesspal.command.utility.caloriereport.CalorieReportFormatter;
 import com.fmi.myfitnesspal.command.water.AddWaterCommand;
 import com.fmi.myfitnesspal.command.water.AddWaterPortionCommand;
@@ -53,6 +55,7 @@ import com.fmi.myfitnesspal.nutrition.mealpool.ProxyMealPool;
 import com.fmi.myfitnesspal.nutrition.mealpool.MealPool;
 import com.fmi.myfitnesspal.nutrition.recipepool.ProxyRecipePool;
 import com.fmi.myfitnesspal.nutrition.recipepool.RecipePool;
+import com.fmi.myfitnesspal.storage.DataSyncManager;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.observer.UserBoundResource;
 import com.fmi.myfitnesspal.user.observer.UserSessionListener;
@@ -65,6 +68,7 @@ import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_CALORIES_PIE_CHART_COMMAND_NAME;
@@ -83,12 +87,14 @@ public final class MyFitnessPalApp {
     private final ExercisePool exercisePool;
     private final ExerciseDiary exerciseDiary;
 
-    private final CurrentSessionUser currentSessionUser;
     private final Scanner scanner;
 
-    private final boolean persistent;
+    private final CurrentSessionUser currentSessionUser;
     private final List<UserSessionListener> userSessionListeners = new ArrayList<>();
+    private final Optional<DataSyncManager> dataSyncManager;
 
+
+    private final boolean persistent;
     public MyFitnessPalApp(boolean persistent) {
         this.scanner = new Scanner(System.in);
         this.currentSessionUser = new CurrentSessionUser();
@@ -124,6 +130,12 @@ public final class MyFitnessPalApp {
         this.mealPool = new ProxyMealPool(mealPoolManager);
         this.recipePool = new ProxyRecipePool(recipePoolManager);
 
+        this.dataSyncManager = factory.createDataSyncManager(
+                this.currentSessionUser,
+                this.foodDiary, this.foodPool,
+                this.mealPool, this.recipePool,
+                this.waterDiary
+        );
     }
 
     public void run() {
@@ -194,5 +206,10 @@ public final class MyFitnessPalApp {
 
         registry.addCommand(new CreateUserCommand(this.userPool));
         registry.addCommand(new SwitchUserCommand(this.userPool, this.userSessionListeners, this.currentSessionUser));
+
+        this.dataSyncManager.ifPresent(dataSyncManager -> {
+            registry.addCommand(new ImportDataCommand(dataSyncManager));
+            registry.addCommand(new ExportDataCommand(dataSyncManager));
+        });
     }
 }

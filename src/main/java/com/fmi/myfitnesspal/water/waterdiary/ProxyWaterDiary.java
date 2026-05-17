@@ -45,4 +45,9 @@ public final class ProxyWaterDiary implements WaterDiary {
     public List<WaterIntakeEntry> getAllRecords() {
         return waterDiaryManager.getActiveResource().getAllRecords();
     }
+
+    @Override
+    public void clear() {
+        this.waterDiaryManager.getActiveResource().clear();
+    }
 }

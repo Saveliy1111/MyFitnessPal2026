@@ -1,4 +1,4 @@
-package com.fmi.myfitnesspal.command.user;
+package com.fmi.myfitnesspal.command.user.goal;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;

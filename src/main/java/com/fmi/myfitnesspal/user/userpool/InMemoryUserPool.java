@@ -65,4 +65,9 @@ public final class InMemoryUserPool implements UserPool {
 
         this.users.put(updatedUser.getUserName(), updatedUser);
     }
+
+    @Override
+    public void clear() {
+        this.users.clear();
+    }
 }

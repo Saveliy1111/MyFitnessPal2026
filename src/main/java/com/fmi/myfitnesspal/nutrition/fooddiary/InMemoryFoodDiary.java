@@ -189,4 +189,9 @@ public final class InMemoryFoodDiary implements FoodDiary {
             throw new IllegalArgumentException(GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE);
         }
     }
+
+    @Override
+    public void clear() {
+        this.diary.clear();
+    }
 }

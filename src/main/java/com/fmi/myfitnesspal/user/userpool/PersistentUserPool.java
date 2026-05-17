@@ -56,6 +56,13 @@ public final class PersistentUserPool implements UserPool {
         saveToFile();
     }
 
+    @Override
+    public void clear() {
+        this.memoryUserPool.clear();
+
+        saveToFile();
+    }
+
     private void saveToFile() {
         try {
             createdUsersStorage.save(memoryUserPool, filePath);

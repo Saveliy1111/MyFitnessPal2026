@@ -27,4 +27,9 @@ public final class ProxyMealPool implements MealPool {
     public Collection<Meal> getAllMeals() {
         return mealPoolManager.getActiveResource().getAllMeals();
     }
+
+    @Override
+    public void clear() {
+        this.mealPoolManager.getActiveResource().clear();
+    }
 }

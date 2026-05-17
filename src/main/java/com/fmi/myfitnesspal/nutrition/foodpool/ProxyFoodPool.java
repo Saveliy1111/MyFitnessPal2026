@@ -27,4 +27,9 @@ public final class ProxyFoodPool implements FoodPool {
     public Collection<Food> getAllFoods() {
         return foodPoolManager.getActiveResource().getAllFoods();
     }
+
+    @Override
+    public void clear() {
+        this.foodPoolManager.getActiveResource().clear();
+    }
 }

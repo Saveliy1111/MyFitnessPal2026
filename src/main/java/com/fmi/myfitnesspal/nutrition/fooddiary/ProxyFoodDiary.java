@@ -104,4 +104,9 @@ public final class ProxyFoodDiary implements FoodDiary {
     public List<RecipeEntry> getAllConsumedRecipes() {
         return foodDiaryManager.getActiveResource().getAllConsumedRecipes();
     }
+
+    @Override
+    public void clear() {
+        this.foodDiaryManager.getActiveResource().clear();
+    }
 }

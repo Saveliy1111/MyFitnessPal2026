@@ -1,4 +1,4 @@
-package com.fmi.myfitnesspal.command.user;
+package com.fmi.myfitnesspal.command.user.goal;
 
 import com.fmi.myfitnesspal.chart.BarChartVisualizer;
 import com.fmi.myfitnesspal.chart.dataholder.BarChartConfiguration;

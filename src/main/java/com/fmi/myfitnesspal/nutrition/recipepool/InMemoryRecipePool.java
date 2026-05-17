@@ -37,6 +37,11 @@ public final class InMemoryRecipePool implements RecipePool {
         return this.recipes.values();
     }
 
+    @Override
+    public void clear() {
+        this.recipes.clear();
+    }
+
     private boolean contains(RecipeId recipeId) {
         return this.recipes.containsKey(recipeId);
     }

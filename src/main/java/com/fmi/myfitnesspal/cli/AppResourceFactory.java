@@ -12,6 +12,9 @@ import com.fmi.myfitnesspal.nutrition.mealpool.PersistentMealPool;
 import com.fmi.myfitnesspal.nutrition.recipepool.InMemoryRecipePool;
 import com.fmi.myfitnesspal.nutrition.recipepool.PersistentRecipePool;
 import com.fmi.myfitnesspal.nutrition.recipepool.RecipePool;
+import com.fmi.myfitnesspal.storage.DataStorage;
+import com.fmi.myfitnesspal.storage.DataSyncManager;
+import com.fmi.myfitnesspal.user.CurrentSessionUser;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.userpool.InMemoryUserPool;
 import com.fmi.myfitnesspal.user.userpool.PersistentUserPool;
@@ -34,6 +37,7 @@ import org.external.storage.strategy.UserPoolMappingStrategy;
 import org.external.storage.strategy.WaterDiaryMappingStrategy;
 
 import java.nio.file.Path;
+import java.util.Optional;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.BASE_DIRECTORY;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.FOOD_DIARY_FILE_NAME;
@@ -53,14 +57,21 @@ public final class AppResourceFactory {
     }
 
     public UserPool createUserPool() {
-        if (persistent) {
-            return new PersistentUserPool(
-                    new InMemoryUserPool(),
-                    new JacksonFileStorage<>(UserPoolJsonFormat.class, new UserPoolMappingStrategy()),
-                    Path.of(BASE_DIRECTORY, USER_POOL_FILE_NAME)
-            );
+        InMemoryUserPool memoryPool = new InMemoryUserPool();
+        DataStorage<UserPool> storage = new JacksonFileStorage<>(
+                UserPoolJsonFormat.class, new UserPoolMappingStrategy());
+        Path path = Path.of(BASE_DIRECTORY, USER_POOL_FILE_NAME);
+
+        if (this.persistent) {
+            return new PersistentUserPool(memoryPool, storage, path);
+        } else {
+            try {
+                storage.load(memoryPool, path);
+            } catch (Exception e) {
+                System.out.println("User pool not loaded!");
+            }
+            return memoryPool;
         }
-        return new InMemoryUserPool();
     }
 
     public WaterDiary createWaterDiary(UserName username) {
@@ -116,5 +127,41 @@ public final class AppResourceFactory {
             );
         }
         return new InMemoryRecipePool();
+    }
+
+    public Optional<DataSyncManager> createDataSyncManager(CurrentSessionUser currentSessionUser,
+                                                           FoodDiary foodDiary, FoodPool foodPool,
+                                                           MealPool mealPool, RecipePool recipePool,
+                                                           WaterDiary waterDiary) {
+
+        if (this.persistent) {
+            return Optional.empty();
+        }
+
+        DataStorage<FoodDiary> foodDiaryStorage = new JacksonFileStorage<>(
+                FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy());
+
+        DataStorage<FoodPool> foodPoolStorage = new JacksonFileStorage<>(
+                FoodPoolJsonFormat.class, new FoodPoolMappingStrategy());
+
+        DataStorage<MealPool> mealPoolStorage = new JacksonFileStorage<>(
+                MealPoolJsonFormat.class, new MealPoolMappingStrategy());
+
+        DataStorage<RecipePool> recipePoolStorage = new JacksonFileStorage<>(
+                RecipePoolJsonFormat.class, new RecipePoolMappingStrategy());
+
+        DataStorage<WaterDiary> waterDiaryStorage = new JacksonFileStorage<>(
+                WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy());
+
+        DataSyncManager manager = new DataSyncManager(
+                currentSessionUser,
+                foodDiary, foodDiaryStorage,
+                foodPool, foodPoolStorage,
+                mealPool, mealPoolStorage,
+                recipePool, recipePoolStorage,
+                waterDiary, waterDiaryStorage
+        );
+
+        return Optional.of(manager);
     }
 }

@@ -39,6 +39,13 @@ public final class PersistentRecipePool implements RecipePool {
         return memoryRecipePool.getAllRecipes();
     }
 
+    @Override
+    public void clear() {
+        this.memoryRecipePool.clear();
+
+        saveToFile();
+    }
+
     private void saveToFile() {
         try {
             recipeStorage.save(this.memoryRecipePool, filePath);

@@ -28,4 +28,9 @@ public final class ProxyRecipePool implements RecipePool {
     public Collection<Recipe> getAllRecipes() {
         return recipePoolManager.getActiveResource().getAllRecipes();
     }
+
+    @Override
+    public void clear() {
+        this.recipePoolManager.getActiveResource().clear();
+    }
 }

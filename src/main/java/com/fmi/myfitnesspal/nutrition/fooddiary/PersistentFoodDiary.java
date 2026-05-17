@@ -117,6 +117,13 @@ public final class PersistentFoodDiary implements FoodDiary {
         return memoryFoodDiary.getAllConsumedRecipes();
     }
 
+    @Override
+    public void clear() {
+        this.memoryFoodDiary.clear();
+
+        saveToFile();
+    }
+
     private void saveToFile() {
         try {
             consumedFoodStorage.save(memoryFoodDiary, filePath);
