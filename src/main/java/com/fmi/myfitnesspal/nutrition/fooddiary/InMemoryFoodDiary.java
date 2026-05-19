@@ -12,6 +12,7 @@ import com.fmi.myfitnesspal.nutrition.meal.MealId;
 import com.fmi.myfitnesspal.nutrition.recipe.Recipe;
 import com.fmi.myfitnesspal.nutrition.recipe.RecipeEntry;
 import com.fmi.myfitnesspal.nutrition.recipe.RecipeId;
+import com.fmi.myfitnesspal.storage.sync.ClearableContainer;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ import java.util.Map;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.EMPTY_WEEK_ENTRY_IN_DIARY_MESSAGE;
 
-public final class InMemoryFoodDiary implements FoodDiary {
+public final class InMemoryFoodDiary implements FoodDiary, ClearableContainer {
     private final Map<LocalDate, DailyFoodDiary> diary;
 
     public InMemoryFoodDiary() {
@@ -188,5 +189,10 @@ public final class InMemoryFoodDiary implements FoodDiary {
         if (isEntryAbsent(date)) {
             throw new IllegalArgumentException(GlobalConstants.NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE);
         }
+    }
+
+    @Override
+    public void clear() {
+        this.diary.clear();
     }
 }

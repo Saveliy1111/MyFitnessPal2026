@@ -1,4 +1,4 @@
-package com.fmi.myfitnesspal.storage;
+package org.external.storage.strategy;
 
 import com.fmi.myfitnesspal.nutrition.EatingTime;
 import com.fmi.myfitnesspal.nutrition.food.Food;
@@ -11,7 +11,6 @@ import org.external.storage.dataholder.nutrition.FoodDiaryJsonFormat;
 import org.external.storage.dataholder.nutrition.FoodJsonFormat;
 import org.external.storage.dataholder.nutrition.ConsumedRecipeJsonFormat;
 import org.external.storage.dataholder.nutrition.RecipeJsonFormat;
-import org.external.storage.strategy.FoodDiaryMappingStrategy;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
