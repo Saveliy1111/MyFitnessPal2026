@@ -1,7 +1,7 @@
-package com.fmi.myfitnesspal.command.user.sync;
+package com.fmi.myfitnesspal.command.storage.sync;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.storage.DataSyncManager;
+import com.fmi.myfitnesspal.storage.sync.DataSyncManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

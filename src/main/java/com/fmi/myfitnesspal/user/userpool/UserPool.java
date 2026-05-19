@@ -54,9 +54,4 @@ public interface UserPool {
      * @param updatedUser The User object that is going to be updated.
      */
     void updateUser(User updatedUser);
-
-    /**
-     * Clears all users saved in the pool
-     */
-    void clear();
 }

@@ -36,9 +36,4 @@ public interface RecipePool {
      * @return a {@link Collection} containing all available {@link Recipe} objects.
      */
     Collection<Recipe> getAllRecipes();
-
-    /**
-     * Clears all recipes saved in the pool
-     */
-    void clear();
 }

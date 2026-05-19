@@ -4,6 +4,8 @@ import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.nutrition.foodpool.FoodPool;
 import com.fmi.myfitnesspal.nutrition.mealpool.MealPool;
 import com.fmi.myfitnesspal.nutrition.recipepool.RecipePool;
+import com.fmi.myfitnesspal.storage.sync.FileSyncManager;
+import com.fmi.myfitnesspal.storage.sync.SyncContext;
 import com.fmi.myfitnesspal.user.CurrentSessionUser;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
@@ -31,16 +33,16 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class DataSyncManagerTest {
+class FileSyncManagerTest {
 
     @Mock
     private CurrentSessionUser currentUserMock;
 
-    @Mock private FoodDiary memoryFoodDiaryMock;
-    @Mock private FoodPool memoryFoodPoolMock;
-    @Mock private MealPool memoryMealPoolMock;
-    @Mock private RecipePool memoryRecipePoolMock;
-    @Mock private WaterDiary memoryWaterDiaryMock;
+    @Mock private FoodDiary foodDiaryMock;
+    @Mock private FoodPool foodPoolMock;
+    @Mock private MealPool mealPoolMock;
+    @Mock private RecipePool recipePoolMock;
+    @Mock private WaterDiary waterDiaryMock;
 
     @Mock private DataStorage<FoodDiary> foodDiaryStorageMock;
     @Mock private DataStorage<FoodPool> foodPoolStorageMock;
@@ -48,7 +50,13 @@ class DataSyncManagerTest {
     @Mock private DataStorage<RecipePool> recipePoolStorageMock;
     @Mock private DataStorage<WaterDiary> waterDiaryStorageMock;
 
-    private DataSyncManager dataSyncManager;
+    @Mock private Runnable foodDiaryCleanerMock;
+    @Mock private Runnable foodPoolCleanerMock;
+    @Mock private Runnable mealPoolCleanerMock;
+    @Mock private Runnable recipePoolCleanerMock;
+    @Mock private Runnable waterDiaryCleanerMock;
+
+    private FileSyncManager fileSyncManager;
 
     private User userMock;
     private final String testUsername = "Ivan";
@@ -60,13 +68,13 @@ class DataSyncManagerTest {
 
        lenient().when(userMock.getUserName()).thenReturn(userNameMock);
 
-        dataSyncManager = new DataSyncManager(
+        fileSyncManager = new FileSyncManager(
                 currentUserMock,
-                memoryFoodDiaryMock, foodDiaryStorageMock,
-                memoryFoodPoolMock, foodPoolStorageMock,
-                memoryMealPoolMock, mealPoolStorageMock,
-                memoryRecipePoolMock, recipePoolStorageMock,
-                memoryWaterDiaryMock, waterDiaryStorageMock
+                new SyncContext<>(foodDiaryMock, foodDiaryStorageMock, foodDiaryCleanerMock),
+                new SyncContext<>(foodPoolMock, foodPoolStorageMock, foodPoolCleanerMock),
+                new SyncContext<>(mealPoolMock, mealPoolStorageMock, mealPoolCleanerMock),
+                new SyncContext<>(recipePoolMock, recipePoolStorageMock, recipePoolCleanerMock),
+                new SyncContext<>(waterDiaryMock, waterDiaryStorageMock, waterDiaryCleanerMock)
         );
     }
 
@@ -74,22 +82,22 @@ class DataSyncManagerTest {
     void testExportDataSavesToCorrectPathsForLoggedUser() throws IOException {
         when(currentUserMock.getUser()).thenReturn(userMock);
 
-        dataSyncManager.exportData();
+        fileSyncManager.exportData();
 
         verify(foodDiaryStorageMock, times(1))
-                .save(memoryFoodDiaryMock,
+                .save(foodDiaryMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, FOOD_DIARY_FILE_NAME));
         verify(foodPoolStorageMock, times(1))
-                .save(memoryFoodPoolMock,
+                .save(foodPoolMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, FOOD_POOL_FILE_NAME));
         verify(mealPoolStorageMock, times(1))
-                .save(memoryMealPoolMock,
+                .save(mealPoolMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, MEAL_POOL_FILE_NAME));
         verify(recipePoolStorageMock, times(1))
-                .save(memoryRecipePoolMock,
+                .save(recipePoolMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, RECIPE_POOL_FILE_NAME));
         verify(waterDiaryStorageMock, times(1))
-                .save(memoryWaterDiaryMock,
+                .save(waterDiaryMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, WATER_DIARY_FILE_NAME));
     }
 
@@ -97,10 +105,10 @@ class DataSyncManagerTest {
     void testExportDataSavesToGuestFolderWhenNoUserIsLogged() throws IOException {
         when(currentUserMock.getUser()).thenReturn(null);
 
-        dataSyncManager.exportData();
+        fileSyncManager.exportData();
 
         verify(foodDiaryStorageMock, times(1))
-                .save(memoryFoodDiaryMock,
+                .save(foodDiaryMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, "Guest", FOOD_DIARY_FILE_NAME));
     }
 
@@ -108,28 +116,28 @@ class DataSyncManagerTest {
     void testImportDataClearsMemoryBeforeLoadingData() throws IOException {
         when(currentUserMock.getUser()).thenReturn(userMock);
 
-        dataSyncManager.importData();
+        fileSyncManager.importData();
 
-        verify(memoryFoodDiaryMock, times(1)).clear();
-        verify(memoryFoodPoolMock, times(1)).clear();
-        verify(memoryMealPoolMock, times(1)).clear();
-        verify(memoryRecipePoolMock, times(1)).clear();
-        verify(memoryWaterDiaryMock, times(1)).clear();
+        verify(foodDiaryCleanerMock, times(1)).run();
+        verify(foodPoolCleanerMock, times(1)).run();
+        verify(mealPoolCleanerMock, times(1)).run();
+        verify(recipePoolCleanerMock, times(1)).run();
+        verify(waterDiaryCleanerMock, times(1)).run();
 
         verify(foodDiaryStorageMock, times(1))
-                .load(memoryFoodDiaryMock,
+                .load(foodDiaryMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, FOOD_DIARY_FILE_NAME));
         verify(foodPoolStorageMock, times(1))
-                .load(memoryFoodPoolMock,
+                .load(foodPoolMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, FOOD_POOL_FILE_NAME));
         verify(mealPoolStorageMock, times(1))
-                .load(memoryMealPoolMock,
+                .load(mealPoolMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, MEAL_POOL_FILE_NAME));
         verify(recipePoolStorageMock, times(1))
-                .load(memoryRecipePoolMock,
+                .load(recipePoolMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, RECIPE_POOL_FILE_NAME));
         verify(waterDiaryStorageMock, times(1))
-                .load(memoryWaterDiaryMock,
+                .load(waterDiaryMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, testUsername, WATER_DIARY_FILE_NAME));
     }
 
@@ -137,11 +145,11 @@ class DataSyncManagerTest {
     void testImportDataLoadsFromGuestFolderWhenNoUserIsLogged() throws IOException {
         when(currentUserMock.getUser()).thenReturn(null);
 
-        dataSyncManager.importData();
+        fileSyncManager.importData();
 
-        verify(memoryFoodDiaryMock, times(1)).clear();
+        verify(foodDiaryCleanerMock, times(1)).run();
         verify(foodDiaryStorageMock, times(1))
-                .load(memoryFoodDiaryMock,
+                .load(foodDiaryMock,
                         Path.of(BASE_DIRECTORY, USERS_DIRECTORY, "Guest", FOOD_DIARY_FILE_NAME));
     }
 }

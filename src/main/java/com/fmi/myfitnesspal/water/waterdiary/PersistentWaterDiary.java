@@ -59,13 +59,6 @@ public final class PersistentWaterDiary implements WaterDiary {
         return memoryWaterDiary.getAllRecords();
     }
 
-    @Override
-    public void clear() {
-        this.memoryWaterDiary.clear();
-
-        saveToFile();
-    }
-
     private void saveToFile() {
         try {
             waterStorage.save(memoryWaterDiary, filePath);

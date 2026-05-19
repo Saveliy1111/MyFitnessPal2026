@@ -13,7 +13,10 @@ import com.fmi.myfitnesspal.nutrition.recipepool.InMemoryRecipePool;
 import com.fmi.myfitnesspal.nutrition.recipepool.PersistentRecipePool;
 import com.fmi.myfitnesspal.nutrition.recipepool.RecipePool;
 import com.fmi.myfitnesspal.storage.DataStorage;
-import com.fmi.myfitnesspal.storage.DataSyncManager;
+import com.fmi.myfitnesspal.storage.sync.ClearableContainer;
+import com.fmi.myfitnesspal.storage.sync.DataSyncManager;
+import com.fmi.myfitnesspal.storage.sync.FileSyncManager;
+import com.fmi.myfitnesspal.storage.sync.SyncContext;
 import com.fmi.myfitnesspal.user.CurrentSessionUser;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.userpool.InMemoryUserPool;
@@ -36,6 +39,7 @@ import org.external.storage.strategy.RecipePoolMappingStrategy;
 import org.external.storage.strategy.UserPoolMappingStrategy;
 import org.external.storage.strategy.WaterDiaryMappingStrategy;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Optional;
 
@@ -67,8 +71,8 @@ public final class AppResourceFactory {
         } else {
             try {
                 storage.load(memoryPool, path);
-            } catch (Exception e) {
-                System.out.println("User pool not loaded!");
+            } catch (IOException exception) {
+                System.out.println("User pool not loaded!" + exception.getMessage());
             }
             return memoryPool;
         }
@@ -78,7 +82,7 @@ public final class AppResourceFactory {
         if (persistent) {
             return new PersistentWaterDiary(
                     new InMemoryWaterDiary(),
-                    new JacksonFileStorage<>(WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy()),
+                    getWaterDiaryStorage(),
                     Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), WATER_DIARY_FILE_NAME)
             );
         }
@@ -89,7 +93,7 @@ public final class AppResourceFactory {
         if (persistent) {
             return new PersistentFoodDiary(
                     new InMemoryFoodDiary(),
-                    new JacksonFileStorage<>(FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy()),
+                    getFoodDiaryStorage(),
                     Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), FOOD_DIARY_FILE_NAME)
             );
         }
@@ -100,7 +104,7 @@ public final class AppResourceFactory {
         if (persistent) {
             return new PersistentFoodPool(
                     new InMemoryFoodPool(),
-                    new JacksonFileStorage<>(FoodPoolJsonFormat.class, new FoodPoolMappingStrategy()),
+                    getFoodPoolStorage(),
                     Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), FOOD_POOL_FILE_NAME)
             );
         }
@@ -111,7 +115,7 @@ public final class AppResourceFactory {
         if (persistent) {
             return new PersistentMealPool(
                     new InMemoryMealPool(),
-                    new JacksonFileStorage<>(MealPoolJsonFormat.class, new MealPoolMappingStrategy()),
+                    getMealPoolStorage(),
                     Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), MEAL_POOL_FILE_NAME)
             );
         }
@@ -122,7 +126,7 @@ public final class AppResourceFactory {
         if (persistent) {
             return new PersistentRecipePool(
                     new InMemoryRecipePool(),
-                    new JacksonFileStorage<>(RecipePoolJsonFormat.class, new RecipePoolMappingStrategy()),
+                    getRecipePoolStorage(),
                     Path.of(BASE_DIRECTORY, USERS_DIRECTORY, username.userName(), RECIPE_POOL_FILE_NAME)
             );
         }
@@ -138,30 +142,36 @@ public final class AppResourceFactory {
             return Optional.empty();
         }
 
-        DataStorage<FoodDiary> foodDiaryStorage = new JacksonFileStorage<>(
-                FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy());
 
-        DataStorage<FoodPool> foodPoolStorage = new JacksonFileStorage<>(
-                FoodPoolJsonFormat.class, new FoodPoolMappingStrategy());
-
-        DataStorage<MealPool> mealPoolStorage = new JacksonFileStorage<>(
-                MealPoolJsonFormat.class, new MealPoolMappingStrategy());
-
-        DataStorage<RecipePool> recipePoolStorage = new JacksonFileStorage<>(
-                RecipePoolJsonFormat.class, new RecipePoolMappingStrategy());
-
-        DataStorage<WaterDiary> waterDiaryStorage = new JacksonFileStorage<>(
-                WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy());
-
-        DataSyncManager manager = new DataSyncManager(
+        DataSyncManager manager = new FileSyncManager(
                 currentSessionUser,
-                foodDiary, foodDiaryStorage,
-                foodPool, foodPoolStorage,
-                mealPool, mealPoolStorage,
-                recipePool, recipePoolStorage,
-                waterDiary, waterDiaryStorage
+                new SyncContext<>(foodDiary, getFoodDiaryStorage(), ((ClearableContainer) foodDiary)::clear),
+                new SyncContext<>(foodPool, getFoodPoolStorage(), ((ClearableContainer) foodPool)::clear),
+                new SyncContext<>(mealPool, getMealPoolStorage(), ((ClearableContainer) mealPool)::clear),
+                new SyncContext<>(recipePool, getRecipePoolStorage(), ((ClearableContainer) recipePool)::clear),
+                new SyncContext<>(waterDiary, getWaterDiaryStorage(), ((ClearableContainer) waterDiary)::clear)
         );
 
         return Optional.of(manager);
+    }
+
+    private DataStorage<FoodDiary> getFoodDiaryStorage() {
+        return new JacksonFileStorage<>(FoodDiaryJsonFormat.class, new FoodDiaryMappingStrategy());
+    }
+
+    private DataStorage<FoodPool> getFoodPoolStorage() {
+        return new JacksonFileStorage<>(FoodPoolJsonFormat.class, new FoodPoolMappingStrategy());
+    }
+
+    private DataStorage<MealPool> getMealPoolStorage() {
+        return new JacksonFileStorage<>(MealPoolJsonFormat.class, new MealPoolMappingStrategy());
+    }
+
+    private DataStorage<RecipePool> getRecipePoolStorage() {
+        return new JacksonFileStorage<>(RecipePoolJsonFormat.class, new RecipePoolMappingStrategy());
+    }
+
+    private DataStorage<WaterDiary> getWaterDiaryStorage() {
+        return new JacksonFileStorage<>(WaterDiaryJsonFormat.class, new WaterDiaryMappingStrategy());
     }
 }

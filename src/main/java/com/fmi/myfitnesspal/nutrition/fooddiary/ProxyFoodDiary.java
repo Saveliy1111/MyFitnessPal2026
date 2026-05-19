@@ -11,13 +11,14 @@ import com.fmi.myfitnesspal.nutrition.meal.MealId;
 import com.fmi.myfitnesspal.nutrition.recipe.Recipe;
 import com.fmi.myfitnesspal.nutrition.recipe.RecipeEntry;
 import com.fmi.myfitnesspal.nutrition.recipe.RecipeId;
+import com.fmi.myfitnesspal.storage.sync.ClearableContainer;
 import com.fmi.myfitnesspal.user.observer.UserBoundResource;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-public final class ProxyFoodDiary implements FoodDiary {
+public final class ProxyFoodDiary implements FoodDiary, ClearableContainer {
     private final UserBoundResource<FoodDiary> foodDiaryManager;
 
     public ProxyFoodDiary(UserBoundResource<FoodDiary> foodDiaryManager) {
@@ -107,6 +108,9 @@ public final class ProxyFoodDiary implements FoodDiary {
 
     @Override
     public void clear() {
-        this.foodDiaryManager.getActiveResource().clear();
+        FoodDiary currentFoodDiary = foodDiaryManager.getActiveResource();
+        if (currentFoodDiary instanceof ClearableContainer clearableDiary) {
+            clearableDiary.clear();
+        }
     }
 }

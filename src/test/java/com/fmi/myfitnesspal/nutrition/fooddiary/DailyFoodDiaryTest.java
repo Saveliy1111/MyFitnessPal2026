@@ -33,7 +33,7 @@ public final class DailyFoodDiaryTest {
     private Food secondFood;
     private Meal firstMeal;
     private Meal secondMeal;
-    private Recipe firstRecipe; // Ново поле за тест на рецепти
+    private Recipe firstRecipe;
 
     @BeforeEach
     public void setUp() {
@@ -160,6 +160,16 @@ public final class DailyFoodDiaryTest {
     }
 
     @Test
+    public void testRemoveRecipeThrowsExceptionWhenRecipeIsMissing() {
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstRecipe, 1.0);
+        Recipe secondRecipe = new Recipe(new RecipeId("Waffles"), 2.0);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> dailyFoodDiary.removeRecipe(EatingTime.BREAKFAST, secondRecipe.getId()),
+                "should throw, this recipe was not consumed");
+    }
+
+    @Test
     public void testGetDailyCaloriesAndMacronutrients() {
         dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstFood, 1.0);
         dailyFoodDiary.addNutritionElement(EatingTime.LUNCH, firstMeal, 1.0);
@@ -197,5 +207,50 @@ public final class DailyFoodDiaryTest {
         dailyFoodDiary.addNutritionElement(EatingTime.LUNCH, firstFood, 1.0);
 
         assertThrows(IllegalArgumentException.class, () -> dailyFoodDiary.getDailyCaloriesByEatingTime(null));
+    }
+
+    @Test
+    public void testLambdasAndGettersWithMixedElementTypes() {
+        Recipe secondRecipe = new Recipe(new RecipeId("Waffles"), 2.0);
+
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstFood, 1.0);
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstMeal, 1.0);
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, firstRecipe, 1.0);
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, secondFood, 1.0);
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, secondMeal, 1.0);
+        dailyFoodDiary.addNutritionElement(EatingTime.BREAKFAST, secondRecipe, 1.0);
+
+
+        List<Food> foods = dailyFoodDiary.getFoodsByEatingTime(EatingTime.BREAKFAST);
+        assertEquals(2, foods.size());
+
+        List<Meal> meals = dailyFoodDiary.getMealsByEatingTime(EatingTime.BREAKFAST);
+        assertEquals(2, meals.size());
+
+        List<Recipe> recipes = dailyFoodDiary.getRecipesByEatingTime(EatingTime.BREAKFAST);
+        assertEquals(2, recipes.size());
+
+        dailyFoodDiary.removeFood(EatingTime.BREAKFAST, firstFood.getId());
+        dailyFoodDiary.removeMeal(EatingTime.BREAKFAST, firstMeal.getId());
+        dailyFoodDiary.removeRecipe(EatingTime.BREAKFAST, firstRecipe.getId());
+
+        assertEquals(1, dailyFoodDiary.getFoodsByEatingTime(EatingTime.BREAKFAST).size());
+        assertEquals(1, dailyFoodDiary.getMealsByEatingTime(EatingTime.BREAKFAST).size());
+        assertEquals(1, dailyFoodDiary.getRecipesByEatingTime(EatingTime.BREAKFAST).size());
+    }
+
+    @Test
+    public void testRemoveMethodsThrowExceptionWhenArgumentsAreNull() {
+        assertThrows(IllegalArgumentException.class,
+                () -> dailyFoodDiary.removeFood(null, firstFood.getId()));
+        assertThrows(IllegalArgumentException.class, () -> dailyFoodDiary.removeFood(EatingTime.BREAKFAST, null));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> dailyFoodDiary.removeMeal(null, firstMeal.getId()));
+        assertThrows(IllegalArgumentException.class, () -> dailyFoodDiary.removeMeal(EatingTime.BREAKFAST, null));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> dailyFoodDiary.removeRecipe(null, firstRecipe.getId()));
+        assertThrows(IllegalArgumentException.class, () -> dailyFoodDiary.removeRecipe(EatingTime.BREAKFAST, null));
     }
 }

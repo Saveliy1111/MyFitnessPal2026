@@ -1,6 +1,7 @@
 package com.fmi.myfitnesspal.water.waterdiary;
 
 import com.fmi.myfitnesspal.exception.WaterNotLoggedException;
+import com.fmi.myfitnesspal.storage.sync.ClearableContainer;
 import com.fmi.myfitnesspal.water.Portion;
 import com.fmi.myfitnesspal.water.Water;
 import com.fmi.myfitnesspal.water.WaterIntakeEntry;
@@ -12,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-public final class InMemoryWaterDiary implements WaterDiary {
+public final class InMemoryWaterDiary implements WaterDiary, ClearableContainer {
     private final Map<LocalDate, Water> diary;
 
     public InMemoryWaterDiary() {

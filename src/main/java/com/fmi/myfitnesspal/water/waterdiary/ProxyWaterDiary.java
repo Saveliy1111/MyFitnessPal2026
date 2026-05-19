@@ -1,6 +1,7 @@
 package com.fmi.myfitnesspal.water.waterdiary;
 
 import com.fmi.myfitnesspal.exception.WaterNotLoggedException;
+import com.fmi.myfitnesspal.storage.sync.ClearableContainer;
 import com.fmi.myfitnesspal.user.observer.UserBoundResource;
 import com.fmi.myfitnesspal.water.Portion;
 import com.fmi.myfitnesspal.water.WaterIntakeEntry;
@@ -8,7 +9,7 @@ import com.fmi.myfitnesspal.water.WaterIntakeEntry;
 import java.time.LocalDate;
 import java.util.List;
 
-public final class ProxyWaterDiary implements WaterDiary {
+public final class ProxyWaterDiary implements WaterDiary, ClearableContainer {
     private final UserBoundResource<WaterDiary> waterDiaryManager;
 
     public ProxyWaterDiary(UserBoundResource<WaterDiary> waterDiaryManager) {
@@ -48,6 +49,9 @@ public final class ProxyWaterDiary implements WaterDiary {
 
     @Override
     public void clear() {
-        this.waterDiaryManager.getActiveResource().clear();
+        WaterDiary currentWaterDiary = this.waterDiaryManager.getActiveResource();
+        if (currentWaterDiary instanceof ClearableContainer clearableDiary) {
+            clearableDiary.clear();
+        }
     }
 }

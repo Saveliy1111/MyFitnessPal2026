@@ -1,7 +1,7 @@
-package com.fmi.myfitnesspal.command.user.sync;
+package com.fmi.myfitnesspal.command.storage.sync;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.storage.DataSyncManager;
+import com.fmi.myfitnesspal.storage.sync.DataSyncManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -52,8 +52,11 @@ class ImportDataCommandTest {
         doThrow(new IOException(errorMessage)).when(syncManagerMock).importData();
 
         String resultMessage = importDataCommand.execute(List.of());
+        String expectedMessage = "Failed to import data: " + errorMessage
+                + ". WARNING: The import process failed mid-execution."
+                + " The current session state may be corrupt or incomplete.";
 
-        assertEquals("Failed to import data: " + errorMessage, resultMessage);
+        assertEquals(expectedMessage, resultMessage);
         verify(syncManagerMock, times(1)).importData();
     }
 

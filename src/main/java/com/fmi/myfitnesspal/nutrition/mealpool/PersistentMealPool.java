@@ -38,13 +38,6 @@ public final class PersistentMealPool implements MealPool {
         return memoryMealPool.getAllMeals();
     }
 
-    @Override
-    public void clear() {
-        this.memoryMealPool.clear();
-
-        saveToFile();
-    }
-
     private void saveToFile() {
         try {
             mealStorage.save(this.memoryMealPool, filePath);

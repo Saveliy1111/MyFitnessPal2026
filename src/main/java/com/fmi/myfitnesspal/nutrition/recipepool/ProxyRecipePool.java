@@ -2,11 +2,12 @@ package com.fmi.myfitnesspal.nutrition.recipepool;
 
 import com.fmi.myfitnesspal.nutrition.recipe.Recipe;
 import com.fmi.myfitnesspal.nutrition.recipe.RecipeId;
+import com.fmi.myfitnesspal.storage.sync.ClearableContainer;
 import com.fmi.myfitnesspal.user.observer.UserBoundResource;
 
 import java.util.Collection;
 
-public final class ProxyRecipePool implements RecipePool {
+public final class ProxyRecipePool implements RecipePool, ClearableContainer {
 
     private final UserBoundResource<RecipePool> recipePoolManager;
 
@@ -31,6 +32,9 @@ public final class ProxyRecipePool implements RecipePool {
 
     @Override
     public void clear() {
-        this.recipePoolManager.getActiveResource().clear();
+        RecipePool currentRecipePool = this.recipePoolManager.getActiveResource();
+        if (currentRecipePool instanceof ClearableContainer clearablePool) {
+            clearablePool.clear();
+        }
     }
 }

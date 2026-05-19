@@ -3,12 +3,13 @@ package com.fmi.myfitnesspal.nutrition.foodpool;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.nutrition.food.Food;
 import com.fmi.myfitnesspal.nutrition.food.FoodId;
+import com.fmi.myfitnesspal.storage.sync.ClearableContainer;
 
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-public final class InMemoryFoodPool implements FoodPool {
+public final class InMemoryFoodPool implements FoodPool, ClearableContainer {
 
     private final Map<FoodId, Food> foods;
 

@@ -1,20 +1,20 @@
-package com.fmi.myfitnesspal.command.user.sync;
+package com.fmi.myfitnesspal.command.storage.sync;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.storage.DataSyncManager;
+import com.fmi.myfitnesspal.storage.sync.DataSyncManager;
 
 import java.io.IOException;
 import java.util.List;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NO_ARGUMENTS_REQUIRED_MESSAGE;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_IMPORTED_DATA;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_EXPORTED_DATA;
 
-public final class ImportDataCommand implements ExecutableCommand {
-    private static final String COMMAND_NAME = "import-data";
+public final class ExportDataCommand implements ExecutableCommand {
+    private static final String COMMAND_NAME = "export-data";
     private final DataSyncManager syncManager;
 
-    public ImportDataCommand(DataSyncManager syncManager) {
+    public ExportDataCommand(DataSyncManager syncManager) {
         this.syncManager = syncManager;
     }
 
@@ -25,10 +25,10 @@ public final class ImportDataCommand implements ExecutableCommand {
         }
 
         try {
-            this.syncManager.importData();
-            return SUCCESSFULLY_IMPORTED_DATA;
+            this.syncManager.exportData();
+            return SUCCESSFULLY_EXPORTED_DATA;
         } catch (IOException exception) {
-            return "Failed to import data: " + exception.getMessage();
+            return "Failed to export data: " + exception.getMessage();
         }
     }
 

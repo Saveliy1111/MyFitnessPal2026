@@ -39,13 +39,6 @@ public final class PersistentFoodPool implements FoodPool {
         return memoryFoodPool.getAllFoods();
     }
 
-    @Override
-    public void clear() {
-        this.memoryFoodPool.clear();
-
-        saveToFile();
-    }
-
     private void saveToFile() {
         try {
             createdFoodsStorage.save(memoryFoodPool, filePath);

@@ -36,9 +36,4 @@ public interface MealPool {
      * @return a {@link Collection} containing all available {@link Meal} objects.
      */
     Collection<Meal> getAllMeals();
-
-    /**
-     * Clears all meals saved in the pool
-     */
-    void clear();
 }

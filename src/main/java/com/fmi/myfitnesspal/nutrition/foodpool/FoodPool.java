@@ -36,9 +36,4 @@ public interface FoodPool {
      * @return a {@link Collection} containing all available {@link Food} objects.
      */
     Collection<Food> getAllFoods();
-
-    /**
-     * Clears all foods saved in the pool
-     */
-    void clear();
 }
