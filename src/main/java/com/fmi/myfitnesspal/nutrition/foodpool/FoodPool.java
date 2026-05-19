@@ -13,24 +13,27 @@ public interface FoodPool {
     /**
      * Adds a new food to the pool.
      *
-     * @param foodToAdd the food object to add
-     * @throws IllegalArgumentException if the food already exists
+     * @param toAdd the {@link Food} to be added to the pool.
+     * @throws IllegalArgumentException if the food is null or if food
+     * with the same ID already exists in the pool.
      */
-    void addFood(Food foodToAdd);
+    void addFood(Food toAdd);
 
     /**
-     * Retrieves a specific food by its ID.
+     * Retrieves a specific food from the pool based on its unique identifier.
      *
-     * @param targetId the ID of the food to retrieve
-     * @return the requested Food object
-     * @throws IllegalArgumentException if the food does not exist
+     * @param targetId the {@link FoodId} of the recipe to retrieve.
+     * @return the requested {@link Food}.
+     * @throws IllegalArgumentException if no food with the specified ID exists in the pool.
      */
     Food getFood(FoodId targetId);
 
     /**
-     * Retrieves all foods currently stored in the pool.
+     * Retrieves all stored foods.
+     * The returned collection should typically be unmodifiable to protect
+     * the internal state of the pool from external modifications.
      *
-     * @return a collection of all Food objects
+     * @return a {@link Collection} containing all available {@link Food} objects.
      */
     Collection<Food> getAllFoods();
 }

@@ -1,11 +1,10 @@
-package com.fmi.myfitnesspal.storage;
+package org.external.storage.strategy;
 
 import com.fmi.myfitnesspal.water.WaterIntakeEntry;
 import com.fmi.myfitnesspal.water.waterdiary.InMemoryWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
 import org.external.storage.dataholder.water.WaterDiaryJsonFormat;
 import org.external.storage.dataholder.water.WaterJsonFormat;
-import org.external.storage.strategy.WaterDiaryMappingStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
