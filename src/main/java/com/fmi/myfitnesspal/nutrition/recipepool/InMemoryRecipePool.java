@@ -3,12 +3,13 @@ package com.fmi.myfitnesspal.nutrition.recipepool;
 import com.fmi.myfitnesspal.constants.GlobalConstants;
 import com.fmi.myfitnesspal.nutrition.recipe.Recipe;
 import com.fmi.myfitnesspal.nutrition.recipe.RecipeId;
+import com.fmi.myfitnesspal.storage.sync.ClearableContainer;
 
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-public final class InMemoryRecipePool implements RecipePool {
+public final class InMemoryRecipePool implements RecipePool, ClearableContainer {
 
     private final Map<RecipeId, Recipe> recipes;
 
@@ -35,6 +36,11 @@ public final class InMemoryRecipePool implements RecipePool {
     @Override
     public Collection<Recipe> getAllRecipes() {
         return this.recipes.values();
+    }
+
+    @Override
+    public void clear() {
+        this.recipes.clear();
     }
 
     private boolean contains(RecipeId recipeId) {

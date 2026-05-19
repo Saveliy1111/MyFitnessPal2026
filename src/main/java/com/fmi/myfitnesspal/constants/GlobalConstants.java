@@ -42,6 +42,7 @@ public final class GlobalConstants {
     public static final String NO_RECIPES_LOGGED_MESSAGE = "There are no recipes logged for this date";
 
     public static final String NOT_VALID_ARGUMENTS_COUNT_MESSAGE = "Arguments count not right!";
+    public static final String NO_ARGUMENTS_REQUIRED_MESSAGE = "This command does not require arguments!";
     public static final String NOT_EXISTING_DATE_IN_FOOD_DIARY_MESSAGE = "There is no such date in your food diary!";
     public static final String NOT_EXISTING_DATE_IN_EXERCISE_DIARY_MESSAGE
             = "There is no such date in your exercise diary!";
@@ -73,4 +74,8 @@ public final class GlobalConstants {
 
     public static final int RECIPE_BASE_ARGUMENTS_COUNT = 2;
     public static final int MIN_RECIPE_ARGUMENTS = RECIPE_BASE_ARGUMENTS_COUNT + ARGUMENTS_PER_INGREDIENT;
+
+    public static final String SUCCESSFULLY_EXPORTED_DATA = "Successfully exported session data to your files.";
+    public static final String SUCCESSFULLY_IMPORTED_DATA
+            = "Successfully imported data from your files. Current session is overwritten.";
 }
