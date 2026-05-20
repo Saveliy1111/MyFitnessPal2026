@@ -33,6 +33,7 @@ import com.fmi.myfitnesspal.command.nutrition.food.ShowFoodsCommand;
 import com.fmi.myfitnesspal.command.nutrition.meal.ShowMealsCommand;
 import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.parser.WeekDateParser;
+import com.fmi.myfitnesspal.command.user.LogoutCommand;
 import com.fmi.myfitnesspal.command.user.goal.CheckCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.CreateUserCommand;
 import com.fmi.myfitnesspal.command.user.goal.SetCalorieGoalCommand;
@@ -73,6 +74,7 @@ import java.util.Scanner;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_CALORIES_PIE_CHART_COMMAND_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_MACROS_PIE_CHART_COMMAND_NAME;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.GUEST_USERNAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME;
 
 
@@ -106,7 +108,7 @@ public final class MyFitnessPalApp {
 
         this.userPool = factory.createUserPool();
 
-        UserName initialUser = new UserName("Guest");
+        UserName initialUser = new UserName(GUEST_USERNAME);
         UserBoundResource<WaterDiary> waterDiaryManager
                 = new UserBoundResource<>(initialUser, factory::createWaterDiary);
         UserBoundResource<FoodDiary> foodDiaryManager
@@ -211,5 +213,7 @@ public final class MyFitnessPalApp {
             registry.addCommand(new ImportDataCommand(dataSyncManager));
             registry.addCommand(new ExportDataCommand(dataSyncManager));
         });
+
+        registry.addCommand(new LogoutCommand(this.currentSessionUser, this.userSessionListeners));
     }
 }
