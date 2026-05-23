@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.util.List;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NO_ARGUMENTS_REQUIRED_MESSAGE;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_IMPORTED_DATA;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_IMPORTED_DATA_MESSAGE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.doThrow;
@@ -33,7 +33,7 @@ class ImportDataCommandTest {
     void testExecuteSuccessfullyImportsData() throws Exception {
         String resultMessage = importDataCommand.execute(List.of());
 
-        assertEquals(SUCCESSFULLY_IMPORTED_DATA, resultMessage);
+        assertEquals(SUCCESSFULLY_IMPORTED_DATA_MESSAGE, resultMessage);
         verify(syncManagerMock, times(1)).importData();
     }
 

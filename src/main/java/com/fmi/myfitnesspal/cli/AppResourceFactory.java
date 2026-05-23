@@ -17,7 +17,7 @@ import com.fmi.myfitnesspal.storage.sync.ClearableContainer;
 import com.fmi.myfitnesspal.storage.sync.DataSyncManager;
 import com.fmi.myfitnesspal.storage.sync.FileSyncManager;
 import com.fmi.myfitnesspal.storage.sync.SyncContext;
-import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserSessionManager;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.userpool.InMemoryUserPool;
 import com.fmi.myfitnesspal.user.userpool.PersistentUserPool;
@@ -133,7 +133,7 @@ public final class AppResourceFactory {
         return new InMemoryRecipePool();
     }
 
-    public Optional<DataSyncManager> createDataSyncManager(CurrentSessionUser currentSessionUser,
+    public Optional<DataSyncManager> createDataSyncManager(UserSessionManager userSessionManager,
                                                            FoodDiary foodDiary, FoodPool foodPool,
                                                            MealPool mealPool, RecipePool recipePool,
                                                            WaterDiary waterDiary) {
@@ -144,7 +144,7 @@ public final class AppResourceFactory {
 
 
         DataSyncManager manager = new FileSyncManager(
-                currentSessionUser,
+                userSessionManager,
                 new SyncContext<>(foodDiary, getFoodDiaryStorage(), ((ClearableContainer) foodDiary)::clear),
                 new SyncContext<>(foodPool, getFoodPoolStorage(), ((ClearableContainer) foodPool)::clear),
                 new SyncContext<>(mealPool, getMealPoolStorage(), ((ClearableContainer) mealPool)::clear),

@@ -12,6 +12,8 @@ import java.util.Optional;
 public final class User {
 
     private final UserName userName;
+    private final UserPassword password;
+
     private final Height height;
     private final Weight weight;
     private final int age;
@@ -23,6 +25,10 @@ public final class User {
 
     public UserName getUserName() {
         return this.userName;
+    }
+
+    public UserPassword getPassword() {
+        return this.password;
     }
 
     public Height getHeight() {
@@ -53,12 +59,13 @@ public final class User {
         return this.dailyCalorieGoal;
     }
 
-    public static UserBuilder builder(UserName userName, Height height, Weight weight, int age, Sex sex) {
-        return new UserBuilder(userName, height, weight, age, sex);
+    public static UserBuilder builder(UserName userName, UserPassword password,
+                                      Height height, Weight weight, int age, Sex sex) {
+        return new UserBuilder(userName, password, height, weight, age, sex);
     }
 
     public UserBuilder toBuilder() {
-        return new UserBuilder(this.userName, this.height, this.weight, this.age, this.sex)
+        return new UserBuilder(this.userName, this.password, this.height, this.weight, this.age, this.sex)
                 .setCountry(this.country)
                 .setActivityLevel(this.activityLevel)
                 .setDailyCalorieGoal(this.dailyCalorieGoal);
@@ -66,6 +73,7 @@ public final class User {
 
     private User(UserBuilder builder) {
         this.userName = builder.userName;
+        this.password = builder.password;
         this.height = builder.height;
         this.weight = builder.weight;
         this.age = builder.age;
@@ -77,6 +85,7 @@ public final class User {
 
     public static final class UserBuilder {
         private final UserName userName;
+        private UserPassword password;
         private final Height height;
         private final Weight weight;
         private final int age;
@@ -86,8 +95,9 @@ public final class User {
         private Optional<ActivityLevel> activityLevel = Optional.empty();
         private Optional<Integer> dailyCalorieGoal = Optional.empty();
 
-        private UserBuilder(UserName userName, Height height, Weight weight, int age, Sex sex) {
+        private UserBuilder(UserName userName, UserPassword password, Height height, Weight weight, int age, Sex sex) {
             this.userName = Objects.requireNonNull(userName, "UserName cannot be null");
+            this.password = Objects.requireNonNull(password, "Password cannot be null");
             this.height = Objects.requireNonNull(height, "Height cannot be null");
             this.weight = Objects.requireNonNull(weight, "Weight cannot be null");
             this.sex = Objects.requireNonNull(sex, "Sex cannot be null");
@@ -96,6 +106,11 @@ public final class User {
                 throw new IllegalArgumentException("Age must be positive");
             }
             this.age = age;
+        }
+
+        public UserBuilder setPassword(UserPassword password) {
+            this.password = Objects.requireNonNull(password, "Password cannot be null");
+            return this;
         }
 
         public UserBuilder setCountry(Optional<Country> country) {

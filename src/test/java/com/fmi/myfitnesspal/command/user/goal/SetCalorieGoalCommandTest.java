@@ -1,10 +1,11 @@
 package com.fmi.myfitnesspal.command.user.goal;
 
+import com.fmi.myfitnesspal.user.UserPassword;
 import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
-import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserSessionManager;
 import com.fmi.myfitnesspal.user.goal.GoalType;
 import com.fmi.myfitnesspal.user.height.Height;
 import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
@@ -33,7 +34,7 @@ import static org.mockito.Mockito.when;
 public class SetCalorieGoalCommandTest {
 
     @Mock
-    private CurrentSessionUser currentSessionUserMock;
+    private UserSessionManager userSessionManagerMock;
 
     @Mock
     private CalorieIntakeCalculator calorieCalculatorMock;
@@ -46,14 +47,16 @@ public class SetCalorieGoalCommandTest {
 
     private final Height dummyHeight = new Height(180, LengthMeasurementUnit.CENTIMETER);
     private final Weight dummyWeight = new Weight(80, WeightMeasurementUnit.KILOGRAM);
+    private final UserName dummyUsername = new UserName("testUser");
+    private final UserPassword dummyPassword = UserPassword.fromRawPassword("StrongPass1!");
 
     @Test
     void testExecuteWithValidArgumentsShouldSetGoalAndUpdatePool() throws InvalidCommandException {
         List<String> arguments = List.of("LOSE_WEIGHT");
-        User validUser = User.builder(new UserName("testUser"), dummyHeight, dummyWeight, 25, Sex.MALE)
+        User validUser = User.builder(dummyUsername, dummyPassword, dummyHeight, dummyWeight, 25, Sex.MALE)
                 .build();
 
-        when(currentSessionUserMock.getUser()).thenReturn(validUser);
+        when(userSessionManagerMock.getCurrentUser()).thenReturn(validUser);
         when(calorieCalculatorMock.getTargetCaloriesBy(Sex.MALE, GoalType.LOSE_WEIGHT)).thenReturn(2000);
 
         String result = setCalorieGoalCommand.execute(arguments);
@@ -69,7 +72,7 @@ public class SetCalorieGoalCommandTest {
     @Test
     void testExecuteShouldThrowExceptionWhenNoActiveUserSession() {
         List<String> arguments = List.of("LOSE_WEIGHT");
-        when(currentSessionUserMock.getUser()).thenReturn(null);
+        when(userSessionManagerMock.getCurrentUser()).thenReturn(null);
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
                 () -> setCalorieGoalCommand.execute(arguments));
@@ -84,17 +87,17 @@ public class SetCalorieGoalCommandTest {
 
         assertThrows(InvalidCommandException.class, () -> setCalorieGoalCommand.execute(invalidArguments));
         verifyNoInteractions(calorieCalculatorMock);
-        verifyNoInteractions(currentSessionUserMock);
+        verifyNoInteractions(userSessionManagerMock);
         verifyNoInteractions(userPoolMock);
     }
 
     @Test
     void testExecuteShouldThrowInvalidCommandExceptionWhenInvalidGoalType() {
         List<String> arguments = List.of("FLY_IN_SPACE");
-        User validUser = User.builder(new UserName("testUser"), dummyHeight, dummyWeight, 25, Sex.MALE)
+        User validUser = User.builder(dummyUsername, dummyPassword, dummyHeight, dummyWeight, 25, Sex.MALE)
                 .build();
 
-        when(currentSessionUserMock.getUser()).thenReturn(validUser);
+        when(userSessionManagerMock.getCurrentUser()).thenReturn(validUser);
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
                 () -> setCalorieGoalCommand.execute(arguments));

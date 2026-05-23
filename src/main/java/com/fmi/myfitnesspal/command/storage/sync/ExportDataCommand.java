@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.List;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NO_ARGUMENTS_REQUIRED_MESSAGE;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_EXPORTED_DATA;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_EXPORTED_DATA_MESSAGE;
 
 public final class ExportDataCommand implements ExecutableCommand {
     private static final String COMMAND_NAME = "export-data";
@@ -26,7 +26,7 @@ public final class ExportDataCommand implements ExecutableCommand {
 
         try {
             this.syncManager.exportData();
-            return SUCCESSFULLY_EXPORTED_DATA;
+            return SUCCESSFULLY_EXPORTED_DATA_MESSAGE;
         } catch (IOException exception) {
             return "Failed to export data: " + exception.getMessage();
         }

@@ -4,7 +4,7 @@ import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.nutrition.foodpool.FoodPool;
 import com.fmi.myfitnesspal.nutrition.mealpool.MealPool;
 import com.fmi.myfitnesspal.nutrition.recipepool.RecipePool;
-import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserSessionManager;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
 
@@ -21,7 +21,7 @@ import static com.fmi.myfitnesspal.constants.GlobalConstants.WATER_DIARY_FILE_NA
 import static com.fmi.myfitnesspal.utility.validator.Validator.requireNotNull;
 
 public final class FileSyncManager implements DataSyncManager {
-    private final CurrentSessionUser currentUser;
+    private final UserSessionManager currentUser;
 
     private final SyncContext<FoodDiary> foodDiaryContext;
     private final SyncContext<FoodPool> foodPoolContext;
@@ -29,7 +29,7 @@ public final class FileSyncManager implements DataSyncManager {
     private final SyncContext<RecipePool> recipePoolContext;
     private final SyncContext<WaterDiary> waterDiaryContext;
 
-    public FileSyncManager(CurrentSessionUser currentUser,
+    public FileSyncManager(UserSessionManager currentUser,
                            SyncContext<FoodDiary> foodDiaryContext,
                            SyncContext<FoodPool> foodPoolContext,
                            SyncContext<MealPool> mealPoolContext,
@@ -80,7 +80,7 @@ public final class FileSyncManager implements DataSyncManager {
     }
 
     private String getActiveUsername() {
-        User activeUser = this.currentUser.getUser();
+        User activeUser = this.currentUser.getCurrentUser();
 
         if (activeUser == null) {
             return "Guest";
