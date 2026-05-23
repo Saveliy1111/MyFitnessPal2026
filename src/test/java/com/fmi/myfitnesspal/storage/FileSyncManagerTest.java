@@ -6,7 +6,7 @@ import com.fmi.myfitnesspal.nutrition.mealpool.MealPool;
 import com.fmi.myfitnesspal.nutrition.recipepool.RecipePool;
 import com.fmi.myfitnesspal.storage.sync.FileSyncManager;
 import com.fmi.myfitnesspal.storage.sync.SyncContext;
-import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserSessionManager;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
@@ -36,7 +36,7 @@ import static org.mockito.Mockito.when;
 class FileSyncManagerTest {
 
     @Mock
-    private CurrentSessionUser currentUserMock;
+    private UserSessionManager currentUserMock;
 
     @Mock private FoodDiary foodDiaryMock;
     @Mock private FoodPool foodPoolMock;
@@ -80,7 +80,7 @@ class FileSyncManagerTest {
 
     @Test
     void testExportDataSavesToCorrectPathsForLoggedUser() throws IOException {
-        when(currentUserMock.getUser()).thenReturn(userMock);
+        when(currentUserMock.getCurrentUser()).thenReturn(userMock);
 
         fileSyncManager.exportData();
 
@@ -103,7 +103,7 @@ class FileSyncManagerTest {
 
     @Test
     void testExportDataSavesToGuestFolderWhenNoUserIsLogged() throws IOException {
-        when(currentUserMock.getUser()).thenReturn(null);
+        when(currentUserMock.getCurrentUser()).thenReturn(null);
 
         fileSyncManager.exportData();
 
@@ -114,7 +114,7 @@ class FileSyncManagerTest {
 
     @Test
     void testImportDataClearsMemoryBeforeLoadingData() throws IOException {
-        when(currentUserMock.getUser()).thenReturn(userMock);
+        when(currentUserMock.getCurrentUser()).thenReturn(userMock);
 
         fileSyncManager.importData();
 
@@ -143,7 +143,7 @@ class FileSyncManagerTest {
 
     @Test
     void testImportDataLoadsFromGuestFolderWhenNoUserIsLogged() throws IOException {
-        when(currentUserMock.getUser()).thenReturn(null);
+        when(currentUserMock.getCurrentUser()).thenReturn(null);
 
         fileSyncManager.importData();
 

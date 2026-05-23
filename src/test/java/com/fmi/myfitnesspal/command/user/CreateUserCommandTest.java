@@ -12,6 +12,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
+import static com.fmi.myfitnesspal.constants.GlobalConstants.INVALID_USERNAME_FORMAT_MESSAGE;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.NO_DIGIT_FOUND_IN_PASSWORD_MESSAGE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -35,7 +37,8 @@ class CreateUserCommandTest {
     @Test
     void testExecuteSuccessfullyCreatesUser() throws InvalidCommandException {
         List<String> validArguments = List.of(
-                "Ivan_123", "180", "CENTIMETER", "80", "KILOGRAM", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
+                "Ivan_123", "StrongPass1!",
+                "180", "CENTIMETER", "80", "KILOGRAM", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
         );
 
         String result = createUserCommand.execute(validArguments);
@@ -45,6 +48,7 @@ class CreateUserCommandTest {
         verify(userPoolMock, times(1)).addUser(userCaptor.capture());
         User createdUser = userCaptor.getValue();
         assertEquals("Ivan_123", createdUser.getUserName().userName());
+        assertTrue(createdUser.getPassword().isMatching("StrongPass1!"));
         assertEquals(25, createdUser.getAge());
         assertEquals(2500, createdUser.getDailyCalorieGoal().get());
         assertEquals("MALE", createdUser.getSex().name());
@@ -62,20 +66,33 @@ class CreateUserCommandTest {
     @Test
     void testExecuteThrowsExceptionWhenUsernameFormatIsInvalid() {
         List<String> invalidArguments = List.of(
-                "Ivan@BadName", "180", "CM", "80", "KG", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
+                "Ivan@BadName", "StrongPass1!", "180", "CM", "80", "KG", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
         );
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
                 () -> createUserCommand.execute(invalidArguments));
 
-        assertTrue(exception.getMessage().contains("Invalid username"));
+        assertEquals(INVALID_USERNAME_FORMAT_MESSAGE, exception.getMessage());
+        verifyNoInteractions(userPoolMock);
+    }
+
+    @Test
+    void testExecuteThrowsExceptionWhenPasswordIsWeak() {
+        List<String> invalidArguments = List.of(
+                "Ivan_123", "WeakPass", "180", "CM", "80", "KG", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
+        );
+
+        InvalidCommandException exception = assertThrows(InvalidCommandException.class,
+                () -> createUserCommand.execute(invalidArguments));
+
+        assertEquals(NO_DIGIT_FOUND_IN_PASSWORD_MESSAGE, exception.getMessage());
         verifyNoInteractions(userPoolMock);
     }
 
     @Test
     void testExecuteThrowsExceptionWhenEnumIsInvalid() {
         List<String> invalidArguments = List.of(
-                "Ivan_123", "180", "CM", "80", "KG", "25", "ALIEN", "BULGARIA", "ACTIVE", "2500"
+                "Ivan_123", "StrongPass1!", "180", "CM", "80", "KG", "25", "ALIEN", "BULGARIA", "ACTIVE", "2500"
         );
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
@@ -88,7 +105,7 @@ class CreateUserCommandTest {
     @Test
     void testExecuteThrowsExceptionWhenNumbersAreNegative() {
         List<String> invalidArguments = List.of(
-                "Ivan_123", "180", "CM", "-80", "KG", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
+                "Ivan_123", "StrongPass1!", "180", "CM", "-80", "KG", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
         );
 
         assertThrows(InvalidCommandException.class, () -> createUserCommand.execute(invalidArguments));
@@ -103,7 +120,7 @@ class CreateUserCommandTest {
     @Test
     void testGetHelpReturnsCorrectValue() {
         String expectedHelp
-                = "create-user <username> <height> <height_unit> "
+                = "create-user <username> <password> <height> <height_unit> "
                 + "<weight> <weight_unit> <age> <sex> <country> <activityLevel> <dailyCalories>";
 
         assertEquals(expectedHelp, createUserCommand.getHelp());
