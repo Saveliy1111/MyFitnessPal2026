@@ -15,7 +15,7 @@ import java.util.Optional;
 
 public record UserJsonFormat(
         String username,
-        int hashPassword,
+        int passwordHash,
         int heightValue,
         LengthMeasurementUnit heightUnit,
         int weightValue,
@@ -29,7 +29,7 @@ public record UserJsonFormat(
 
     public User toDomain() {
         UserName domainUserName = new UserName(this.username);
-        UserPassword domainPassword = new UserPassword(this.hashPassword);
+        UserPassword domainPassword = new UserPassword(this.passwordHash);
         Height domainHeight = new Height(this.heightValue, this.heightUnit);
         Weight domainWeight = new Weight(this.weightValue, this.weightUnit);
 
@@ -45,7 +45,7 @@ public record UserJsonFormat(
     public static UserJsonFormat toJson(User user) {
         return new UserJsonFormat(
                 user.getUserName().userName(),
-                user.getPassword().hashPassword(),
+                user.getPassword().passwordHash(),
                 user.getHeight().value(),
                 user.getHeight().measure(),
                 user.getWeight().value(),

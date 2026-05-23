@@ -2,10 +2,9 @@ package com.fmi.myfitnesspal.command.user;
 
 import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserSessionManager;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
-import com.fmi.myfitnesspal.user.observer.UserSessionListener;
 import com.fmi.myfitnesspal.user.userpool.UserPool;
 
 import java.util.List;
@@ -18,14 +17,11 @@ public final class SwitchUserCommand implements ExecutableCommand {
     private static final String COMMAND_NAME = "switch-user";
 
     private UserPool userPool;
-    private List<UserSessionListener> sessionListeners;
-    private final CurrentSessionUser sessionUser;
+    private final UserSessionManager sessionUser;
 
     public SwitchUserCommand(UserPool userPool,
-                             List<UserSessionListener> sessionListeners,
-                             CurrentSessionUser sessionUser) {
+                             UserSessionManager sessionUser) {
         this.userPool = userPool;
-        this.sessionListeners = sessionListeners;
         this.sessionUser = sessionUser;
     }
 
@@ -33,7 +29,7 @@ public final class SwitchUserCommand implements ExecutableCommand {
     public String execute(List<String> arguments) throws InvalidCommandException {
         validateArgumentsCount(arguments, ARGUMENTS_COUNT);
 
-        UserName userName = extractRawUserName(arguments.get(0));
+        UserName userName = extractUserName(arguments.get(0));
         String rawPassword = extractRawPassword(arguments.get(1));
 
         if (!userPool.contains(userName)) {
@@ -46,16 +42,12 @@ public final class SwitchUserCommand implements ExecutableCommand {
             throw new InvalidCommandException(NOT_MATCHING_PASSWORD_MESSAGE);
         }
 
-        this.sessionUser.setUser(user);
-
-        for (UserSessionListener listener : sessionListeners) {
-            listener.onUserSwitched(userName);
-        }
+       this.sessionUser.login(user);
 
         return "Successfully switched to user " + userName.userName();
     }
 
-    private UserName extractRawUserName(String rawUsername) throws InvalidCommandException {
+    private UserName extractUserName(String rawUsername) throws InvalidCommandException {
         try {
             return new UserName(rawUsername);
         } catch (IllegalArgumentException e) {

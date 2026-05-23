@@ -5,11 +5,11 @@ import static com.fmi.myfitnesspal.constants.GlobalConstants.NO_LETTER_FOUND_IN_
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NULL_OR_EMPTY_PASSWORD_MESSAGE;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.INVALID_PASSWORD_LENGTH_MESSAGE;
 
-public record UserPassword(int hashPassword) {
+public record UserPassword(int passwordHash) {
 
     public static UserPassword fromRawPassword(String rawPassword) {
         validatePassword(rawPassword);
-        return new UserPassword(rawPassword.hashCode());
+        return new UserPassword(hashAlgorithm(rawPassword));
     }
 
     private static void validatePassword(String rawPassword) {
@@ -38,6 +38,10 @@ public record UserPassword(int hashPassword) {
             return false;
         }
 
-        return this.hashPassword == rawPassword.hashCode();
+        return this.passwordHash == hashAlgorithm(rawPassword);
+    }
+
+    private static int hashAlgorithm(String rawPassword) {
+        return rawPassword.hashCode();
     }
 }

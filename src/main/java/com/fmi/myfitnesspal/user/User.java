@@ -85,7 +85,7 @@ public final class User {
 
     public static final class UserBuilder {
         private final UserName userName;
-        private final UserPassword password;
+        private UserPassword password;
         private final Height height;
         private final Weight weight;
         private final int age;
@@ -106,6 +106,11 @@ public final class User {
                 throw new IllegalArgumentException("Age must be positive");
             }
             this.age = age;
+        }
+
+        public UserBuilder setPassword(UserPassword password) {
+            this.password = Objects.requireNonNull(password, "Password cannot be null");
+            return this;
         }
 
         public UserBuilder setCountry(Optional<Country> country) {

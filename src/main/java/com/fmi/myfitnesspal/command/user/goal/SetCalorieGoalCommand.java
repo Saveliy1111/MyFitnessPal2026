@@ -4,7 +4,7 @@ import com.fmi.myfitnesspal.command.ExecutableCommand;
 import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.User;
-import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserSessionManager;
 import com.fmi.myfitnesspal.user.goal.GoalType;
 import com.fmi.myfitnesspal.user.userpool.UserPool;
 
@@ -17,14 +17,14 @@ public final class SetCalorieGoalCommand implements ExecutableCommand {
     private static final int ARGUMENTS_COUNT = 1;
     private static final String COMMAND_NAME = "set-calorie-goal";
 
-    private final CurrentSessionUser currentSessionUser;
+    private final UserSessionManager userSessionManager;
     private final CalorieIntakeCalculator calorieCalculator;
     private final UserPool userPool;
 
-    public SetCalorieGoalCommand(CurrentSessionUser currentSessionUser,
+    public SetCalorieGoalCommand(UserSessionManager userSessionManager,
                                  CalorieIntakeCalculator calorieCalculator,
                                  UserPool userPool) {
-        this.currentSessionUser = currentSessionUser;
+        this.userSessionManager = userSessionManager;
         this.calorieCalculator = calorieCalculator;
         this.userPool = userPool;
     }
@@ -33,7 +33,7 @@ public final class SetCalorieGoalCommand implements ExecutableCommand {
     public String execute(List<String> arguments) throws InvalidCommandException {
         validateArgumentsCount(arguments, ARGUMENTS_COUNT);
 
-        User currentUser = currentSessionUser.getUser();
+        User currentUser = userSessionManager.getCurrentUser();
         if (currentUser == null) {
             throw new InvalidCommandException("No active user session. Please use 'switch-user' first.");
         }
@@ -48,7 +48,7 @@ public final class SetCalorieGoalCommand implements ExecutableCommand {
                     .build();
 
             userPool.updateUser(updatedUser);
-            currentSessionUser.setUser(updatedUser);
+            userSessionManager.setCurrentUser(updatedUser);
 
             return "Calorie goal successfully set to " + targetCalories + " kcal for user "
                     + currentUser.getUserName().userName() + ".";

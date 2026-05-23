@@ -1,14 +1,11 @@
 package com.fmi.myfitnesspal.command.user;
 
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
-import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserSessionManager;
 import com.fmi.myfitnesspal.user.User;
-import com.fmi.myfitnesspal.user.UserName;
-import com.fmi.myfitnesspal.user.observer.UserSessionListener;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -28,50 +25,35 @@ import static org.mockito.Mockito.when;
 class LogoutCommandTest {
 
     @Mock
-    private CurrentSessionUser sessionUserMock;
-
-    @Mock
-    private UserSessionListener firstListenerMock;
-
-    @Mock
-    private UserSessionListener secondListenerMock;
+    private UserSessionManager sessionUserMock;
 
     private LogoutCommand logoutCommand;
 
     @BeforeEach
     void setUp() {
-        logoutCommand = new LogoutCommand(sessionUserMock, List.of(firstListenerMock, secondListenerMock));
+        logoutCommand = new LogoutCommand(sessionUserMock);
     }
 
     @Test
-    void testExecuteSuccessfullyLogsOutUserAndNotifiesListeners() throws InvalidCommandException {
+    void testExecuteSuccessfullyLogsOutUser() throws InvalidCommandException {
         User dummyUser = mock(User.class);
-        when(sessionUserMock.getUser()).thenReturn(dummyUser);
+        when(sessionUserMock.getCurrentUser()).thenReturn(dummyUser);
 
         String resultMessage = logoutCommand.execute(List.of());
 
-
         assertEquals(SUCCESSFULLY_LOGGED_OUT_MESSAGE, resultMessage);
-        verify(sessionUserMock, times(1)).setUser(null);
-
-        ArgumentCaptor<UserName> userNameCaptor = ArgumentCaptor.forClass(UserName.class);
-        verify(firstListenerMock, times(1)).onUserSwitched(userNameCaptor.capture());
-        assertEquals("Guest", userNameCaptor.getValue().userName());
-        verify(secondListenerMock, times(1)).onUserSwitched(userNameCaptor.capture());
-        assertEquals("Guest", userNameCaptor.getValue().userName());
+        verify(sessionUserMock, times(1)).logout();
     }
 
     @Test
     void testExecuteThrowsExceptionWhenAlreadyInGuestMode() {
-        when(sessionUserMock.getUser()).thenReturn(null);
-
+        when(sessionUserMock.getCurrentUser()).thenReturn(null);
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
                 () -> logoutCommand.execute(List.of()));
 
         assertEquals("You are already in Guest mode.", exception.getMessage());
-        verifyNoInteractions(firstListenerMock, secondListenerMock);
-        verify(sessionUserMock, times(0)).setUser(null);
+        verify(sessionUserMock, times(0)).logout();
     }
 
     @Test
@@ -80,7 +62,7 @@ class LogoutCommandTest {
                 () -> logoutCommand.execute(List.of("extra_argument")),
                 "Should throw exception when arguments are provided to logout command.");
 
-        verifyNoInteractions(sessionUserMock, firstListenerMock, secondListenerMock);
+        verifyNoInteractions(sessionUserMock);
     }
 
     @Test

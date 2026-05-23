@@ -65,7 +65,7 @@ public final class GlobalConstants {
     public static final String BASE_DIRECTORY = "data";
     public static final String USERS_DIRECTORY = "users";
 
-    public static final String USERNAME_REGEX = "^[a-zA-Z0-9_-]{1,50}$";
+    public static final String USERNAME_REGEX = "^[a-zA-Z0-9_-]+$";
     public static final String INVALID_USERNAME_FORMAT_MESSAGE = "Only alphanumeric characters,"
             + " dashes, and underscores are allowed !";
     public static final String INVALID_USERNAME_LENGTH_MESSAGE = "User name cannot be longer than 50 characters!";
