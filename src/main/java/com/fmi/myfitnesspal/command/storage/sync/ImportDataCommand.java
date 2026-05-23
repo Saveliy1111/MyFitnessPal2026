@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.List;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.NO_ARGUMENTS_REQUIRED_MESSAGE;
-import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_IMPORTED_DATA;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.SUCCESSFULLY_IMPORTED_DATA_MESSAGE;
 
 public final class ImportDataCommand implements ExecutableCommand {
     private static final String COMMAND_NAME = "import-data";
@@ -26,7 +26,7 @@ public final class ImportDataCommand implements ExecutableCommand {
 
         try {
             this.syncManager.importData();
-            return SUCCESSFULLY_IMPORTED_DATA;
+            return SUCCESSFULLY_IMPORTED_DATA_MESSAGE;
         } catch (IOException exception) {
             return "Failed to import data: " + exception.getMessage()
                     + ". WARNING: The import process failed mid-execution."

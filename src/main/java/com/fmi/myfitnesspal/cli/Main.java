@@ -5,7 +5,7 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        MyFitnessPalApp app = new MyFitnessPalApp(false);
+        MyFitnessPalApp app = new MyFitnessPalApp(true);
 
         app.run();
     }

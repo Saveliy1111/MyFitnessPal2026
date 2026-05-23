@@ -9,7 +9,7 @@ import com.fmi.myfitnesspal.command.utility.caloriereport.WeeklyCalorieReportDat
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.nutrition.fooddiary.FoodDiary;
 import com.fmi.myfitnesspal.user.User;
-import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserSessionManager;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -23,16 +23,16 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
     private static final String CHART_TITLE = "Weekly Calorie Intake";
 
     private final FoodDiary foodDiary;
-    private final CurrentSessionUser currentSessionUser;
+    private final UserSessionManager userSessionManager;
     private final BarChartVisualizer chartVisualizer;
     private final CalorieReportFormatter calorieReportFormatter;
     private final WeekDateParser weekDateParser;
 
-    public CheckCalorieGoalCommand(FoodDiary foodDiary, CurrentSessionUser currentSessionUser,
+    public CheckCalorieGoalCommand(FoodDiary foodDiary, UserSessionManager userSessionManager,
                                    BarChartVisualizer chartVisualizer, CalorieReportFormatter calorieReportFormatter,
                                    WeekDateParser weekDateParser) {
         this.foodDiary = foodDiary;
-        this.currentSessionUser = currentSessionUser;
+        this.userSessionManager = userSessionManager;
         this.chartVisualizer = chartVisualizer;
         this.calorieReportFormatter = calorieReportFormatter;
         this.weekDateParser = weekDateParser;
@@ -54,7 +54,7 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
     }
 
     private User getValidUserOrThrow() throws InvalidCommandException {
-        User user = currentSessionUser.getUser();
+        User user = userSessionManager.getCurrentUser();
         if (user == null || user.getDailyCalorieGoal().isEmpty()) {
             throw new InvalidCommandException("Please set a calorie goal first using 'set-calorie-goal'.");
         }

@@ -33,6 +33,7 @@ import com.fmi.myfitnesspal.command.nutrition.food.ShowFoodsCommand;
 import com.fmi.myfitnesspal.command.nutrition.meal.ShowMealsCommand;
 import com.fmi.myfitnesspal.command.help.HelpCommand;
 import com.fmi.myfitnesspal.command.parser.WeekDateParser;
+import com.fmi.myfitnesspal.command.user.LogoutCommand;
 import com.fmi.myfitnesspal.command.user.goal.CheckCalorieGoalCommand;
 import com.fmi.myfitnesspal.command.user.CreateUserCommand;
 import com.fmi.myfitnesspal.command.user.goal.SetCalorieGoalCommand;
@@ -63,7 +64,7 @@ import com.fmi.myfitnesspal.user.userpool.UserPool;
 import com.fmi.myfitnesspal.water.waterdiary.ProxyWaterDiary;
 import com.fmi.myfitnesspal.water.waterdiary.WaterDiary;
 import org.external.chart.XChartVisualizer;
-import com.fmi.myfitnesspal.user.CurrentSessionUser;
+import com.fmi.myfitnesspal.user.UserSessionManager;
 import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator;
 
 import java.util.ArrayList;
@@ -73,6 +74,7 @@ import java.util.Scanner;
 
 import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_CALORIES_PIE_CHART_COMMAND_NAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.DAILY_MACROS_PIE_CHART_COMMAND_NAME;
+import static com.fmi.myfitnesspal.constants.GlobalConstants.GUEST_USERNAME;
 import static com.fmi.myfitnesspal.constants.GlobalConstants.WEEKLY_CALORIES_PIE_CHART_COMMAND_NAME;
 
 
@@ -89,7 +91,7 @@ public final class MyFitnessPalApp {
 
     private final Scanner scanner;
 
-    private final CurrentSessionUser currentSessionUser;
+    private final UserSessionManager userSessionManager;
     private final List<UserSessionListener> userSessionListeners = new ArrayList<>();
     private final Optional<DataSyncManager> dataSyncManager;
 
@@ -97,7 +99,7 @@ public final class MyFitnessPalApp {
     private final boolean persistent;
     public MyFitnessPalApp(boolean persistent) {
         this.scanner = new Scanner(System.in);
-        this.currentSessionUser = new CurrentSessionUser();
+        this.userSessionManager = new UserSessionManager(this.userSessionListeners);
         this.exercisePool = new ExercisePool();
         this.exerciseDiary = new ExerciseDiary(this.exercisePool);
         this.persistent = persistent;
@@ -106,7 +108,7 @@ public final class MyFitnessPalApp {
 
         this.userPool = factory.createUserPool();
 
-        UserName initialUser = new UserName("Guest");
+        UserName initialUser = new UserName(GUEST_USERNAME);
         UserBoundResource<WaterDiary> waterDiaryManager
                 = new UserBoundResource<>(initialUser, factory::createWaterDiary);
         UserBoundResource<FoodDiary> foodDiaryManager
@@ -131,7 +133,7 @@ public final class MyFitnessPalApp {
         this.recipePool = new ProxyRecipePool(recipePoolManager);
 
         this.dataSyncManager = factory.createDataSyncManager(
-                this.currentSessionUser,
+                this.userSessionManager,
                 this.foodDiary, this.foodPool,
                 this.mealPool, this.recipePool,
                 this.waterDiary
@@ -186,8 +188,8 @@ public final class MyFitnessPalApp {
         registry.addCommand(new ShowStrengthExercisesCommand(this.exercisePool));
         registry.addCommand(new ShowWorkoutsCommand(this.exercisePool));
         registry.addCommand(new HelpCommand(registry));
-        registry.addCommand(new SetCalorieGoalCommand(this.currentSessionUser, calorieCalculator, userPool));
-        registry.addCommand(new CheckCalorieGoalCommand(this.foodDiary, this.currentSessionUser,
+        registry.addCommand(new SetCalorieGoalCommand(this.userSessionManager, calorieCalculator, userPool));
+        registry.addCommand(new CheckCalorieGoalCommand(this.foodDiary, this.userSessionManager,
                 barChartVisualizer, calorieReportFormatter, weekDateParser));
         registry.addCommand(new GetWeeklyCaloriesCommand(this.foodDiary, weekDateParser));
         registry.addCommand(new GetWeeklyCardioCommand(this.exerciseDiary, weekDateParser));
@@ -205,11 +207,13 @@ public final class MyFitnessPalApp {
                 new WeeklyMacronutrientsPieChartStrategy(this.foodDiary, weekDateParser)));
 
         registry.addCommand(new CreateUserCommand(this.userPool));
-        registry.addCommand(new SwitchUserCommand(this.userPool, this.userSessionListeners, this.currentSessionUser));
+        registry.addCommand(new SwitchUserCommand(this.userPool, this.userSessionManager));
 
         this.dataSyncManager.ifPresent(dataSyncManager -> {
             registry.addCommand(new ImportDataCommand(dataSyncManager));
             registry.addCommand(new ExportDataCommand(dataSyncManager));
         });
+
+        registry.addCommand(new LogoutCommand(this.userSessionManager));
     }
 }

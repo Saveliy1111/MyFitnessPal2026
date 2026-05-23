@@ -15,9 +15,6 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-import static com.fmi.myfitnesspal.constants.GlobalConstants.USERNAME_REGEX;
-
-
 public final class CommandUtilities {
     private CommandUtilities() {
     }
@@ -129,12 +126,5 @@ public final class CommandUtilities {
 
     public static String getShortNameOfDayOfWeek(LocalDate inputDate) {
         return inputDate.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
-    }
-
-    public static boolean isValidUsername(String username) {
-        if (username == null || username.trim().isEmpty()) {
-            return false;
-        }
-        return username.matches(USERNAME_REGEX);
     }
 }
