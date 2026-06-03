@@ -1,7 +1,7 @@
 package com.fmi.myfitnesspal.user;
 
-import com.fmi.myfitnesspal.user.activitylevel.ActivityLevel;
 import com.fmi.myfitnesspal.user.country.Country;
+import com.fmi.myfitnesspal.user.goal.DailyCalorieGoal;
 import com.fmi.myfitnesspal.user.sex.Sex;
 import com.fmi.myfitnesspal.user.height.Height;
 import com.fmi.myfitnesspal.user.weight.Weight;
@@ -20,8 +20,7 @@ public final class User {
     private final Sex sex;
 
     private final Optional<Country> country;
-    private final Optional<ActivityLevel> activityLevel;
-    private final Optional<Integer> dailyCalorieGoal;
+    private final Optional<DailyCalorieGoal> dailyCalorieGoal;
 
     public UserName getUserName() {
         return this.userName;
@@ -51,12 +50,12 @@ public final class User {
         return this.country;
     }
 
-    public Optional<ActivityLevel> getActivityLevel() {
-        return this.activityLevel;
+    public Optional<DailyCalorieGoal> getDailyCalorieGoal() {
+        return this.dailyCalorieGoal;
     }
 
-    public Optional<Integer> getDailyCalorieGoal() {
-        return this.dailyCalorieGoal;
+    public int getDailyCalorieGoalValue() {
+        return this.dailyCalorieGoal.get().dailyCalories();
     }
 
     public static UserBuilder builder(UserName userName, UserPassword password,
@@ -67,7 +66,6 @@ public final class User {
     public UserBuilder toBuilder() {
         return new UserBuilder(this.userName, this.password, this.height, this.weight, this.age, this.sex)
                 .setCountry(this.country)
-                .setActivityLevel(this.activityLevel)
                 .setDailyCalorieGoal(this.dailyCalorieGoal);
     }
 
@@ -79,7 +77,6 @@ public final class User {
         this.age = builder.age;
         this.sex = builder.sex;
         this.country = builder.country;
-        this.activityLevel = builder.activityLevel;
         this.dailyCalorieGoal = builder.dailyCalorieGoal;
     }
 
@@ -92,8 +89,7 @@ public final class User {
         private final Sex sex;
 
         private Optional<Country> country = Optional.empty();
-        private Optional<ActivityLevel> activityLevel = Optional.empty();
-        private Optional<Integer> dailyCalorieGoal = Optional.empty();
+        private Optional<DailyCalorieGoal> dailyCalorieGoal = Optional.empty();
 
         private UserBuilder(UserName userName, UserPassword password, Height height, Weight weight, int age, Sex sex) {
             this.userName = Objects.requireNonNull(userName, "UserName cannot be null");
@@ -113,12 +109,7 @@ public final class User {
             return this;
         }
 
-        public UserBuilder setActivityLevel(Optional<ActivityLevel> activityLevel) {
-            this.activityLevel = activityLevel;
-            return this;
-        }
-
-        public UserBuilder setDailyCalorieGoal(Optional<Integer> dailyCalorieGoal) {
+        public UserBuilder setDailyCalorieGoal(Optional<DailyCalorieGoal> dailyCalorieGoal) {
             this.dailyCalorieGoal = dailyCalorieGoal;
             return this;
         }

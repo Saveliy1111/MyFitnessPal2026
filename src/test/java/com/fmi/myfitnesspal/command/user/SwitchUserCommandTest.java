@@ -5,6 +5,7 @@ import com.fmi.myfitnesspal.user.CurrentSessionUser;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.UserPassword;
+import com.fmi.myfitnesspal.user.goal.DailyCalorieGoal;
 import com.fmi.myfitnesspal.user.height.Height;
 import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
 import com.fmi.myfitnesspal.user.observer.UserSessionListener;
@@ -50,6 +51,7 @@ class SwitchUserCommandTest {
 
     private final Height dummyHeight = new Height(175, LengthMeasurementUnit.CENTIMETER);
     private final Weight dummyWeight = new Weight(70, WeightMeasurementUnit.KILOGRAM);
+    private final DailyCalorieGoal dummyCalorieGoal = new DailyCalorieGoal(20);
     private final UserPassword validPassword = UserPassword.fromRawPassword("StrongPass1!");
 
     @BeforeEach
@@ -62,7 +64,7 @@ class SwitchUserCommandTest {
     void testExecuteSuccessfullySwitchesUserAndNotifiesListeners() throws InvalidCommandException {
         UserName userName = new UserName("Ivan");
         User mockUser = User.builder(userName, validPassword, dummyHeight, dummyWeight, 25, Sex.MALE)
-                .setDailyCalorieGoal(Optional.of(2000))
+                .setDailyCalorieGoal(Optional.of(dummyCalorieGoal))
                 .build();
 
         when(userPoolMock.contains(userName)).thenReturn(true);

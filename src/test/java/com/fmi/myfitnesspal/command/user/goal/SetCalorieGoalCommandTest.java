@@ -6,7 +6,7 @@ import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.CurrentSessionUser;
-import com.fmi.myfitnesspal.user.goal.GoalType;
+import com.fmi.myfitnesspal.user.goal.CalorieGoalType;
 import com.fmi.myfitnesspal.user.height.Height;
 import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
 import com.fmi.myfitnesspal.user.sex.Sex;
@@ -57,7 +57,7 @@ public class SetCalorieGoalCommandTest {
                 .build();
 
         when(currentSessionUserMock.getUser()).thenReturn(validUser);
-        when(calorieCalculatorMock.getTargetCaloriesBy(Sex.MALE, GoalType.LOSE_WEIGHT)).thenReturn(2000);
+        when(calorieCalculatorMock.getTargetCaloriesBy(Sex.MALE, CalorieGoalType.LOSE_WEIGHT)).thenReturn(2000);
 
         String result = setCalorieGoalCommand.execute(arguments);
         String expectedMessage = "Calorie goal successfully set to 2000 kcal for user testUser.";
@@ -66,7 +66,7 @@ public class SetCalorieGoalCommandTest {
         ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
         verify(userPoolMock, times(1)).updateUser(userCaptor.capture());
         User updatedUser = userCaptor.getValue();
-        assertEquals(2000, updatedUser.getDailyCalorieGoal().get());
+        assertEquals(2000, updatedUser.getDailyCalorieGoal().get().dailyCalories());
     }
 
     @Test

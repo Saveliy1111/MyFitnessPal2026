@@ -3,6 +3,7 @@ package com.fmi.myfitnesspal.user.userpool;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.UserPassword;
+import com.fmi.myfitnesspal.user.goal.DailyCalorieGoal;
 import com.fmi.myfitnesspal.user.height.Height;
 import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
 import com.fmi.myfitnesspal.user.sex.Sex;
@@ -29,6 +30,7 @@ class InMemoryUserPoolTest {
 
     private final Height dummyHeight = new Height(175, LengthMeasurementUnit.CENTIMETER);
     private final Weight dummyWeight = new Weight(70, WeightMeasurementUnit.KILOGRAM);
+    private final DailyCalorieGoal dummyCalorieGoal = new DailyCalorieGoal(2000);
     private final UserPassword dummyPassword = UserPassword.fromRawPassword("StrongPass1!");
 
     @BeforeEach
@@ -37,7 +39,7 @@ class InMemoryUserPoolTest {
         testUserName = new UserName("Ivan");
 
         testUser = User.builder(testUserName, dummyPassword, dummyHeight, dummyWeight, 25, Sex.MALE)
-                .setDailyCalorieGoal(Optional.of(2000))
+                .setDailyCalorieGoal(Optional.of(dummyCalorieGoal))
                 .build();
     }
 
@@ -98,16 +100,17 @@ class InMemoryUserPoolTest {
 
     @Test
     void testUpdateUserSuccessfullyUpdatesExistingUser() {
+        DailyCalorieGoal newCalorieGoal = new DailyCalorieGoal(2500);
         userPool.addUser(testUser);
         User updatedUser = User.builder(testUserName, dummyPassword, dummyHeight, dummyWeight, 25, Sex.MALE)
-                .setDailyCalorieGoal(Optional.of(2500))
+                .setDailyCalorieGoal(Optional.of(newCalorieGoal))
                 .build();
 
         userPool.updateUser(updatedUser);
 
         User fetchedUser = userPool.getUser(testUserName);
 
-        assertEquals(2500, fetchedUser.getDailyCalorieGoal().get());
+        assertEquals(2500, fetchedUser.getDailyCalorieGoalValue());
     }
 
     @Test

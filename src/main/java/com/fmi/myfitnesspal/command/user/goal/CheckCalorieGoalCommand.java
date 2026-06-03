@@ -43,7 +43,7 @@ public final class CheckCalorieGoalCommand implements ExecutableCommand {
         LocalDate mondayDate = weekDateParser.parseMonday(arguments);
 
         User user = getValidUserOrThrow();
-        int dailyCaloriesGoal = user.getDailyCalorieGoal().get();
+        int dailyCaloriesGoal = user.getDailyCalorieGoalValue();
 
         Map<LocalDate, Double> weeklyCaloriesBreakdown = foodDiary.getWeeklyCaloriesBreakdownByDate(mondayDate);
 

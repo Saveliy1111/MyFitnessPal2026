@@ -5,7 +5,8 @@ import com.fmi.myfitnesspal.user.calorieintakecalculator.CalorieIntakeCalculator
 import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.CurrentSessionUser;
-import com.fmi.myfitnesspal.user.goal.GoalType;
+import com.fmi.myfitnesspal.user.goal.CalorieGoalType;
+import com.fmi.myfitnesspal.user.goal.DailyCalorieGoal;
 import com.fmi.myfitnesspal.user.userpool.UserPool;
 
 import java.util.List;
@@ -39,12 +40,12 @@ public final class SetCalorieGoalCommand implements ExecutableCommand {
         }
 
         try {
-            GoalType goalType = GoalType.valueOf(arguments.get(0).toUpperCase());
+            CalorieGoalType calorieGoalType = CalorieGoalType.valueOf(arguments.get(0).toUpperCase());
 
-            int targetCalories = calorieCalculator.getTargetCaloriesBy(currentUser.getSex(), goalType);
+            int targetCalories = calorieCalculator.getTargetCaloriesBy(currentUser.getSex(), calorieGoalType);
 
             User updatedUser = currentUser.toBuilder()
-                    .setDailyCalorieGoal(Optional.of(targetCalories))
+                    .setDailyCalorieGoal(Optional.of(new DailyCalorieGoal(targetCalories)))
                     .build();
 
             userPool.updateUser(updatedUser);

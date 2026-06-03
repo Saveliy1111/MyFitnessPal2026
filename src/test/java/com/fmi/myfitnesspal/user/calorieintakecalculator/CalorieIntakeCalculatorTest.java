@@ -1,6 +1,6 @@
 package com.fmi.myfitnesspal.user.calorieintakecalculator;
 
-import com.fmi.myfitnesspal.user.goal.GoalType;
+import com.fmi.myfitnesspal.user.goal.CalorieGoalType;
 import com.fmi.myfitnesspal.user.sex.Sex;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -36,13 +36,13 @@ public final class CalorieIntakeCalculatorTest {
 
     @Test
     void testGetTargetCaloriesByMaleAndValidGoal() {
-        int resultCalories = calculator.getTargetCaloriesBy(Sex.MALE, GoalType.LOSE_WEIGHT);
+        int resultCalories = calculator.getTargetCaloriesBy(Sex.MALE, CalorieGoalType.LOSE_WEIGHT);
         assertEquals(2000, resultCalories);
     }
 
     @Test
     void testGetTargetCaloriesByFemaleAndValidGoal() {
-        int resultCalories = calculator.getTargetCaloriesBy(Sex.FEMALE, GoalType.LOSE_WEIGHT);
+        int resultCalories = calculator.getTargetCaloriesBy(Sex.FEMALE, CalorieGoalType.LOSE_WEIGHT);
         assertEquals(1600, resultCalories);
     }
 

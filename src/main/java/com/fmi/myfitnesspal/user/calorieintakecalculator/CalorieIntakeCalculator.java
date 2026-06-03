@@ -1,6 +1,6 @@
 package com.fmi.myfitnesspal.user.calorieintakecalculator;
 
-import com.fmi.myfitnesspal.user.goal.GoalType;
+import com.fmi.myfitnesspal.user.goal.CalorieGoalType;
 import com.fmi.myfitnesspal.user.sex.Sex;
 
 public final class CalorieIntakeCalculator {
@@ -16,12 +16,12 @@ public final class CalorieIntakeCalculator {
         return sex == Sex.MALE ? MALE_BASE_CALORIES : FEMALE_BASE_CALORIES;
     }
 
-    public int getTargetCaloriesBy(Sex sex, GoalType goalType) {
-        if (goalType == null) {
+    public int getTargetCaloriesBy(Sex sex, CalorieGoalType calorieGoalType) {
+        if (calorieGoalType == null) {
             throw new IllegalArgumentException("GoalType cannot be null");
         }
         int baseCalories = getBaseCaloriesBy(sex);
-        int targetCalories = baseCalories + goalType.getCalories();
+        int targetCalories = baseCalories + calorieGoalType.getCalories();
 
         return targetCalories;
     }

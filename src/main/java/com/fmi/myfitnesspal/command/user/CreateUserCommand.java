@@ -5,8 +5,8 @@ import com.fmi.myfitnesspal.exception.InvalidCommandException;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.UserPassword;
-import com.fmi.myfitnesspal.user.activitylevel.ActivityLevel;
 import com.fmi.myfitnesspal.user.country.Country;
+import com.fmi.myfitnesspal.user.goal.DailyCalorieGoal;
 import com.fmi.myfitnesspal.user.height.Height;
 import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
 import com.fmi.myfitnesspal.user.sex.Sex;
@@ -23,7 +23,7 @@ import static com.fmi.myfitnesspal.command.utility.CommandUtilities.validatePosi
 
 public final class CreateUserCommand implements ExecutableCommand {
 
-    private static final int ARGUMENTS_COUNT = 11;
+    private static final int ARGUMENTS_COUNT = 10;
     private static final String COMMAND_NAME = "create-user";
 
     private final UserPool userPool;
@@ -54,7 +54,7 @@ public final class CreateUserCommand implements ExecutableCommand {
     public String getHelp() {
         return COMMAND_NAME
                 + " <username> <password> <height> <height_unit> <weight> <weight_unit> <age> <sex> "
-                + "<country> <activityLevel> <dailyCalories>";
+                + "<country> <dailyCalories>";
     }
 
     private UserName extractUserName(String rawUsername) throws InvalidCommandException {
@@ -79,7 +79,7 @@ public final class CreateUserCommand implements ExecutableCommand {
             int heightValue = parseInt(arguments.get(2));
             int weightValue = parseInt(arguments.get(4));
             int age = parseInt(arguments.get(6));
-            int dailyCaloriesValue = parseInt(arguments.get(10));
+            int dailyCaloriesValue = parseInt(arguments.get(9));
 
             validatePositiveValues(heightValue, weightValue, age, dailyCaloriesValue);
 
@@ -91,18 +91,16 @@ public final class CreateUserCommand implements ExecutableCommand {
             Sex sex = Sex.valueOf(arguments.get(7).toUpperCase());
 
             Optional<Country> country = Optional.of(Country.valueOf(arguments.get(8).toUpperCase()));
-            Optional<ActivityLevel> activityLevel = Optional.of(ActivityLevel.valueOf(arguments.get(9).toUpperCase()));
-            Optional<Integer> dailyCalories = Optional.of(dailyCaloriesValue);
+            Optional<DailyCalorieGoal> dailyCalories = Optional.of(new DailyCalorieGoal(dailyCaloriesValue));
 
             return User.builder(userName, password, height, weight, age, sex)
                     .setCountry(country)
-                    .setActivityLevel(activityLevel)
                     .setDailyCalorieGoal(dailyCalories)
                     .build();
 
         } catch (IllegalArgumentException exception) {
             throw new InvalidCommandException("Invalid argument format. "
-                    + "Please ensure enums (units, sex, country, activity) are correctly typed. "
+                    + "Please ensure enums (units, sex, country) are correctly typed. "
                     + "Details: " + exception.getMessage(), exception);
         }
     }

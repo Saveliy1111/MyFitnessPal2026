@@ -38,7 +38,7 @@ class CreateUserCommandTest {
     void testExecuteSuccessfullyCreatesUser() throws InvalidCommandException {
         List<String> validArguments = List.of(
                 "Ivan_123", "StrongPass1!",
-                "180", "CENTIMETER", "80", "KILOGRAM", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
+                "180", "CENTIMETER", "80", "KILOGRAM", "25", "MALE", "BULGARIA", "2500"
         );
 
         String result = createUserCommand.execute(validArguments);
@@ -50,7 +50,7 @@ class CreateUserCommandTest {
         assertEquals("Ivan_123", createdUser.getUserName().userName());
         assertTrue(createdUser.getPassword().isMatching("StrongPass1!"));
         assertEquals(25, createdUser.getAge());
-        assertEquals(2500, createdUser.getDailyCalorieGoal().get());
+        assertEquals(2500, createdUser.getDailyCalorieGoalValue());
         assertEquals("MALE", createdUser.getSex().name());
     }
 
@@ -66,7 +66,7 @@ class CreateUserCommandTest {
     @Test
     void testExecuteThrowsExceptionWhenUsernameFormatIsInvalid() {
         List<String> invalidArguments = List.of(
-                "Ivan@BadName", "StrongPass1!", "180", "CM", "80", "KG", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
+                "Ivan@BadName", "StrongPass1!", "180", "CM", "80", "KG", "25", "MALE", "BULGARIA", "2500"
         );
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
@@ -79,7 +79,7 @@ class CreateUserCommandTest {
     @Test
     void testExecuteThrowsExceptionWhenPasswordIsWeak() {
         List<String> invalidArguments = List.of(
-                "Ivan_123", "WeakPass", "180", "CM", "80", "KG", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
+                "Ivan_123", "WeakPass", "180", "CM", "80", "KG", "25", "MALE", "BULGARIA", "2500"
         );
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
@@ -92,7 +92,7 @@ class CreateUserCommandTest {
     @Test
     void testExecuteThrowsExceptionWhenEnumIsInvalid() {
         List<String> invalidArguments = List.of(
-                "Ivan_123", "StrongPass1!", "180", "CM", "80", "KG", "25", "ALIEN", "BULGARIA", "ACTIVE", "2500"
+                "Ivan_123", "StrongPass1!", "180", "CM", "80", "KG", "25", "ALIEN", "BULGARIA", "2500"
         );
 
         InvalidCommandException exception = assertThrows(InvalidCommandException.class,
@@ -105,7 +105,7 @@ class CreateUserCommandTest {
     @Test
     void testExecuteThrowsExceptionWhenNumbersAreNegative() {
         List<String> invalidArguments = List.of(
-                "Ivan_123", "StrongPass1!", "180", "CM", "-80", "KG", "25", "MALE", "BULGARIA", "ACTIVE", "2500"
+                "Ivan_123", "StrongPass1!", "180", "CM", "-80", "KG", "25", "MALE", "BULGARIA", "2500"
         );
 
         assertThrows(InvalidCommandException.class, () -> createUserCommand.execute(invalidArguments));
@@ -121,7 +121,7 @@ class CreateUserCommandTest {
     void testGetHelpReturnsCorrectValue() {
         String expectedHelp
                 = "create-user <username> <password> <height> <height_unit> "
-                + "<weight> <weight_unit> <age> <sex> <country> <activityLevel> <dailyCalories>";
+                + "<weight> <weight_unit> <age> <sex> <country> <dailyCalories>";
 
         assertEquals(expectedHelp, createUserCommand.getHelp());
     }

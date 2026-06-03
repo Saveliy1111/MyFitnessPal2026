@@ -3,8 +3,8 @@ package org.external.storage.dataholder.user;
 import com.fmi.myfitnesspal.user.User;
 import com.fmi.myfitnesspal.user.UserName;
 import com.fmi.myfitnesspal.user.UserPassword;
-import com.fmi.myfitnesspal.user.activitylevel.ActivityLevel;
 import com.fmi.myfitnesspal.user.country.Country;
+import com.fmi.myfitnesspal.user.goal.DailyCalorieGoal;
 import com.fmi.myfitnesspal.user.sex.Sex;
 import com.fmi.myfitnesspal.user.height.Height;
 import com.fmi.myfitnesspal.user.height.LengthMeasurementUnit;
@@ -23,8 +23,7 @@ public record UserJsonFormat(
         int age,
         Sex sex,
         Country country,
-        ActivityLevel activityLevel,
-        Integer dailyCalorieGoal
+        int dailyCalorieGoal
 ) {
 
     public User toDomain() {
@@ -32,12 +31,12 @@ public record UserJsonFormat(
         UserPassword domainPassword = new UserPassword(this.hashPassword);
         Height domainHeight = new Height(this.heightValue, this.heightUnit);
         Weight domainWeight = new Weight(this.weightValue, this.weightUnit);
+        DailyCalorieGoal domainCalorieGoal = new DailyCalorieGoal(this.dailyCalorieGoal);
 
         User.UserBuilder builder = User.builder(domainUserName, domainPassword,
                         domainHeight, domainWeight, this.age, this.sex)
                 .setCountry(Optional.ofNullable(this.country))
-                .setActivityLevel(Optional.ofNullable(this.activityLevel))
-                .setDailyCalorieGoal(Optional.ofNullable(this.dailyCalorieGoal));
+                .setDailyCalorieGoal(Optional.of(domainCalorieGoal));
 
         return builder.build();
     }
@@ -53,8 +52,7 @@ public record UserJsonFormat(
                 user.getAge(),
                 user.getSex(),
                 user.getCountry().orElse(null),
-                user.getActivityLevel().orElse(null),
-                user.getDailyCalorieGoal().orElse(null)
+                user.getDailyCalorieGoal().get().dailyCalories()
         );
     }
 }
